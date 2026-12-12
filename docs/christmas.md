@@ -10,12 +10,12 @@ If hands get tired, put the pencil down. **Pause** keeps the picture visible and
 
 ## What the lessons teach
 
-Every lesson has a question about the picture, a sequence of pencil movements, a colour demonstration and a final invitation. Each level has ten pictures. Levels describe the composition and number of decisions, with no age cut-off or score.
+Every lesson has a question about the picture, a sequence of pencil movements, a colour demonstration and a final invitation. See the [illustrated gallery](media/christmas-gallery.jpg) and [teaching notes for each lesson](christmas-art.md). Each level has ten pictures. Levels describe the composition and number of decisions, with no age cut-off or score.
 
 | Beginner | Try this on your own pages | Intermediate | Try this on your own pages | Expert | Try this on your own pages |
 | --- | --- | --- | --- | --- | --- |
 | Christmas tree | Build wider layers under a point. | Gingerbread friend | Change an arm to show a dance. | Gingerbread cottage | Fit new windows into a taller building. |
-| Snowman | Stack circles of different sizes. | Reindeer | Branch a line into antlers. | Snow globe | Scale down a cabin to fit between trees. |
+| Snowman | Compare the two snowballs and draw around the scarf. | Reindeer | Branch a line into antlers. | Snow globe | Scale down a cabin to fit between trees. |
 | Candy cane | Draw a curve and follow its bend. | Festive hot cocoa | Let steam curl into a shape. | Santa’s sleigh | Hide part of a passenger behind the rim. |
 | Christmas bauble | Fit a band and loop to a round shape. | Santa Claus | Carry a wavy edge around the beard. | Christmas polar bear | Repeat a pattern across a curved shape. |
 | Wrapped present | Cross two ribbons on a box. | Christmas wreath | Look at the space inside a ring. | Toy train | Put both pages together and line up the rails. |
@@ -36,26 +36,45 @@ These design choices draw on the [project’s evidence review](../research/teach
 
 ## Teaching board and pacing
 
-The catalogue in `src/christmas/directory.json` loads first. Selecting a card loads its level and the family setup. Starting the lesson loads the tldraw SDK. Each of 464 gestures has a locked shape on a 320 by 280 page. A separate fill contour can reuse an earlier edge. The moving pencil follows the visible path by distance. The colouring pass reveals clipped crayon strokes. Reduced motion and still demonstrations show the current step complete.
+The catalogue in `src/christmas/directory.json` loads first. Selecting a card loads its level and the family setup. Starting the lesson loads the tldraw SDK. Each of 575 gestures has a locked shape on a 320 by 280 page. A separate fill contour can reuse an earlier edge. The moving pencil follows the visible path by distance. The colouring pass reveals clipped crayon strokes. Reduced motion and still demonstrations show the current step complete.
 
-The three level files contain 66, 105 and 122 drawing steps. Adding three other stages per lesson gives 383 stages per voice. The written columns are English, Latin American Spanish, Spain Spanish, French, German, Italian and Dutch. The three English speakers share that first column. The nine versions total 3,447 stages.
+The three level files contain 83, 118 and 155 drawing steps. Adding three other stages per lesson gives 446 stages per voice. The written columns are English, Latin American Spanish, Spain Spanish, French, German, Italian and Dutch. The three English speakers share that first column. The nine versions total 4,014 stages.
 
 `playback.js` reserves time for the longer of the demonstration and spoken cue. Ordinary practice allows 18 seconds to observe, 34 seconds plus 6.5 seconds per pencil contact to draw, and 90 seconds for colour. Extra slow extends demonstration and practice time. The clock ignores long gaps. A hidden page or interruption silences playback and requires the grown-up to continue. These times are adjustable starting points for families.
 
-The pencil pauses briefly between separate marks. The board checks for visible ink or a pencil, checks again after a resize and monitors later canvas loss. If the editor fails, the lesson stops and displays the current paper step. The family can choose **Continue with step pictures**. This uses standalone static illustrations and restarts the current instruction. A red line indicates the new movement and a ring marks the starting point. A rejected editor is never restarted. A production build without a key still serves the screenshot tour only.
+The family has 850 milliseconds to find the starting point before the pencil sets off. The current step is red, with previous lines in dark pencil. A small ring shows where to begin. The pencil lifts between separate marks for 350 milliseconds. The board checks for visible ink or a pencil, checks again after a resize and monitors later canvas loss. If the editor fails, the lesson stops and displays the current paper step. The family can choose **Continue with step pictures**. This uses standalone static illustrations and restarts the current instruction. A red line indicates the new movement and a ring marks the starting point. A rejected editor is never restarted. A production build without a key still serves the screenshot tour only.
 
 ## Voice and music
 
-The adult reads each Christmas direction. An accompanying voice gives a technique tip for the movement. For example, where the screen asks for a triangle with room for the star, the voice describes the slope up to the tip and back down. The exact spoken line appears by the speaker icon, or once as the main direction when they match. Help gives an additional recorded tip alongside the original direction. The two texts serve different roles. A non-reader needs the grown-up for the subject-specific words.
+Each of the 30 openings invites the family into a particular picture. For the [snowman](media/christmas-snowman.png), wave back, then compare the head and tummy. For the gingerbread friend, try the pose before drawing and decide which hand is higher. An adult can wait for an answer or show how to look again. During the drawing, the voice says the complete caption. Help gives another way to try that movement.
 
-The [nine-voice sample](media/christmas-voices.mp3) plays one uninterrupted clip per voice, with a one-second gap. The Venezuelan Spanish example starts at 0:25. See the [transcript](media/christmas-voices.txt). The editor selects one original recording or a continuous excerpt from one recording. There are no splices between takes. The player requests 0.92× speed with pitch preservation and budgets the slower duration before practice. The sampler is at the original speed. Across all nine lesson sequences, 3,231 instructions use uncut files, 216 use single-source excerpts and all 3,447 Help assignments use uncut files. The player uses 2,237 unique speech files, including the welcome previews.
+The [72-second Spanish walkthrough](media/snowman-es-419-excerpt.mp4) shows steps 1–7, 10 and 18 at normal speech speed. Practice pauses are shortened in the video. [Spanish subtitles](media/snowman-es-419-excerpt.vtt) are available separately.
+
+The [nine-voice sample](media/christmas-voices.mp3) plays the same snowman opening in every voice, starting with Latin American Spanish. See the [transcript](media/christmas-voices.txt). We recorded the Christmas directions, family prompts, hints and setup greetings from fresh scripts with local Piper models. The player uses 5,066 distinct speech files. Repeated wording in a single voice can share a file. The player runs at normal speed. Model timing, short sentence pauses and loudness adjustment are built into the recordings.
+
+The [credits](../public/christmas/voices/NOTICE.md) identify the speakers and regional limits. The [speech audit](christmas-speech.md) covers file identity, pacing, speech recognition and words to check by ear. In particular, the Latin American Spanish model uses a Mexican voice. It changes the earlier Venezuelan accent. The release has no independent native-speaker sign-off.
 
 The [music sampler](media/christmas-music.mp3) visits six scores in order, beginning with the tree, penguin, holly, mitten, elf and robin. The [music guide](christmas-music.md) describes the instruments, the thirty scores and the technical checks.
 
 ## Maintaining the edition
 
-1. Edit the level files, `prompts.js`, `copy.js` and `stages.js` in `src/christmas/`. A drawing step has an array of translated directions, one technique cue and one or more pencil contacts. Keep each contact continuous. Match the cue, drawing direction and requested hint in every language.
-2. Keep the numbered WebP reference and MP3 score aligned with the flattened lesson order. Regenerate the small directory with `node scripts/christmas-directory.mjs --write`. Use `npm run update:social-card` after a change to the share design.
-3. Run `npm run check:christmas`. This compares prepared voice sources and hashes, checks drawing paths and verifies the complete cross-product of lessons and locales. The additional `node scripts/christmas-voices.mjs --decode` decodes edited narration with FFmpeg. Rebuild edits only when necessary, using the [recording notice](../public/christmas/voices/NOTICE.md).
+1. In `src/christmas/`, edit the level files for geometry and directions, `prompts.js` for opening and closing ideas, `colouring.js` for the colouring direction and `guidance.js` for technique-specific Help. Each pencil contact has one continuous path. Check placement against the preceding marks in colour, outline and motion.
+2. Keep the MP3 scores in catalogue order. Use `node scripts/christmas-directory.mjs --write` to refresh the step counts and `node scripts/christmas-cards.mjs` to render the numbered WebP cards from the teaching art. This uses Playwright Chromium. Set `CHROMIUM_PATH` to use a local Chromium executable.
+3. If a script changed, regenerate the affected audio as described below. Run `npm run check:christmas` to verify the scripts, speaker identities, hashes, drawing paths and all 270 combinations.
 4. Generate the [offline listening sheets](localization/README.md#christmas-course-review) with `npm run review:christmas`. Match feedback to the worksheet and recording hashes. Independent native-speaker listening and educator, family and physical-device trials are separate acceptance steps.
-5. Run `npm run check` and the [browser checks](../README.md#run-locally). The development server defaults to Christmas. The dedicated original browser regression server uses `--mode classic`. A production build without an appropriate key remains a screenshot tour. The [deployment guide](deployment.md) covers release verification.
+5. Run `npm run check` and the [browser checks](../README.md#run-locally). The development server defaults to Christmas. The original browser regression server uses `--mode classic`. A production build without an appropriate key remains a screenshot tour. The [deployment guide](deployment.md) covers release verification.
+
+### Local recording workflow
+
+Render only on an authoring machine. The site and build need no models. In a separate Python environment install `piper-tts==1.4.2`, `numpy`, `scipy`, `soundfile==0.14.0` with libsndfile MP3 support and `pyloudnorm==0.2.0`. Extract the nine [model archives](../public/christmas/voices/NOTICE.md) to `output/models/vits-piper-<model>/`. Keep the model names, ONNX files and JSON sidecars together. Check the speaker index and pronunciation in a short sample before rendering a course.
+
+```sh
+mkdir -p output/speech
+node scripts/christmas-voices.mjs --plan output/speech/plan.json
+python3 scripts/render-christmas-speech.py output/speech/plan.json output/models output/speech/cache --jobs 3
+node scripts/christmas-voices.mjs --import output/speech/cache
+python3 scripts/check-christmas-audio.py --sample
+npm run check:christmas
+```
+
+The cache indexes the model, speaker, pace and exact text. The renderer screens unusually fast takes by word count and duration, then gives the model one slower pass. Word rates vary across languages. Listen to the result before judging naturalness. Use a fresh cache after changing model weights or synthesis settings. Neural runs may produce different waveforms. The importer checks the measured levels and content hashes before publishing the new index. Move any superseded files out of the public directory after matching the new index. The integrity check flags unreferenced files.

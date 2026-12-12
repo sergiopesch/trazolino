@@ -12,7 +12,7 @@ import DemonstrationErrorBoundary from "../DemonstrationErrorBoundary.js";
 import { Brand } from "./Brand.jsx";
 import { LessonReference, PaperGuide } from "./PaperGuide.jsx";
 import { Artwork } from "./Artwork.jsx";
-import { textIndex } from "./copy.js";
+import { speakerFlag, textIndex } from "./copy.js";
 import { musicUrl } from "./music.js";
 import { voice } from "./voices.js";
 import { stagesFor } from "./stages.js";
@@ -79,7 +79,7 @@ export function Setup({ index, lesson, options, update, words, begin, exit }) {
     <div className="prep-drawing">
       <Artwork lesson={lesson} />
       <div><strong>{lesson.title[textIndex(locale)]}</strong>
-        <span>{lang.flag} {lang.name} · {t(lang.region)}</span>
+        <span>{speakerFlag(lang)} {lang.name} · {t(lang.region)}</span>
       </div>
     </div>
     <p className="paper-note"><PencilSimpleIcon size={25} />{words.togetherOnPaper}</p>
@@ -277,19 +277,16 @@ export function Player({ lesson, index, words, options, update, exit }) {
         </div>
       </section>
       <article className="step-panel">
-        <LessonReference lesson={lesson} />
+        {drawing && <LessonReference lesson={lesson} />}
         <div className="step-copy" aria-live="polite" aria-atomic="true">
           <h2>{words[stage.phase]}</h2>
           <p className="step-caption">{stage.caption}</p>
-          {stage.take.text !== stage.caption && options.voice && <p className="voice-caption">
-            <SpeakerHighIcon aria-hidden="true" weight="fill" />{stage.take.text}
-          </p>}
         </div>
         <p className="lesson-status" role="status">
           {!available ? (boardIssue ? words.paperSteps : t("Getting our drawing ready…")) :
             sound.failure ? t("Sound couldn’t play. Try again, or read the written steps together.") :
             paused ? t("The drawing and sound are paused. We’ll stay right here.") :
-            pictures && drawing ? words.guideTip :
+            drawing && (pictures || !quiet) ? words.guideTip :
             final || hold || options.manual ? t("All the time you need.") :
             quiet ? t(stage.phase === "colour" ? "Your quiet colouring time." : "Your quiet drawing time.") :
             t("Watch here. Draw on paper.")}

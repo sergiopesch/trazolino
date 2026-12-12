@@ -2,6 +2,9 @@
 const columns = ["en-GB", "es-419", "es-ES", "fr-FR", "de-DE", "it-IT", "nl-NL"];
 export const textIndex = locale => Math.max(0, columns.indexOf(locale));
 
+// The classic catalogue uses the same language ID with a different speaker.
+export const speakerFlag = locale => locale.id === "es-419" ? "🇲🇽" : locale.flag;
+
 export const messages = {
   draw: ["Let’s draw", "¡Dibujemos la", "¡Dibujemos la", "Dessinons", "Wir malen", "Disegniamo il", "We tekenen"],
   christmas: ["Christmas!", "Navidad!", "Navidad!", "Noël !", "Weihnachten!", "Natale!", "Kerstmis!"],
@@ -17,7 +20,7 @@ export const messages = {
   colour: ["Add colour", "Ponle color", "Dale color", "Ajoute des couleurs", "Jetzt kommt Farbe", "Aggiungi colore", "Geef het kleur"],
   explore: ["Make it yours", "Hazlo a tu manera", "Hazlo a tu manera", "À toi d’inventer", "Deine eigene Idee", "Fallo a modo tuo", "Maak het van jou"],
   return: ["Back to lessons", "Volver a las clases", "Volver a las clases", "Retour aux cours", "Zurück zur Auswahl", "Torna alle lezioni", "Terug naar de lessen"],
-  audio: ["Voice tips", "Consejos de voz", "Consejos de voz", "Conseils audio", "Gesprochene Tipps", "Consigli vocali", "Gesproken tips"],
+  audio: ["Teacher’s voice", "Voz del profe", "Voz del profe", "Voix du prof", "Erzählstimme", "Voce guida", "Vertelstem"],
   paperSteps: ["Step pictures", "Dibujos por pasos", "Dibujos por pasos", "Étapes en images", "Schrittbilder", "Passaggi illustrati", "Stappen in beeld"],
   guideContinue: [
     "Continue with step pictures", "Continuar con dibujos por pasos", "Seguir con dibujos por pasos",
@@ -33,13 +36,13 @@ export const messages = {
     "Begin bij de stip. Probeer de nieuwe rode lijnen te tekenen."
   ],
   coach: [
-    "Read the steps together. The voice gives tips for each movement.",
-    "Lean juntos los pasos. La voz da consejos para cada movimiento.",
-    "Leed juntos los pasos. La voz da consejos para cada movimiento.",
-    "Lisez les étapes ensemble. La voix donne des conseils pour chaque geste.",
-    "Lest die Schritte zusammen. Die Stimme gibt Tipps zu jeder Bewegung.",
-    "Leggete insieme i passaggi. La voce dà consigli per ogni movimento.",
-    "Lees samen de stappen. De stem geeft tips bij elke beweging."
+    "Look together first. Start at the dot and follow the red lines on your own paper. Tiny details are optional.",
+    "Primero miren juntos. Empiecen en el puntito y sigan las líneas rojas en su hoja. Pueden saltarse los detalles pequeños.",
+    "Primero mirad juntos. Empezad en el puntito y seguid las líneas rojas en el papel. Podéis saltaros los detalles pequeños.",
+    "Observez ensemble. Sur le papier, partez du petit point et suivez les traits rouges. Vous pouvez laisser de côté les petits détails.",
+    "Schaut erst gemeinsam hin. Beginnt am Punkt und zeichnet die roten Linien auf eurem Papier nach. Kleine Details könnt ihr weglassen.",
+    "Prima osservate insieme. Partite dal puntino e seguite le linee rosse sul vostro foglio. Potete saltare i piccoli dettagli.",
+    "Kijk eerst samen. Begin bij de stip en volg de rode lijnen op je eigen papier. Kleine details mag je overslaan."
   ],
   invite: [
     "Draw on separate sheets. Let your child pick a detail for both of you to try.",

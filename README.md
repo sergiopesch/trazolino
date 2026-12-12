@@ -6,16 +6,18 @@
 
 Draw a tree together, invent a jumper for a polar bear or build a snowy village. Trazolino shows a pencil moving across a read-only tldraw board. The child and their grown-up each draw on paper.
 
-[Christmas guide](docs/christmas.md) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
+[Christmas guide](docs/christmas.md) · [All 30 drawings](docs/media/christmas-gallery.jpg) · [Teaching notes](docs/christmas-art.md) · [Watch the snowman lesson](docs/media/snowman-es-419-excerpt.mp4) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
 
 ![Trazolino Christmas library with level buttons and illustrated drawing choices](docs/media/home.png)
 
 ## Draw together
 
+[Watch a 72-second Spanish excerpt](docs/media/snowman-es-419-excerpt.mp4) with [optional captions](docs/media/snowman-es-419-excerpt.vtt). This local recording shows the opening, hat, two snowballs, scarf, smile and final invitation. It skips some steps and shortens the quiet practice intervals. In the lesson, each family can pause for as long as they want.
+
 1. Pick a language and voice, a level and a picture. All 30 drawings are available from the start.
 2. Get two sheets of paper, pencils and any colours you like. A grown-up confirms they’ll stay throughout. Choose **At our pace** to decide when to move on.
-3. Look at the picture together. Read the question and let the child point to a shape or tell you what they see.
-4. Watch the pencil make one small part. The voice coaches the movement while the grown-up reads the picture-specific direction. Try it on your own sheets.
+3. Look at the picture together. Wave back at the snowman or try the gingerbread friend’s dance pose. Give the child time to point to something they notice.
+4. Listen to the direction. The same sentence appears on screen. Find the dot, watch the red line grow and try it on your own sheets.
 5. Choose **Replay** for another look, **Help** for a recorded tip or **More time** to keep drawing. Select the step number to revisit any part.
 6. Add colour or leave the lines as they are. Try the final idea together or invent a different one. This step waits until you finish.
 
@@ -25,13 +27,13 @@ Draw a tree together, invent a jumper for a polar bear or build a snowy village.
 
 | Level | Drawings | Practice |
 | --- | --- | --- |
-| Beginner | 10 pictures with 8–12 steps each | Big shapes, open curves and where lines meet |
-| Intermediate | 10 pictures with 11–18 steps each | Repeated shapes, balance and overlapping details |
-| Expert | 10 pictures with 12–17 steps each | Proportion, spaces between shapes, foreground and distance |
+| Beginner | 10 pictures with 9–18 steps each | Big shapes, open curves and where lines meet |
+| Intermediate | 10 pictures with 12–20 steps each | Repeated shapes, balance and overlapping details |
+| Expert | 10 pictures with 16–22 steps each | Proportion, spaces between shapes, foreground and distance |
 
-The three English voices are British, Irish and Scottish. The two Spanish options include Venezuelan-accented Latin American Spanish and Spanish from Spain. French, German, Italian and Dutch complete the nine options. The three English voices share written directions. Each voice has its own recordings for coaching and hints. [Listen with the transcript and timestamps](docs/media/christmas-voices.txt).
+The nine options are British, Irish and Scottish English, Latin American and Spain Spanish, French, German, Italian and Dutch. The three English speakers share written directions. The Christmas recordings use new synthetic voices. Latin American Spanish uses a Mexican voice in place of the original Venezuelan speaker. [Hear each snowman opening](docs/media/christmas-voices.mp3) or [follow the transcript](docs/media/christmas-voices.txt).
 
-Each tip is a continuous recording from the selected speaker. The line beside the speaker icon gives their exact words. The grown-up reads the picture-specific direction with the child. All 30 [instrumental scores](docs/christmas-music.md) were composed and synthesised locally. Both voice and music are optional. Music softens under the voice.
+We recorded the complete picture-specific instructions and separate Help prompts locally using [Piper](public/christmas/voices/NOTICE.md). The player runs these recordings at their original speed. All 30 [instrumental scores](docs/christmas-music.md) were composed and synthesised locally. Both voice and music are optional. Music softens under the voice.
 
 If the teaching board cannot display the drawing, the lesson stops and offers **Continue with step pictures**. The same step stays visible. Each new line is red with a dot where the pencil starts. This option uses still illustrations and preserves the language, voice and pacing controls. The tldraw SDK still enforces its licence.
 

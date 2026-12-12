@@ -194,11 +194,11 @@ test("packaged entry matches production configuration and ships only static publ
       "keyed build includes the home page",
     );
     assert.ok(
-      source.includes("/narration/clip-"),
-      "keyed build includes prepared instruction audio",
+      source.includes("/christmas/voices/") && source.includes("piper/"),
+      "keyed build includes the Christmas speech bank",
     );
     await access(
-      new URL("../dist/client/narration/NOTICE.md", import.meta.url),
+      new URL("../dist/client/christmas/voices/NOTICE.md", import.meta.url),
     );
     assert.ok(
       files.some((name) => /^Board-.*\.js$/.test(name)),

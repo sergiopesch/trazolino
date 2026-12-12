@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-// Keep the regional speaker's pitch and allow a little more time to follow.
-export const SPEECH_RATE = 0.92;
+// The pacing and breathing space are part of the recording. Avoid real-time stretching.
+export const SPEECH_RATE = 1;
 export function setSpeechPace(audio) {
   audio.preservesPitch = true;
   audio.defaultPlaybackRate = SPEECH_RATE;
@@ -16,7 +16,7 @@ export function stageTiming(stage, slow) {
   const spoken = take.durationMs / SPEECH_RATE;
   // Give each stroke time to follow the voice, including the lift before
   // moving to a new starting point. Show the tip during the short lead-in.
-  const lead = phase === "drawing" ? 350 : 0;
+  const lead = phase === "drawing" ? 850 : 0;
   const reveal = phase === "colour" ? Math.max(13000, spoken)
     : phase === "drawing" ? Math.max(4400, 2400 + strokes * 2000 + (strokes - 1) * 350, spoken - lead) : 0;
   const practice = phase === "explore" ? Infinity : phase === "see" ? 18000
@@ -96,8 +96,7 @@ export function useInterruption(onInterrupt) {
   }, []);
 }
 
-// A few original clips have a transient in the last two milliseconds of
-// trailing silence. Taper that tail only, leaving the onset at full level.
+// Ease out only in the padded end of the MP3, leaving the onset at full level.
 // Use media time so a stall or a pause cannot fade the next syllable.
 export function tailGain(remaining) {
   return Math.max(0, Math.min(1, (remaining - 0.022) / 0.048));

@@ -4,7 +4,7 @@
 const ink = "#32332e", snow = "#fffaf0", ice = "#bce5ed", sky = "#81bfdb"
 const pine = "#26775d", mint = "#70bc94", red = "#e74e46", berry = "#b73340"
 const gold = "#ffbd43", lemon = "#ffec98", blush = "#ffa699", toast = "#ce8044"
-const ginger = "#985130", blue = "#335383"
+const ginger = "#985130", blue = "#244565", cream = "#ffdfa8", lagoon = "#3bd3b2"
 
 // Where one outline ends against another, only demonstrate the new line.
 // The remaining contour closes the colouring region without tracing over it.
@@ -37,13 +37,13 @@ const cottage = {
   title: ["Gingerbread cottage", "Casita de jengibre", "Casita de jengibre", "Maison en pain d’épices", "Lebkuchenhaus", "Casetta di pan di zenzero", "Peperkoekhuisje"],
   steps: [
     turn("wall", [
-      "Draw a wide rectangle for the walls in the lower half of the page.",
-      "Dibuja un rectángulo ancho para las paredes en la mitad de abajo de la hoja.",
-      "Dibuja un rectángulo ancho para las paredes en la mitad de abajo de la hoja.",
-      "Trace un grand rectangle pour les murs dans la moitié basse de la feuille.",
-      "Zeichne in der unteren Blatthälfte ein breites Rechteck für die Wände.",
-      "Disegna un rettangolo largo per le pareti nella metà inferiore del foglio.",
-      "Teken op de onderste helft van je papier een brede rechthoek voor de muren.",
+      "Let’s give our cottage sturdy walls. Draw a wide rectangle low on the page, with room for a roof.",
+      "Vamos a darle paredes firmes a la casita. Dibuja un rectángulo ancho abajo y deja espacio para el techo.",
+      "Vamos a darle paredes firmes a la casita. Dibuja un rectángulo ancho abajo y deja sitio para el tejado.",
+      "Pour des murs solides, trace un large rectangle en bas de ta feuille. Laisse de la place pour le toit.",
+      "Unser Häuschen braucht feste Wände. Zeichne unten ein breites Rechteck. Lass oben Platz fürs Dach.",
+      "Diamo alla casetta dei muri robusti. Disegna un rettangolo largo in basso e lascia spazio per il tetto.",
+      "Ons huisje krijgt stevige muren. Teken onderaan een brede rechthoek. Laat ruimte voor het dak.",
     ], ["M62 138 H258 V237 Q258 244 249 244 H71 Q62 244 62 237 Z", toast]),
 
     turn("roofLeft", [
@@ -67,13 +67,13 @@ const cottage = {
     ], ["M160 55 L258 138"]),
 
     turn("parallel", [
-      "Follow the roof a finger above it. Curl both ends back to the walls.",
-      "Repite la forma del techo un dedo más arriba. Curva las puntas hacia las paredes.",
-      "Repite la forma del tejado un dedo más arriba. Curva las puntas hacia las paredes.",
-      "Suis le toit un doigt plus haut. Arrondis les bouts jusqu’aux murs.",
-      "Folge dem Dach einen Fingerbreit darüber. Biege die Enden zu den Wänden.",
-      "Segui il tetto un dito più in alto. Curva le punte fino ai muri.",
-      "Volg het dak een vingerbreed hoger. Buig de uiteinden terug naar de muren.",
+      "Give the roof a coat of icing. Curl out from one corner, follow the peak, then curl back in.",
+      "Cubre el techo con glaseado. Sal en curva desde una esquina, sigue la punta y vuelve en curva.",
+      "Cubre el tejado de glaseado. Sal en curva de una esquina, sigue el pico y vuelve en curva.",
+      "Pour le glaçage, arrondis le premier coin, suis la pointe du toit et arrondis l’autre coin.",
+      "Für den Zuckerguss biegst du an einer Ecke nach außen, folgst dem Dach und biegst zur anderen Ecke zurück.",
+      "Per la glassa, fai una curva all’angolo, segui la punta del tetto e curva verso l’altro angolo.",
+      "Maak een laag glazuur. Krul bij de hoek naar buiten, volg de dakpunt en krul weer naar binnen.",
     ], joined("M62 138 C42 155 27 130 43 116 L151 26 Q160 18 169 26 L277 116 C293 130 278 155 258 138", "L160 55", snow)),
 
     turn("chimney", [
@@ -84,7 +84,17 @@ const cottage = {
       "Setz einen Schornstein auf die rechte Dachseite. Gib ihm einen breiten Rand.",
       "Sul lato destro del tetto disegna un comignolo con un bordo spesso.",
       "Zet een schoorsteen op de rechterkant van het dak. Geef hem een dikke rand.",
-    ], ["M217 66 V39 H245 V89", ginger], ["M213 39 Q208 39 208 31 Q208 23 214 23 H248 Q254 23 254 31 Q254 39 249 39 Z", snow, ink, 4]),
+    ], joined("M217 66 V39 H245 V89", "L217 66", ginger, 4), ["M217 39 Q207 39 207 31 Q207 23 215 23 H248 Q255 23 255 31 Q255 39 245 39", snow, ink, 4]),
+
+    turn("bumps", [
+      "Let icing drip under the roof. Join little round dips from wall to wall.",
+      "Deja que el glaseado gotee bajo el techo. Une curvitas de pared a pared.",
+      "Deja que el glaseado gotee bajo el tejado. Une pequeñas curvas de pared a pared.",
+      "Fais couler le glaçage sous le toit. Relie des petits creux arrondis d’un mur à l’autre.",
+      "Lass den Zuckerguss tropfen. Zeichne kleine Bögen von einer Wand zur anderen unter das Dach.",
+      "Fai gocciolare la glassa sotto il tetto. Unisci piccoli archi verso il basso da un muro all’altro.",
+      "Laat het glazuur onder het dak druipen. Maak een rij boogjes omlaag van muur tot muur.",
+    ], joined("M62 138 Q72 157 82 141 Q96 164 108 142 Q121 155 134 141 Q148 162 160 141 Q172 158 183 141 Q198 163 211 141 Q224 154 232 141 Q246 162 258 138", "H62", snow, 3.4)),
 
     turn("door", [
       "For the door, start low in the middle and arch back down.",
@@ -104,7 +114,7 @@ const cottage = {
       "Zeichne ein kleines Rechteck links neben die Tür. Lass rundherum etwas Wand frei.",
       "Disegna una finestra rettangolare a sinistra della porta. Lascia un po’ di parete intorno.",
       "Zet een klein rechthoekig raam links van de deur. Laat rondom wat muur vrij.",
-    ], ["M81 161 H117 V199 H81 Z", gold, ink, 4]),
+    ], ["M81 165 H117 V203 H81 Z", gold, ink, 4]),
 
     turn("windowRight", [
       "Set another window on the right. Look across to line up the tops.",
@@ -114,7 +124,7 @@ const cottage = {
       "Setz rechts ein weiteres Fenster ein. Schau, ob beide oben gleich hoch sind.",
       "Aggiungi una finestra a destra. Guarda se iniziano alla stessa altezza.",
       "Zet rechts nog een raam. Kijk of de bovenkanten even hoog zitten.",
-    ], ["M203 161 H239 V199 H203 Z", gold, ink, 4]),
+    ], ["M203 165 H239 V203 H203 Z", gold, ink, 4]),
 
     turn("pane", [
       "Draw a short line down each window. Stop at the bottom edge.",
@@ -124,7 +134,17 @@ const cottage = {
       "Zieh in jedem Fenster einen kurzen Strich von oben bis zum unteren Rand.",
       "Traccia una linea verticale in ogni finestra. Fermati al bordo in basso.",
       "Trek in elk raam een kort lijntje omlaag. Stop bij de onderrand.",
-    ], line("M99 161 V199"), line("M221 161 V199")),
+    ], line("M99 165 V203", 3), line("M221 165 V203", 3)),
+
+    turn("lines", [
+      "Now draw across each window. How many little panes can you count?",
+      "Ahora cruza cada ventana de lado a lado. ¿Cuántos cuadritos cuentas?",
+      "Ahora cruza cada ventana de lado a lado. ¿Cuántos cuadritos cuentas?",
+      "Trace un trait en travers de chaque fenêtre. Combien de petits carreaux vois-tu ?",
+      "Zieh jetzt einen Querstrich durch jedes Fenster. Wie viele kleine Scheiben zählst du?",
+      "Ora traccia una linea da un lato all’altro di ogni finestra. Quanti vetri conti?",
+      "Trek nu een streep dwars door elk raam. Hoeveel kleine ruitjes tel je?",
+    ], line("M81 184 H117", 3), line("M203 184 H239", 3)),
 
     turn("littleCircle", [
       "Draw a round sweet above the door. Leave a little space around it.",
@@ -144,7 +164,7 @@ const cottage = {
       "Beginn oben am Bonbon. Folge dem Bogen und dreh eine Spirale nach innen.",
       "Parti dall’alto della caramella. Segui la curva a spirale verso il centro.",
       "Begin bovenaan het snoepje. Volg de bocht en draai naar binnen in een spiraal.",
-    ], line("M160 88 C184 94 171 128 151 120 C138 113 145 95 156 98 C170 100 164 116 156 110", 4, red)),
+    ], line("M160 88 C183 96 176 125 156 122 C140 120 142 99 155 98 C167 97 168 112 157 110", 4, red)),
 
     turn("pattern", [
       "Take turns inventing sweets for the icing. Try circles along both slopes.",
@@ -165,6 +185,16 @@ const cottage = {
       "Metti un pomello tondo sulla porta, un po’ distante dal bordo.",
       "Zet een rond knopje op de deur, een stukje van de rand.",
     ], dot(173,207,5,gold,3)),
+
+    turn("heart", [
+      "A tiny heart can welcome a visitor. Join two bumps to a point inside the door.",
+      "Un corazón para dar la bienvenida. Dentro de la puerta, une dos curvas en una punta abajo.",
+      "Un corazón para dar la bienvenida. Dentro de la puerta, une dos curvas en una punta abajo.",
+      "Un cœur pour dire bienvenue ! Dans la porte, réunis deux bosses en une pointe vers le bas.",
+      "Ein Herz heißt Gäste willkommen. Zeichne auf die Tür zwei Bögen, die sich unten in einer Spitze treffen.",
+      "Un cuoricino dà il benvenuto. Sulla porta fai due gobbe che si uniscono in una punta in basso.",
+      "Een hartje heet je welkom. Zet twee boogjes op de deur en laat ze onderaan in een punt samenkomen.",
+    ], ["M160 182 C152 172 140 184 160 196 C180 184 168 172 160 182Z", snow, ink, 2.8]),
   ],
 }
 
@@ -174,13 +204,13 @@ const globe = {
   title: ["Snow globe", "Bola de nieve", "Bola de nieve", "Boule à neige", "Schneekugel", "Palla di neve", "Sneeuwbol"],
   steps: [
     turn("circle", [
-      "Swing a big circle high on the page. Save room below.",
-      "Haz un círculo grande en la parte alta de la hoja. Deja espacio abajo.",
-      "Haz un círculo grande en la parte alta de la hoja. Deja sitio debajo.",
-      "Trace un grand rond en haut de la feuille. Garde de la place en bas.",
-      "Zeichne weit oben einen großen Kreis. Lass unten Platz.",
-      "Disegna un cerchio grande in alto sul foglio. Lascia spazio sotto.",
-      "Teken hoog op je papier een grote cirkel. Laat onderaan ruimte vrij.",
+      "Try a circle in the air. Now draw it big on your page, with room below for the stand.",
+      "Prueba un círculo en el aire. Ahora hazlo grande en la hoja y deja espacio abajo para la base.",
+      "Prueba a hacer un círculo en el aire. Ahora hazlo grande en la hoja y deja sitio debajo para la base.",
+      "Fais un rond en l’air. Trace-le en grand sur ta feuille et garde de la place en bas pour le socle.",
+      "Mach einen Kreis in der Luft. Zeichne ihn jetzt groß aufs Blatt und lass unten Platz für den Sockel.",
+      "Fai un cerchio in aria. Ora disegnalo grande sul foglio e lascia spazio sotto per la base.",
+      "Maak een cirkel in de lucht. Teken hem nu groot op je papier en laat onderaan ruimte voor de voet.",
     ], dot(160, 118, 100, sky, 4.8)),
 
     turn("spread", [
@@ -214,14 +244,14 @@ const globe = {
     ], joined("M75 171 C122 143 190 193 245 171", "C208 234 113 234 75 171", snow, 4)),
 
     turn("triangle", [
-      "Make a tall triangle above the hill for a fir tree.",
-      "Haz un triángulo alto sobre la colina para el abeto.",
-      "Traza un triángulo alto sobre la colina para el abeto.",
-      "Trace un haut triangle au-dessus de la colline pour le sapin.",
-      "Zeichne über dem Hügel ein hohes Dreieck als Tanne.",
-      "Disegna un triangolo alto sopra la collina per fare l’abete.",
-      "Teken boven de heuvel een hoge driehoek voor een dennenboom.",
-    ], ["M95 147 L140 60 L185 147 Z", pine]),
+      "On the left, put a tall triangle above the snow for a fir tree. Save room on the right.",
+      "A la izquierda, dibuja un triángulo alto sobre la nieve para el abeto. Deja espacio a la derecha.",
+      "A la izquierda, dibuja un triángulo alto sobre la nieve para el abeto. Deja espacio a la derecha.",
+      "À gauche, pose un haut triangle au-dessus de la neige pour le sapin. Garde de la place à droite.",
+      "Setz links ein hohes Dreieck als Tanne über den Schnee. Lass rechts noch Platz.",
+      "A sinistra fai un triangolo alto sopra la neve per l’abete. Lascia spazio a destra.",
+      "Zet links een hoge driehoek als den boven de sneeuw. Laat rechts wat ruimte vrij.",
+    ], ["M83 147 L111 84 L139 147 Z", pine, ink, 4]),
 
     turn("trunk", [
       "From the snow, draw two short lines up to the tree for its trunk.",
@@ -231,17 +261,47 @@ const globe = {
       "Zieh für den Stamm zwei kurze Linien vom Schnee hinauf zum Baum.",
       "Dalla neve sali con due tratti corti fino all’albero per fare il tronco.",
       "Trek voor de stam twee korte lijntjes vanaf de sneeuw omhoog naar de boom.",
-    ], ["M134 164 Q133 157 134 147", ginger, ink, 4, "M134 164 V147 H146 V167Z"], line("M146 167 Q147 157 146 147", 4)),
+    ], ["M106 163 V147", ginger, ink, 3.5, "M106 163 V147 H116 V162Z"], line("M116 162 V147", 3.5)),
+
+    turn("houseWalls", [
+      "Let’s tuck a cabin into the globe. Start a little box on the snow beside your tree.",
+      "Vamos a meter una cabaña en la bola. Dibuja una cajita sobre la nieve junto al árbol.",
+      "Vamos a meter una cabaña en la bola. Dibuja una caja pequeña sobre la nieve junto al árbol.",
+      "Glissons un chalet dans la boule. Trace un petit rectangle sur la neige à côté du sapin.",
+      "In die Kugel passt noch eine Hütte. Setz neben die Tanne ein kleines Rechteck auf den Schnee.",
+      "Mettiamo una baita nella sfera. Disegna un piccolo rettangolo sulla neve accanto all’abete.",
+      "Er past nog een huisje in de bol. Zet een kleine rechthoek op de sneeuw naast de den.",
+    ], joined("M146 166 V127 H195 V175", "Q168 171 146 166", red, 3.6)),
+
+    turn("roof", [
+      "Bring both top corners up to a peak. That triangle is the cabin’s snowy roof.",
+      "Une las dos esquinas de arriba con una punta. Ese triángulo es el techo nevado.",
+      "Une las dos esquinas de arriba con un pico. Ese triángulo es el tejado nevado.",
+      "Relie les coins du haut à une pointe. Ce triangle, c’est le toit enneigé du chalet.",
+      "Verbinde die oberen Ecken mit einer Spitze. Dieses Dreieck ist das verschneite Dach.",
+      "Unisci i due angoli in alto a una punta. Quel triangolo è il tetto innevato della baita.",
+      "Trek van de bovenhoeken lijnen naar een punt. Die driehoek is het besneeuwde dak.",
+    ], ["M146 127 L170 99 L195 127", snow, ink, 3.6]),
+
+    turn("littleDetails", [
+      "Draw a tiny window on the cabin. Later you can make it glow with colour.",
+      "Haz una ventanita en la cabaña. Más tarde, dale luz con un color.",
+      "Dibuja una ventanita en la cabaña. Luego podrás iluminarla con un color.",
+      "Dessine une petite fenêtre au chalet. Tout à l’heure, tu pourras l’éclairer avec de la couleur.",
+      "Zeichne ein winziges Fenster in die Hütte. Später kannst du es mit Farbe leuchten lassen.",
+      "Disegna una finestrella nella baita. Più tardi potrai illuminarla con il colore.",
+      "Teken een raampje in het huisje. Straks kun je het met kleur laten stralen.",
+    ], ["M162 137 H179 V154 H162Z", gold, ink, 3]),
 
     turn("distance", [
-      "Draw a smaller fir to the right. Which looks farther away?",
-      "Dibuja un abeto más pequeño a la derecha. ¿Cuál parece más lejano?",
-      "Dibuja un abeto más pequeño a la derecha. ¿Cuál parece más lejano?",
-      "Dessine un plus petit sapin à droite. Lequel semble plus loin ?",
-      "Zeichne rechts eine kleinere Tanne. Welche wirkt weiter weg?",
-      "Disegna un abete più piccolo a destra. Quale sembra più lontano?",
-      "Teken rechts een kleinere den. Welke lijkt verder weg?",
-    ], ["M190 148 L212 100 L234 148 Z", mint, ink, 4], ["M208 177 V148 H216 V177", ginger, ink, 3.5]),
+      "Give the little cabin a fir on the right, too. Try a smaller triangle and a short trunk. Which tree feels farther away?",
+      "Dale a la cabaña un abeto a la derecha. Prueba un triángulo menor y un tronco corto. ¿Qué árbol parece más lejano?",
+      "Pon un abeto a la derecha. Prueba con un triángulo más pequeño y un tronco corto. ¿Qué árbol parece más lejano?",
+      "À droite du chalet, fais un triangle plus petit et un tronc court. Quel sapin semble plus loin ?",
+      "Setz rechts neben die Hütte ein kleineres Dreieck mit einem kurzen Stamm. Welche Tanne wirkt weiter weg?",
+      "A destra della baita fai un triangolo più piccolo e un tronco corto. Quale abete sembra più lontano?",
+      "Zet rechts een kleinere driehoek met een korte stam. Welke den lijkt verder weg?",
+    ], ["M202 161 L218 117 L234 161 Z", mint, ink, 3.5], line("M218 161 V177", 4, ginger)),
 
     turn("shine", [
       "Follow the glass just inside the upper left edge for a shine.",
@@ -261,7 +321,17 @@ const globe = {
       "Sucht abwechselnd freie Stellen. Tupfe Schnee hinein oder lass den Himmel frei.",
       "Cercate a turno spazi liberi. Prova qualche puntino di neve o lascia il cielo libero.",
       "Zoek om de beurt lege plekjes. Zet wat stipjes sneeuw of laat de lucht leeg.",
-    ], ...[[88,132],[109,92],[170,47],[184,97],[222,77],[245,118],[174,160]].map(([x,y]) => dot(x,y,4,snow,2.5))),
+    ], ...[[82,118],[134,98],[161,63],[199,92],[221,76],[245,118]].map(([x,y]) => dot(x,y,3.5,snow,2))),
+
+    turn("pattern", [
+      "Would you like a star on the stand? Try four points or invent a design together.",
+      "¿Una estrella en la base? Prueba con cuatro puntas o inventen juntos un diseño.",
+      "¿Una estrella en la base? Prueba con cuatro puntas o inventad juntos un diseño.",
+      "Une étoile sur le socle ? Essaie quatre pointes ou inventez un dessin ensemble.",
+      "Ein Stern auf dem Sockel? Versuch es mit vier Spitzen oder erfindet zusammen ein Muster.",
+      "Una stella sulla base? Prova con quattro punte o inventate insieme un disegno.",
+      "Een ster op de voet? Probeer vier punten of verzin samen een patroon.",
+    ], sparkle(160, 232, 8)),
   ],
 }
 
@@ -271,13 +341,13 @@ const sleigh = {
   title: ["Santa’s sleigh", "Trineo de Santa", "Trineo de Papá Noel", "Traîneau du père Noël", "Weihnachtsschlitten", "Slitta di Babbo Natale", "Kerstslee"],
   steps: [
     turn("band", [
-      "High on the left, start a long dip. Curl up on the right.",
-      "Empieza arriba a la izquierda. Baja en una curva larga y sube a la derecha.",
-      "Empieza arriba a la izquierda. Baja en una curva larga y sube a la derecha.",
-      "Pars en haut à gauche. Descends en une longue courbe puis remonte à droite.",
-      "Beginne links oben. Schwinge in einem langen Bogen nach unten und rechts wieder hoch.",
-      "Parti in alto a sinistra. Scendi con una lunga curva e risali a destra.",
-      "Begin linksboven. Buig in een lange bocht omlaag en ga rechts weer omhoog.",
+      "Let’s start with the sleigh’s rim. Dip down from the left and curl up on the right. Save space above.",
+      "Empieza por el borde del trineo. Baja en curva desde la izquierda y sube a la derecha. Deja espacio arriba.",
+      "Empieza por el borde del trineo. Baja en curva desde la izquierda y sube a la derecha. Deja sitio arriba.",
+      "Pour le bord du traîneau, descends en courbe à gauche, puis remonte à droite. Laisse de la place au-dessus.",
+      "Für den Schlittenrand schwingst du von links nach unten und rechts wieder hoch. Lass oben Platz.",
+      "Inizia dal bordo della slitta. Scendi in curva da sinistra e risali a destra. Lascia spazio sopra.",
+      "Begin met de rand van de slee. Ga in een bocht omlaag vanaf links en rechts weer omhoog. Laat boven ruimte.",
     ], ["M48 86 C92 85 86 150 163 150 Q228 150 257 111"]),
 
     turn("insideCurve", [
@@ -302,13 +372,14 @@ const sleigh = {
 
     turn("secondLine", [
       "Under the sleigh, draw two short U shapes. Leave a wide gap between them.",
-      "Debajo del trineo, traza dos letras U cortas y bien separadas.",
-      "Debajo del trineo, traza dos letras U cortas y bien separadas.",
+      "Debajo del trineo, traza dos curvas cortas en forma de U, bien separadas.",
+      "Debajo del trineo, traza dos curvas cortas en forma de U, bien separadas.",
       "Sous le traîneau, dessine deux petits U bien espacés.",
       "Zeichne unter den Schlitten zwei kurze U mit viel Abstand.",
       "Sotto la slitta disegna due piccole U ben distanti.",
       "Teken twee korte U’s onder de slee. Laat er veel ruimte tussen.",
-    ], ["M94 201 V226 H108 V201", ginger, ink, 4], ["M188 201 V226 H202 V201", ginger, ink, 4]),
+    ], ["M94 201 V215 C94 229 108 229 108 215 V201", ginger, ink, 4],
+       ["M188 201 V215 C188 229 202 229 202 215 V201", ginger, ink, 4]),
 
     turn("bend", [
       "Glide under the supports and curl the runner up on the right.",
@@ -328,7 +399,7 @@ const sleigh = {
       "Runde die Spitze der Kufe ab. Kehre unten zum Anfang zurück.",
       "Arrotonda la punta del pattino. Torna al punto di partenza passando sotto.",
       "Rond de punt af. Ga onderlangs terug naar waar je begon.",
-    ], joined("M260 199 C258 172 301 177 291 210 Q282 242 235 242 H48 Q32 234 48 226", "H226 C251 226 261 214 260 199", gold)),
+    ], joined("M260 199 C260 173 301 173 293 207 Q286 242 235 242 H48 Q32 234 48 226", "H226 C251 226 261 214 260 199", gold)),
 
     turn("hiddenPart", [
       "Tuck a tall present behind the rim. Stop both sides at the rim.",
@@ -338,7 +409,7 @@ const sleigh = {
       "Versteck ein hohes Paket hinter dem Rand. Lass die Seiten am Streifen enden.",
       "Infila un regalo alto dietro il bordo. Ferma i due lati alla striscia.",
       "Stop een hoog cadeau achter de rand. Laat elke kant stoppen bij de strook.",
-    ], joined("M108 135 V61 H183 V149", "Q134 154 108 135", pine)),
+    ], joined("M108 133 V61 H183 V149", "Q134 154 108 133", pine)),
 
     turn("parallel", [
       "Run two ribbon lines straight down the middle of the present.",
@@ -371,14 +442,24 @@ const sleigh = {
     ], ["M139 56 C91 59 115 3 141 49", gold, ink, 4], ["M151 49 C176 -1 211 55 153 56", gold, ink, 4]),
 
     turn("smallInside", [
-      "Fit a smaller gift inside the sleigh on the right. Draw two lines for its ribbon.",
-      "Coloca un regalo más pequeño a la derecha del trineo. Haz dos líneas para la cinta.",
-      "Coloca un regalo más pequeño a la derecha del trineo. Haz dos líneas para la cinta.",
-      "Glisse un cadeau plus petit à droite dans le traîneau. Trace deux traits pour son ruban.",
-      "Setz rechts ein kleineres Paket in den Schlitten. Zieh zwei Linien für das Band.",
-      "Metti un regalo più piccolo a destra nella slitta. Traccia due linee per il nastro.",
-      "Zet rechts een kleiner pakje in de slee. Trek twee lijnen voor het lint.",
-    ], joined("M191 147 L188 93 L236 86 L242 127", "Q227 140 191 147", ice, 4), ["M204 91 L207 144", red, ink, 3.5, "M207 144 L204 91 L216 89 L219 139Z"], line("M216 89 L219 139", 3.5)),
+      "Tilt a smaller present on the right. Let the curved rim hide its bottom too.",
+      "Inclina un regalo más pequeño a la derecha. Deja que el borde curvo tape la parte de abajo.",
+      "Inclina un regalo más pequeño a la derecha. Deja que el borde curvo oculte la parte de abajo.",
+      "Penche un petit cadeau à droite. Le bord du traîneau cache aussi le bas de ce paquet.",
+      "Kipp rechts ein kleineres Geschenk zur Seite. Der Schlittenrand verdeckt auch hier den unteren Teil.",
+      "Inclina un pacchetto più piccolo a destra. Lascia che il bordo nasconda anche la sua base.",
+      "Zet rechts een kleiner pakje schuin. Laat de rand ook hier de onderkant verbergen.",
+    ], joined("M195 147 L188 93 L236 86 L242 126", "Q227 140 195 147", ice, 4)),
+
+    turn("textureLine", [
+      "Follow the tilt with two ribbon lines. Lift your pencil between the lines.",
+      "Sigue la inclinación con dos líneas para la cinta. Levanta el lápiz entre las dos.",
+      "Sigue la inclinación con dos líneas para la cinta. Levanta el lápiz entre ambas.",
+      "Incline les deux traits du ruban comme le cadeau. Lève ton crayon entre les traits.",
+      "Zieh zwei schräge Linien als Band, so schräg wie das Päckchen. Heb den Stift dazwischen ab.",
+      "Per il nastro fai due linee inclinate come il pacchetto. Alza la matita tra una linea e l’altra.",
+      "Zet twee strepen voor het lint, net zo schuin als het pakje. Til je potlood tussendoor op.",
+    ], ["M205 90 L212 142", red, ink, 3.4, "M212 142 L205 90 L217 89 L224 137Z"], line("M217 89 L224 137", 3.4)),
 
     turn("pattern", [
       "Each of you can invent a pattern on the sleigh. Try a star and three dots.",
@@ -388,7 +469,17 @@ const sleigh = {
       "Erfindet je ein Muster für euren Schlitten. Probier einen Stern und drei Punkte.",
       "Inventate un motivo per ogni slitta. Prova una stella e tre puntini.",
       "Bedenk elk een patroon voor de slee. Probeer een ster en drie stippen.",
-    ], sparkle(106, 169, 17), dot(140,183,4,gold), dot(160,184,4,gold), dot(180,183,4,gold)),
+    ], sparkle(95, 171, 12), dot(133,182,4,gold), dot(160,184,4,gold), dot(187,182,4,gold)),
+
+    turn("spacedLines", [
+      "Can you make the sleigh fly? Flick a few short lines behind it, on the left.",
+      "¿Cómo harías volar el trineo? Traza unas rayitas detrás, a la izquierda.",
+      "¿Cómo harías volar el trineo? Traza unas rayitas detrás, a la izquierda.",
+      "Comment faire voler le traîneau ? Fais quelques traits rapides derrière lui, à gauche.",
+      "Fliegt der Schlitten? Setz links hinter den Schlitten ein paar kurze, schnelle Striche.",
+      "Come puoi far volare la slitta? Fai qualche trattino veloce dietro, a sinistra.",
+      "Hoe laat je de slee vliegen? Maak links achter de slee een paar snelle streepjes.",
+    ], line("M49 155 H26", 4), line("M51 174 H36", 4), line("M60 193 H20", 4)),
   ],
 }
 
@@ -398,25 +489,34 @@ const bear = {
   title: ["Christmas polar bear", "Oso polar navideño", "Oso polar navideño", "Ours polaire de Noël", "Weihnachtseisbär", "Orso polare di Natale", "Kerstijsbeer"],
   steps: [
     turn("head", [
-      "Draw a wide, round head. Save half the page for a Christmas jumper.",
-      "Haz una cabeza ancha y redonda. Reserva media hoja para el suéter navideño.",
-      "Dibuja una cabeza ancha y redonda. Reserva media hoja para el jersey navideño.",
-      "Dessine une tête large et ronde. Garde une demi-page pour le pull de Noël.",
-      "Zeichne einen breiten, runden Kopf. Lass eine halbe Seite für den Weihnachtspulli.",
-      "Disegna una testa larga e tonda. Lascia mezzo foglio per il maglione di Natale.",
-      "Teken een brede, ronde kop. Houd een half vel vrij voor de kersttrui.",
-    ], ["M160 32 C108 32 82 67 82 105 C82 167 238 167 238 105 C238 67 212 32 160 32Z", snow]),
+      "High on your paper, round the bear’s head out at the cheeks. Save the lower half for a jumper.",
+      "Arriba en la hoja, haz la cabeza redonda y ancha en las mejillas. Deja la mitad de abajo para el suéter.",
+      "Arriba en la hoja, haz la cabeza redonda y ancha en las mejillas. Reserva la mitad de abajo para el jersey.",
+      "En haut de la feuille, arrondis la tête de l’ours en élargissant les joues. Garde la moitié du bas pour le pull.",
+      "Zeichne oben einen runden Bärenkopf mit breiten Wangen. Lass die untere Hälfte für den Pulli frei.",
+      "In alto disegna la testa tonda dell’orso, più larga alle guance. Lascia la metà in basso per il maglione.",
+      "Teken bovenaan een ronde berenkop. Maak hem breed bij de wangen. Bewaar de onderste helft voor de trui.",
+    ], ["M160 28 C107 28 71 62 71 103 C71 171 249 171 249 103 C249 62 213 28 160 28Z", snow]),
 
     turn("ears", [
-      "Pop a round ear out on each side, with a smaller curve inside.",
-      "Agrega una oreja redonda a cada lado con una curva más pequeña adentro.",
-      "Añade una oreja redonda a cada lado con una curva más pequeña dentro.",
-      "Ajoute une oreille ronde de chaque côté, avec une courbe plus petite dedans.",
-      "Setz an jede Seite ein rundes Ohr mit einem kleineren Bogen darin.",
-      "Aggiungi un orecchio tondo per lato con un arco più piccolo dentro.",
-      "Zet aan elke kant een rond oor met een kleiner boogje erin.",
-    ], ["M87 75 C48 55 96 -2 120 41", snow], ["M96 59 Q84 39 106 47", blush, ink, 3.5],
-       ["M200 41 C224 -2 272 55 233 75", snow], ["M214 47 Q236 39 224 59", blush, ink, 3.5]),
+      "Pop a round ear out on each side of the head. How far apart are yours?",
+      "Dibuja una oreja redonda a cada lado de la cabeza. ¿Qué espacio quedó entre ellas?",
+      "Para las orejas, dibuja un arco a cada lado de la cabeza. ¿Cuánto espacio has dejado entre ellas?",
+      "Fais dépasser une oreille ronde de chaque côté de la tête. Quel espace reste entre les deux ?",
+      "Lass an jeder Seite des Kopfes ein rundes Ohr abstehen. Wie weit liegen deine Ohren auseinander?",
+      "Fai spuntare un orecchio tondo per lato. Quanto spazio c’è tra le orecchie?",
+      "Laat aan elke kant van de kop een rond oor uitsteken. Hoe ver staan jouw oren uit elkaar?",
+    ], ["M82 65 C32 32 93 -11 116 37", snow], ["M204 37 C227 -11 288 32 238 65", snow]),
+
+    turn("insideCurve", [
+      "Nest a little curved line in each ear. Follow the outer edge with your eyes.",
+      "Traza una curva pequeña en cada oreja. Sigue el borde de afuera con la mirada.",
+      "Traza una pequeña curva en cada oreja. Sigue el borde exterior con la mirada.",
+      "Glisse un petit arc dans chaque oreille. Suis le bord de l’œil.",
+      "Setz einen kleinen Bogen in jedes Ohr. Folge dem äußeren Rand mit den Augen.",
+      "Disegna un piccolo arco dentro ogni orecchio. Segui il bordo esterno con lo sguardo.",
+      "Zet in elk oor een klein boogje. Volg de buitenrand met je ogen.",
+    ], ["M89 55 C70 41 93 26 105 43", blush, ink, 3.6], ["M215 43 C227 26 250 41 231 55", blush, ink, 3.6]),
 
     turn("wideOval", [
       "Nest a wide oval low on the face for a soft muzzle.",
@@ -426,7 +526,7 @@ const bear = {
       "Zeichne für die Schnauze ein breites Oval in die untere Gesichtshälfte.",
       "Per il muso disegna un ovale largo nella parte bassa del viso.",
       "Teken onderaan de kop een breed ovaal voor de snuit.",
-    ], oval(160, 111, 33, 24, ice, 3.5)),
+    ], oval(160, 111, 34, 25, cream, 3.5)),
 
     turn("firstEye", [
       "Place one little eye above and to the left of the muzzle.",
@@ -436,7 +536,7 @@ const bear = {
       "Setz ein kleines Auge links oberhalb der Schnauze.",
       "Metti un occhietto in alto a sinistra del muso.",
       "Zet links boven de snuit een klein oogje.",
-    ], dot(119,83,5)),
+    ], dot(118, 80, 9, ink, 2.5)),
 
     turn("secondEye", [
       "Look across to the right for the other eye. Leave a space between them.",
@@ -446,7 +546,18 @@ const bear = {
       "Schau nach rechts zum zweiten Auge. Lass Platz zwischen den Augen.",
       "Guarda a destra per il secondo occhio. Lascia spazio tra gli occhi.",
       "Kijk naar rechts voor het andere oog. Laat ruimte tussen de ogen.",
-    ], dot(201,83,5)),
+    ], dot(202, 80, 9, ink, 2.5)),
+
+    turn("tiny", [
+      "Save a tiny circle of white high in each eye. See how the eyes sparkle?",
+      "Reserva un circulito blanco arriba en cada ojo. ¿Ves cómo se iluminan?",
+      "Deja un circulito blanco en la parte alta de cada ojo. ¿Ves cómo brillan?",
+      "Garde un petit rond blanc en haut de chaque œil. Tu vois comme les yeux brillent ?",
+      "Lass oben in jedem Auge einen kleinen Kreis weiß. Siehst du die Augen funkeln?",
+      "Lascia un cerchietto bianco in alto in ogni occhio. Vedi come brillano gli occhi?",
+      "Laat boven in elk oog een klein rondje wit. Zie je de oogjes glinsteren?",
+    ], ["M115 73 C119 73 119 79 115 79 C111 79 111 73 115 73Z", snow, snow, 1.4],
+       ["M199 73 C203 73 203 79 199 79 C195 79 195 73 199 73Z", snow, snow, 1.4]),
 
     turn("nose", [
       "Round the corners of a little upside-down triangle for the nose.",
@@ -456,27 +567,37 @@ const bear = {
       "Runde für die Nase die Ecken eines kleinen umgedrehten Dreiecks ab.",
       "Per il naso arrotonda gli angoli di un triangolino capovolto.",
       "Rond de hoekjes van een omgekeerd driehoekje af voor de neus.",
-    ], ["M150 102 Q147 97 160 97 Q173 97 170 102 Q160 120 150 102Z", ink, ink, 3]),
+    ], ["M148 103 Q142 96 160 96 Q178 96 172 103 Q160 118 148 103Z", ink, ink, 3]),
 
     turn("smileSoft", [
-      "Try a little smile under the nose, or leave it out. Copy your bears’ faces together.",
-      "Prueba una sonrisa bajo la nariz o déjala fuera. Imiten las caras de sus osos.",
-      "Prueba una sonrisa bajo la nariz o déjala fuera. Imitad las caras de vuestros osos.",
-      "Tu peux ajouter un sourire sous le nez ou le laisser de côté. Imitez vos ours.",
-      "Du kannst unter der Nase ein Lächeln ergänzen oder es weglassen. Macht eure Bären nach.",
-      "Puoi fare un sorriso sotto il naso oppure no. Imitate le facce dei vostri orsi.",
-      "Je mag een lachje onder de neus tekenen of weglaten. Doe samen jullie beren na.",
-    ], line("M146 117 Q160 131 174 117")),
+      "For a smile, try two little curves under the nose, or leave them out. Can you make that face too?",
+      "Para la sonrisa, prueba dos curvitas bajo la nariz o déjala sin dibujar. ¿Puedes poner esa cara?",
+      "Para la sonrisa, prueba dos curvitas bajo la nariz o déjala sin dibujar. ¿Puedes poner esa cara?",
+      "Pour le sourire, essaie deux courbes sous le nez ou laisse le museau tel quel. Peux-tu faire la même tête ?",
+      "Zwei Bögen unter der Nase zaubern ein Lächeln. Du darfst sie auch weglassen. Kannst du so schauen wie dein Bär?",
+      "Prova due piccole curve sotto il naso per il sorriso, o lascialo così. Riesci a fare la stessa faccia?",
+      "Twee boogjes onder de neus maken een glimlach. Je mag ze ook weglaten. Kun jij net zo kijken als je beer?",
+    ], line("M144 117 Q151 127 160 116 Q169 127 176 117", 3.5)),
+
+    turn("spots", [
+      "What if the cold made our bear blush? Try two soft ovals for cheeks.",
+      "¿Y si el frío le pone los cachetes rosados? Prueba con dos óvalos suaves.",
+      "¿Y si el frío le pone las mejillas rosas? Prueba con dos óvalos suaves.",
+      "Et si le froid faisait rougir notre ours ? Essaie deux petits ovales pour les joues.",
+      "Hat der Bär vor Kälte rote Wangen? Versuch es mit zwei kleinen Ovalen.",
+      "E se il freddo facesse arrossire l’orso? Prova due piccoli ovali per le guance.",
+      "Krijgt de beer rode wangen van de kou? Probeer twee kleine ovalen voor de wangetjes.",
+    ], oval(102, 107, 11, 6, blush, 2.5), oval(218, 107, 11, 6, blush, 2.5)),
 
     turn("body", [
-      "Start at one cheek. Curve down and across for a jumper wider than the head.",
-      "Empieza en una mejilla. Baja en curva y cruza para hacer un suéter más ancho que la cabeza.",
-      "Empieza en una mejilla. Baja en curva y cruza para hacer un jersey más ancho que la cabeza.",
-      "Pars d’une joue. Descends en courbe, puis dessine un pull plus large que la tête.",
-      "Fang an einer Wange an. Zieh einen Bogen hinunter und mach den Pulli breiter als den Kopf.",
-      "Parti da una guancia. Scendi in curva e disegna un maglione più largo della testa.",
-      "Begin bij een wang. Buig omlaag en teken een trui die breder is dan de kop.",
-    ], joined("M104 138 Q52 156 41 224 Q36 249 65 249 Q160 263 255 249 Q284 249 279 224 Q268 156 216 138", "Q160 165 104 138", red)),
+      "Start below one cheek. Curve out and down, sweep across, then up to the other cheek. A cosy jumper!",
+      "Empieza debajo de un cachete. Baja en curva, cruza y sube al otro cachete. ¡Un suéter calentito!",
+      "Empieza bajo una mejilla. Baja en curva, cruza y sube hasta la otra mejilla. ¡Un jersey calentito!",
+      "Pars sous une joue. Descends en arrondi, traverse et remonte sous l’autre joue. Un pull bien chaud !",
+      "Fang unter einer Wange an. Mach einen Bogen nach unten, dann quer und wieder hoch. Ein kuscheliger Pulli!",
+      "Parti sotto una guancia. Scendi in curva, vai di lato e risali sotto l’altra guancia. Che bel maglione caldo!",
+      "Begin onder één wang. Buig naar buiten en omlaag, steek over en ga omhoog naar de andere wang. Een warme trui!",
+    ], joined("M105 144 Q48 155 39 225 Q36 248 64 250 Q160 263 256 250 Q284 248 281 225 Q272 155 215 144", "Q160 165 105 144", red)),
 
     turn("band", [
       "Follow the chin with a dipping collar. Leave a narrow gap.",
@@ -486,7 +607,7 @@ const bear = {
       "Folge mit dem Kragen der Kinnlinie. Lass einen schmalen Abstand.",
       "Segui il mento con la curva del colletto. Lascia un po’ di spazio.",
       "Volg de kin met een gebogen kraag. Laat een smalle ruimte ertussen.",
-    ], joined("M104 138 Q160 202 216 138", "Q160 165 104 138", pine, 4)),
+    ], joined("M105 144 Q160 202 215 144", "Q160 165 105 144", pine, 4)),
 
     turn("lines", [
       "Draw two sleeve seams up from the hem. Let them lean in.",
@@ -496,7 +617,7 @@ const bear = {
       "Zeichne die Ärmelnähte von unten nach oben. Neige sie zur Mitte.",
       "Disegna le cuciture delle maniche dal basso. Inclinale verso il centro.",
       "Trek de mouwnaden vanaf de onderrand omhoog. Laat ze naar binnen leunen.",
-    ], line("M83 251 Q84 222 95 196",4), line("M237 251 Q236 222 225 196",4)),
+    ], line("M83 252 Q84 222 95 196",4), line("M237 252 Q236 222 225 196",4)),
 
     turn("heart", [
       "Design a Christmas jumper together. Try a heart with two rounded bumps.",
@@ -516,7 +637,18 @@ const bear = {
       "Streu Schneepunkte um das Herz oder erfinde dein eigenes Muster.",
       "Spargi puntini di neve attorno al cuore o inventa un motivo tuo.",
       "Strooi sneeuwstippen rond het hart of bedenk je eigen patroon.",
-    ], ...[[110,180],[115,212],[128,237],[210,180],[205,212],[192,237],[72,202],[248,202]].map(([x,y]) => dot(x,y,4,snow,2))),
+    ], ...[[112,179],[114,211],[125,236],[208,179],[206,211],[195,236],[72,202],[248,202]].map(([x,y]) => dot(x,y,4,snow,2))),
+
+    turn("spacedLines", [
+      "To make a knitted collar, try a few little stitches. Tilt the outer ones towards the middle.",
+      "Para el cuello tejido, haz unas puntadas cortas. Inclina las de afuera hacia el centro.",
+      "Para el cuello de punto, haz unas puntadas cortas. Inclina las de los lados hacia el centro.",
+      "Pour un col en tricot, essaie quelques petits traits. Incline ceux des côtés vers le milieu.",
+      "Für den Strickkragen reichen ein paar kurze Striche. Neige die äußeren zur Mitte.",
+      "Per il collo di lana fai qualche punto corto. Inclina quelli ai lati verso il centro.",
+      "Teken een paar korte streepjes voor de gebreide kraag. Laat de buitenste naar het midden wijzen.",
+    ], line("M134 154 L131 164", 2.6, mint), line("M147 156 L145 170", 2.6, mint), line("M160 156 V171", 2.6, mint),
+       line("M173 156 L175 170", 2.6, mint), line("M186 154 L189 164", 2.6, mint)),
   ],
 }
 
@@ -526,13 +658,13 @@ const train = {
   title: ["Toy train", "Tren de juguete", "Tren de juguete", "Petit train", "Spielzeugzug", "Trenino", "Speelgoedtrein"],
   steps: [
     turn("trainBase", [
-      "Draw a long rectangle low on the page. Leave room for two wheels below.",
-      "Traza un rectángulo largo en la parte baja de la hoja. Deja espacio para dos ruedas debajo.",
-      "Traza un rectángulo largo en la parte baja de la hoja. Deja sitio para dos ruedas debajo.",
-      "Trace un long rectangle en bas de la feuille. Laisse de la place pour deux roues dessous.",
-      "Zeichne unten ein langes Rechteck. Lass darunter Platz für zwei Räder.",
-      "Disegna un rettangolo lungo in basso. Lascia spazio sotto per due ruote.",
-      "Teken laag op het papier een lange rechthoek. Laat eronder ruimte voor twee wielen.",
+      "Let’s make a platform for our toy train. Draw a long, thin rectangle with room for two wheels below.",
+      "Para la base del tren, dibuja un rectángulo largo y delgado. Deja espacio abajo para dos ruedas.",
+      "Para la base del tren, dibuja un rectángulo largo y estrecho. Deja sitio debajo para dos ruedas.",
+      "Pour la base du petit train, trace un rectangle long et fin. Garde de la place en dessous pour deux roues.",
+      "Zeichne ein langes, schmales Rechteck für den Boden der Lok. Lass darunter Platz für zwei Räder.",
+      "Per la base del trenino disegna un rettangolo lungo e stretto. Lascia spazio sotto per due ruote.",
+      "Teken een lange, smalle rechthoek voor de bodem van de trein. Laat eronder ruimte voor twee wielen.",
     ], ["M46 162 H274 Q283 162 283 174 Q283 186 274 186 H46 Q37 186 37 174 Q37 162 46 162Z", gold]),
 
     turn("trainCab", [
@@ -543,17 +675,27 @@ const train = {
       "Zeichne links das hohe Führerhaus. Halte rechts auf halber Höhe an.",
       "Disegna una cabina alta a sinistra. Fermati a metà del lato destro.",
       "Teken links een hoge cabine. Stop halverwege de rechterkant.",
-    ], joined("M52 162 V59 H145 V104", "L200 162", red)),
+    ], joined("M52 162 V59 H145 V101", "L162 162", red)),
 
     turn("trainBoiler", [
-      "Fit a long oval on the base. Let it cover the open corner of the cab.",
-      "Dibuja un óvalo largo sobre la base. Cubre la esquina abierta de la cabina.",
-      "Dibuja un óvalo largo sobre la base. Cubre la esquina abierta de la cabina.",
-      "Pose un long ovale sur la base. Couvre le coin ouvert de la cabine.",
-      "Setz ein langes Oval auf den Boden. Es verdeckt die offene Ecke des Führerhauses.",
-      "Disegna un ovale lungo sulla base. Copri l’angolo aperto della cabina.",
-      "Zet een lang ovaal op de bodem. Laat het de open hoek van de cabine bedekken.",
-    ], oval(200,128,76,34,pine,4.8)),
+      "Rest a long, rounded boiler on the base. Curve it over the cab’s open corner.",
+      "Apoya una caldera larga sobre la base. Redondea los extremos y tapa la esquina abierta de la cabina.",
+      "Apoya una caldera larga sobre la base. Redondea los extremos y tapa la esquina abierta de la cabina.",
+      "Pose une longue chaudière sur la base. Arrondis les bouts et cache le coin ouvert de la cabine.",
+      "Setz einen langen Kessel auf die Platte. Runde die Enden ab und verdecke die offene Ecke des Führerhauses.",
+      "Appoggia una lunga caldaia sulla base. Arrotonda le estremità e copri l’angolo aperto della cabina.",
+      "Zet een lange ketel op de onderkant. Maak de uiteinden rond en bedek de open hoek van de cabine.",
+    ], ["M162 162 C124 162 115 119 145 101 Q154 94 174 94 H244 C287 94 287 162 244 162", pine]),
+
+    turn("insideCurve", [
+      "Follow the front curve on the right, just inside the boiler. Leave a band for gold paint.",
+      "Sigue la curva de la derecha por dentro de la caldera. Deja una franja para pintar de dorado.",
+      "Sigue la curva de la derecha por dentro de la caldera. Deja una franja para pintar de dorado.",
+      "Suis la courbe de droite à l’intérieur de la chaudière. Garde une bande pour le doré.",
+      "Folge innen der rechten Rundung des Kessels. Lass einen Streifen für goldene Farbe.",
+      "Segui la curva a destra dentro la caldaia. Lascia una fascia per il colore dorato.",
+      "Volg de bocht rechts aan de binnenkant van de ketel. Laat een strook vrij om goud te kleuren.",
+    ], joined("M226 94 C265 96 265 160 226 162", "H244 C287 162 287 94 244 94", gold, 4)),
 
     turn("trainRoof", [
       "Arch a roof over the cab. Let both ends stick out.",
@@ -573,17 +715,37 @@ const train = {
       "Zeichne oben ins Führerhaus ein kleines Rechteck. Lass ringsum Platz.",
       "Disegna un rettangolino nella parte alta della cabina. Lascia spazio intorno.",
       "Teken een kleine rechthoek hoog in de cabine. Laat rondom ruimte vrij.",
-    ], ["M69 67 H111 V90 H69 Z", ice, ink, 4]),
+    ], ["M69 70 Q69 66 74 66 H113 Q118 66 118 70 V99 Q118 104 113 104 H74 Q69 104 69 99Z", ice, ink, 4]),
 
     turn("trainChimney", [
-      "Stand a tall, narrow chimney on top of the oval.",
-      "Levanta una chimenea alta y estrecha sobre el óvalo.",
-      "Levanta una chimenea alta y estrecha sobre el óvalo.",
-      "Dresse une cheminée haute et fine sur l’ovale.",
-      "Stell einen hohen, schmalen Schornstein auf das Oval.",
-      "Sull’ovale disegna un fumaiolo alto e stretto.",
-      "Zet een lange, smalle schoorsteen op het ovaal.",
-    ], ["M204 94 V39 H236 V98", red]),
+      "Let’s stand a narrow chimney on top of the boiler. Leave a little space above for steam.",
+      "Dibuja una chimenea angosta sobre la caldera. Deja un espacio arriba para el vapor.",
+      "Dibuja una chimenea estrecha sobre la caldera. Deja un hueco arriba para el vapor.",
+      "Dresse une cheminée étroite sur la chaudière. Laisse un peu de place au-dessus pour la vapeur.",
+      "Setz einen schmalen Schornstein auf den Kessel. Lass oben etwas Platz für den Dampf.",
+      "Disegna un fumaiolo stretto sulla caldaia. Lascia un po’ di spazio in alto per il vapore.",
+      "Zet een smalle schoorsteen op de ketel. Houd bovenaan wat ruimte vrij voor de stoom.",
+    ], ["M195 94 V52 H225 V94", red, ink, 4.2]),
+
+    turn("band", [
+      "Let the chimney flare out. Draw a wide lip around the top.",
+      "Ensánchala arriba. Dibuja un borde que sobresalga a los lados de la chimenea.",
+      "Ensánchala arriba. Dibuja un borde que sobresalga a los lados de la chimenea.",
+      "Élargis le haut de la cheminée. Fais un rebord qui dépasse des deux côtés.",
+      "Mach den Schornstein oben breiter. Zeichne einen Rand, der an beiden Seiten übersteht.",
+      "Allarga la cima del fumaiolo. Fai un bordo che sporga da entrambi i lati.",
+      "Maak de schoorsteen bovenaan breder. Laat de rand aan beide kanten uitsteken.",
+    ], ["M195 52 Q184 52 184 44 Q184 37 192 37 H228 Q236 37 236 44 Q236 52 225 52", gold, ink, 4]),
+
+    turn("bumps", [
+      "Puff, puff! Join little bumps above the chimney for a cloud of steam.",
+      "¡Chu, chu! Une curvas encima de la chimenea para hacer una nube de vapor.",
+      "¡Chucu, chucu! Une curvas sobre la chimenea para hacer una nube de vapor.",
+      "Tchou, tchou ! Relie des bosses au-dessus de la cheminée pour le nuage de vapeur.",
+      "Tschu, tschu! Verbinde über dem Schornstein kleine Bögen zu einer Dampfwolke.",
+      "Ciuf, ciuf! Unisci tante gobbe sopra il fumaiolo per una nuvola di vapore.",
+      "Tjoek, tjoek! Maak met een rij boogjes een stoomwolkje boven de schoorsteen.",
+    ], ["M212 26 Q192 29 184 23 C155 35 145 8 170 12 Q189 2 195 14 Q215 9 212 26Z", ice, ink, 3.3]),
 
     turn("trainFirstWheel", [
       "Draw the front wheel on the right. Let its top touch the base.",
@@ -625,6 +787,17 @@ const train = {
       "Herhaal het rondje midden in het achterwiel.",
     ], dot(99,218,13,gold,4)),
 
+    turn("spacedLines", [
+      "Try four short spokes around each hub. Lift your pencil between them.",
+      "Prueba con cuatro rayos cortos alrededor del centro de cada rueda. Levanta el lápiz entre uno y otro.",
+      "Prueba con cuatro radios cortos alrededor del centro de cada rueda. Levanta el lápiz entre uno y otro.",
+      "Essaie quatre petits rayons autour du milieu de chaque roue. Lève ton crayon entre les rayons.",
+      "Versuch es mit vier kurzen Speichen um jede Radmitte. Heb den Stift dazwischen ab.",
+      "Prova quattro raggi corti attorno al centro di ogni ruota. Alza la matita tra un raggio e l’altro.",
+      "Probeer vier korte spaken rond het midden van elk wiel. Til je potlood tussendoor op.",
+    ], ...[221, 99].flatMap(x => [line(`M${x} 186 V205`, 3), line(`M${x+13} 218 H${x+32}`, 3),
+         line(`M${x} 231 V250`, 3), line(`M${x-13} 218 H${x-32}`, 3)])),
+
     turn("trainRail", [
       "Glide one rail under the wheels. Where do they touch?",
       "Traza un riel debajo de las ruedas. ¿Dónde se tocan?",
@@ -636,14 +809,14 @@ const train = {
     ], line("M25 250 H295",5)),
 
     turn("littleDetails", [
-      "Choose a tiny Christmas detail together. Try a star in the oval.",
-      "Elijan un detalle navideño pequeño. Prueba una estrella dentro del óvalo.",
-      "Elegid un detalle navideño pequeño. Prueba una estrella dentro del óvalo.",
-      "Choisissez un petit détail de Noël. Essaie une étoile dans l’ovale.",
-      "Wählt ein kleines Weihnachtsmotiv. Probiere einen Stern im Oval.",
-      "Scegliete un piccolo simbolo di Natale. Prova una stella nell’ovale.",
-      "Kies samen een klein kerstfiguurtje. Probeer een ster in het ovaal.",
-    ], sparkle(206,131,22)),
+      "Where could a Christmas star fit? Try the side of the boiler or the cab.",
+      "¿Dónde cabe una estrella navideña? Prueba en la caldera o en la cabina.",
+      "¿Dónde cabe una estrella de Navidad? Prueba en la caldera o en la cabina.",
+      "Où mettre une étoile de Noël ? Essaie sur la chaudière ou la cabine.",
+      "Wohin passt ein Weihnachtsstern? Versuch es auf dem Kessel oder am Führerhaus.",
+      "Dove può stare una stella di Natale? Prova sul lato della caldaia o sulla cabina.",
+      "Waar past een kerstster? Probeer de zijkant van de ketel of van de cabine.",
+    ], sparkle(187,127,21)),
   ],
 }
 
@@ -653,13 +826,13 @@ const village = {
   title: ["Snowy village", "Pueblo nevado", "Pueblo nevado", "Village enneigé", "Verschneites Dorf", "Villaggio innevato", "Besneeuwd dorp"],
   steps: [
     turn("houseWalls", [
-      "Start low on the left. Draw a broad rectangle for the nearest house.",
-      "Empieza abajo a la izquierda. Haz un rectángulo ancho para la casa más cercana.",
-      "Empieza abajo a la izquierda. Haz un rectángulo ancho para la casa más cercana.",
-      "Commence en bas à gauche. Trace un rectangle large pour la maison la plus proche.",
-      "Beginne links unten. Zeichne ein breites Rechteck für das nächste Haus.",
-      "Parti in basso a sinistra. Disegna un rettangolo largo per la casa più vicina.",
-      "Begin linksonder. Teken een brede rechthoek voor het huis dat dichtbij staat.",
+      "Let’s build the nearest house first. Start a wide rectangle on the left, with space below for a path.",
+      "Vamos a empezar por la casa más cercana. Haz un rectángulo ancho a la izquierda. Deja espacio abajo para un camino.",
+      "Empecemos por la casa más cercana. Haz un rectángulo ancho a la izquierda. Deja sitio debajo para un camino.",
+      "Commençons par la maison la plus proche. Trace un large rectangle à gauche. Laisse de la place dessous pour le chemin.",
+      "Bau zuerst das Haus ganz vorn. Zeichne links ein breites Rechteck. Lass unten Platz für einen Weg.",
+      "Iniziamo dalla casa più vicina. Disegna un rettangolo largo a sinistra. Lascia spazio sotto per un sentiero.",
+      "Begin met het huis dat dichtbij staat. Teken links een brede rechthoek. Laat eronder ruimte voor een pad.",
     ], ["M40 133 H145 V206 H40 Z", red]),
 
     turn("roofLeft", [
@@ -681,6 +854,26 @@ const village = {
       "Scendi in diagonale fino all’angolo in alto a destra. Vedete il triangolo?",
       "Ga schuin omlaag naar de rechterbovenhoek. Zien jullie de driehoek?",
     ], ["M92 68 L145 133"]),
+
+    turn("chimney", [
+      "On the left slope, raise a short chimney. Stop where the snow covers the bricks.",
+      "A la izquierda del techo, dibuja una chimenea corta. Detente donde la nieve tapa los ladrillos.",
+      "A la izquierda del tejado, dibuja una chimenea baja. Para donde la nieve tapa los ladrillos.",
+      "À gauche sur le toit, dresse une petite cheminée. Arrête-toi là où la neige cache les briques.",
+      "Bau links auf dem Dach einen kurzen Schornstein. Hör dort auf, wo der Schnee die Ziegel verdeckt.",
+      "A sinistra sul tetto disegna un comignolo basso. Fermati dove la neve copre i mattoni.",
+      "Teken links op het dak een korte schoorsteen. Stop waar de sneeuw de stenen bedekt.",
+    ], ["M46 125 V82 H66 V100", toast, ink, 3.5]),
+
+    turn("bumps", [
+      "Try curling a puff of smoke into the cold air. Which way is the wind blowing?",
+      "Prueba una curva de humo en el aire frío. ¿Hacia dónde sopla el viento?",
+      "Prueba una curva de humo en el aire frío. ¿Hacia dónde sopla el viento?",
+      "Essaie de faire onduler la fumée dans l’air froid. Dans quel sens souffle le vent ?",
+      "Lass etwas Rauch durch die kalte Luft kringeln. Wohin weht der Wind?",
+      "Fai arricciare un po’ di fumo nell’aria fredda. Da che parte soffia il vento?",
+      "Laat een sliertje rook door de koude lucht krullen. Welke kant waait de wind op?",
+    ], line("M55 73 C57 55 20 62 32 39", 4, sky)),
 
     turn("houseDoor", [
       "Stand a narrow rectangle on the bottom edge. Save space for windows.",
@@ -712,6 +905,26 @@ const village = {
       "Zet rechts nog een raam. Kijk of de bovenkanten even hoog zitten.",
     ], ["M115 154 H134 V177 H115 Z", gold, ink, 3.5]),
 
+    turn("pane", [
+      "Divide each window into two panes. Use the top and bottom as stopping places.",
+      "Divide cada ventana en dos con una línea. Ve del borde de arriba hasta el de abajo.",
+      "Divide cada ventana en dos con una línea. Ve del borde de arriba hasta el de abajo.",
+      "Partage chaque fenêtre en deux carreaux. Pars du haut et arrête-toi en bas.",
+      "Teil jedes Fenster in zwei Scheiben. Beginne am oberen Rand und halte am unteren Rand an.",
+      "Dividi ogni finestra in due vetri. Parti dal bordo in alto e fermati a quello in basso.",
+      "Verdeel elk raam in twee ruitjes. Begin bovenaan en stop bij de onderrand.",
+    ], line("M59 154 V177", 2.6), line("M124 154 V177", 2.6)),
+
+    turn("doorHandle", [
+      "Add a little round doorknob, just inside one edge of the door. Imagine turning it.",
+      "Agrega una manija redonda cerca de un borde de la puerta. Imagínate girándola.",
+      "Añade un pomo redondo cerca del borde de la puerta. Imagínate girándolo.",
+      "Ajoute une poignée ronde près du bord de la porte. Imagine que tu la tournes.",
+      "Setz einen runden Knauf nah an den Türrand. Stell dir vor, wie du ihn drehst.",
+      "Aggiungi un pomello tondo vicino al bordo della porta. Immagina di girarlo.",
+      "Zet een ronde knop vlak bij de rand van de deur. Doe alsof je hem omdraait.",
+    ], dot(98, 184, 3.3, gold, 2)),
+
     turn("pathLeft", [
       "From the left foot of the door, curve down and out towards you.",
       "Desde la esquina inferior izquierda de la puerta, baja en curva hacia afuera.",
@@ -720,7 +933,7 @@ const village = {
       "Zieh von der linken unteren Türecke einen Bogen nach unten und außen.",
       "Dall’angolo in basso a sinistra della porta scendi in curva verso l’esterno.",
       "Ga vanaf de linkeronderhoek van de deur in een bocht omlaag naar buiten.",
-    ], line("M79 206 Q84 226 46 256",4)),
+    ], line("M79 206 C85 228 52 230 45 259", 4)),
 
     turn("pathRight", [
       "Start at the other corner. Let the path grow wider as it comes closer.",
@@ -730,17 +943,7 @@ const village = {
       "Beginne an der anderen Ecke. Lass den Weg zu dir hin breiter werden.",
       "Parti dall’altro angolo. Allarga il sentiero man mano che si avvicina.",
       "Begin bij de andere hoek. Maak het pad naar je toe steeds breder.",
-    ], line("M105 206 Q115 225 148 256",4)),
-
-    turn("wavy", [
-      "From behind the right wall, roll a low hill across the page.",
-      "Desde atrás de la pared derecha, extiende una colina suave por la hoja.",
-      "Desde detrás de la pared derecha, extiende una colina suave por la hoja.",
-      "Fais onduler une colline sur la feuille en partant du mur de droite.",
-      "Lass hinter der rechten Wand einen sanften Hügel bis zum Rand laufen.",
-      "Parti da dietro il muro di destra e traccia una dolce collina sul foglio.",
-      "Laat achter de rechtermuur een lage heuvel over het papier golven.",
-    ], line("M145 192 C195 194 245 165 297 195", 4.8)),
+    ], joined("M105 206 C131 227 105 230 130 259", "H45 C52 230 85 228 79 206", ice, 4)),
 
     turn("distance", [
       "Higher on the right, draw a second house half as wide.",
@@ -763,24 +966,44 @@ const village = {
     ], ["M225 139 V115 H239 V139", berry, ink, 3.5], ["M251 110 H265 V124 H251 Z", gold, ink, 3.5]),
 
     turn("hiddenPart", [
-      "Make another hill. Lift your pencil where the little house hides it.",
-      "Haz otra colina. Levanta el lápiz donde la casita la tapa.",
-      "Haz otra colina. Levanta el lápiz donde la casita la tapa.",
-      "Ajoute une colline. Lève ton crayon là où la petite maison la cache.",
-      "Zeichne noch einen Hügel. Heb den Stift, wo das kleine Haus ihn verdeckt.",
-      "Traccia un’altra collina. Alza la matita dove la casetta la nasconde.",
-      "Teken nog een heuvel. Til je potlood op waar het huisje ervoor staat.",
+      "Draw a hill under the little house. Lift your pencil where the house hides the hill.",
+      "Haz una colina bajo la casita. Levanta el lápiz donde la casita tapa la colina.",
+      "Haz una colina bajo la casita. Levanta el lápiz donde la casita tapa la colina.",
+      "Trace une colline sous la petite maison. Lève ton crayon là où elle cache la colline.",
+      "Zeichne einen Hügel unter dem kleinen Haus. Heb den Stift ab, wo das Haus den Hügel verdeckt.",
+      "Traccia una collina sotto la casetta. Alza la matita dove la casetta nasconde la collina.",
+      "Teken een heuvel onder het huisje. Til je potlood op waar het huisje de heuvel bedekt.",
     ], line("M145 158 Q175 145 217 139",4), line("M274 139 Q286 141 296 145",4)),
 
     turn("triangle", [
-      "Root a little triangular fir on the hill between the houses.",
-      "Planta un abeto triangular en la colina entre las casas.",
-      "Planta un abeto triangular en la colina entre las casas.",
-      "Plante un sapin triangulaire sur la colline entre les maisons.",
-      "Pflanze eine dreieckige Tanne auf den Hügel zwischen den Häusern.",
-      "Pianta un abete triangolare sulla collina fra le case.",
-      "Plant een driehoekige den op de heuvel tussen de huizen.",
-    ], ["M167 129 L186 74 L205 129 Z", pine, ink, 4], line("M186 129 V145", 5)),
+      "Fit a little triangular fir between the houses. Join it to the hill with a short trunk.",
+      "Coloca un abeto triangular entre las casas. Únelo a la colina con un tronco corto.",
+      "Coloca un abeto triangular entre las casas. Únelo a la colina con un tronco corto.",
+      "Glisse un petit sapin triangulaire entre les maisons. Relie-le à la colline par un tronc court.",
+      "Setz eine kleine dreieckige Tanne zwischen die Häuser. Lass den kurzen Stamm bis zum Hügel reichen.",
+      "Fai un piccolo abete triangolare fra le case. Uniscilo alla collina con un tronco corto.",
+      "Teken tussen de huizen een kleine driehoekige den. Laat een korte stam tot aan de heuvel komen.",
+    ], ["M164 131 L183 83 L202 131 Z", mint, ink, 4], line("M183 131 V145", 5, ginger)),
+
+    turn("height", [
+      "Bring a bigger fir closer. Draw zigzag sides low on the right, with a short trunk below.",
+      "Acerca un abeto grande. Abajo a la derecha, dibuja los lados en zigzag y un tronco corto debajo.",
+      "Acerca un abeto grande. Abajo a la derecha, dibuja los lados en zigzag y un tronco corto debajo.",
+      "Rapproche un plus grand sapin. En bas à droite, fais des côtés en zigzag, puis un petit tronc dessous.",
+      "Hol eine größere Tanne näher heran. Zeichne rechts unten zwei Zickzackseiten und darunter einen kurzen Stamm.",
+      "Avvicina un abete più grande. In basso a destra fai i lati a zigzag e un tronco corto sotto.",
+      "Haal een grotere den dichterbij. Teken rechtsonder de zijkanten in zigzag en eronder een korte stam.",
+    ], ["M173 238 L194 211 H185 L213 155 L241 211 H232 L253 238Z", pine, ink, 4], line("M213 238 V256", 5, ginger)),
+
+    turn("wavy", [
+      "Roll a hill from the right wall. Lift at the big tree and start again on the other side.",
+      "Desde la pared derecha, dibuja una colina. Levanta el lápiz junto al árbol grande y sigue al otro lado.",
+      "Desde la pared derecha, dibuja una colina. Levanta el lápiz junto al árbol grande y sigue al otro lado.",
+      "Pars du mur de droite pour la colline. Lève ton crayon au grand sapin et reprends de l’autre côté.",
+      "Zieh vom rechten Hausrand einen Hügel. Heb den Stift an der großen Tanne ab und setz dahinter wieder an.",
+      "Dal muro a destra disegna una collina. Alza la matita al grande abete e riprendi dall’altra parte.",
+      "Laat bij de rechtermuur een heuvel beginnen. Til je potlood op bij de grote den en ga aan de andere kant verder.",
+    ], line("M145 192 Q171 192 197 187", 4.4), line("M227 183 Q264 174 297 195", 4.4)),
 
     turn("stars", [
       "Take turns dotting distant lights in the sky. Even one little star is enough.",
@@ -790,7 +1013,7 @@ const village = {
       "Tupft abwechselnd Lichtpunkte an den Himmel. Ein einziger Stern reicht.",
       "Aggiungete a turno puntini di luce in cielo. Basta anche una stella.",
       "Zet om de beurt lichtstipjes aan de hemel. Eén ster is al genoeg.",
-    ], dot(54,48,5,gold), sparkle(148,39,18), dot(213,56,4,gold)),
+    ], dot(81, 42, 4, gold), sparkle(148, 39, 16), dot(213, 48, 4, gold), sparkle(267, 33, 9)),
   ],
 }
 
@@ -800,13 +1023,13 @@ const horse = {
   title: ["Rocking horse", "Caballito de madera", "Caballito balancín", "Cheval à bascule", "Schaukelpferd", "Cavallo a dondolo", "Hobbelpaard"],
   steps: [
     turn("lowCurve", [
-      "Near the bottom, sweep a smile almost as wide as your paper.",
-      "Cerca del borde de abajo, dibuja una sonrisa casi tan ancha como la hoja.",
-      "Cerca del borde inferior, traza una sonrisa casi tan ancha como la hoja.",
-      "En bas, trace un sourire presque aussi large que ta feuille.",
-      "Zeichne unten ein Lächeln, fast so breit wie dein Papier.",
-      "In basso traccia un sorriso largo quasi quanto il foglio.",
-      "Teken onderaan een glimlach bijna zo breed als je papier.",
+      "Our horse will rock on a curve. Near the bottom, sweep a smile almost as wide as your paper.",
+      "El caballo se mecerá sobre una curva. Abajo, dibuja una sonrisa casi tan ancha como la hoja.",
+      "El caballo se balanceará sobre una curva. Abajo, dibuja una sonrisa casi tan ancha como la hoja.",
+      "Le cheval va se balancer sur une courbe. En bas, trace un sourire presque aussi large que ta feuille.",
+      "Unser Pferd schaukelt auf einem Bogen. Zeichne unten ein Lächeln, fast so breit wie dein Blatt.",
+      "Il cavallino dondolerà su una curva. In basso disegna un sorriso largo quasi quanto il foglio.",
+      "Ons paard schommelt op een boog. Teken onderaan een glimlach die bijna zo breed is als je papier.",
     ], ["M32 207 Q160 265 288 207"]),
 
     turn("insideCurve", [
@@ -830,14 +1053,14 @@ const horse = {
     ], oval(155,143,82,36,toast,4.8)),
 
     turn("legs", [
-      "Slant the front leg left, along the rocker and back up to the tummy.",
-      "Inclina la pata delantera a la izquierda. Sigue la base y vuelve a subir hasta la barriga.",
-      "Inclina la pata delantera a la izquierda. Sigue la base y vuelve a subir hasta la barriga.",
-      "Baisse la patte avant vers la gauche, longe la bascule et remonte jusqu’au ventre.",
-      "Zieh das Vorderbein schräg nach links, kurz an der Kufe entlang und zurück zum Bauch.",
-      "Inclina la zampa davanti a sinistra. Segui il dondolo e risali alla pancia.",
-      "Ga voor het voorbeen schuin naar links, langs de boog en terug naar de buik.",
-    ], ["M102 171 L74 223 Q86 230 103 230 L129 177", toast]),
+      "Under the front of the tummy, slant two lines down to the left. Stop at the rocker.",
+      "Bajo la parte delantera de la barriga, baja con dos líneas hacia la izquierda. Para en la base curva.",
+      "Bajo la parte delantera de la barriga, baja con dos líneas hacia la izquierda. Para en la base curva.",
+      "À l’avant du ventre, fais descendre deux traits vers la gauche. Arrête-toi sur le patin.",
+      "Zieh vorn am Bauch zwei schräge Linien nach links unten. Halte an der Kufe an.",
+      "Davanti, sotto la pancia, traccia due linee verso il basso a sinistra. Fermati sulla base curva.",
+      "Trek vooraan onder de buik twee lijnen schuin naar linksonder. Stop bij de gebogen plank.",
+    ], joined("M102 170 L74 223", "Q86 227 103 230 L129 177", toast), line("M129 177 L103 230", 4.8)),
 
     turn("spread", [
       "Slant the back leg right. The gap between the feet gets wider.",
@@ -847,7 +1070,7 @@ const horse = {
       "Neige das Hinterbein nach rechts. So stehen die Hufe weiter auseinander.",
       "Inclina la zampa dietro a destra. Così gli zoccoli sono più distanti.",
       "Laat het achterbeen naar rechts leunen. Zo staan de hoeven verder uit elkaar.",
-    ], ["M181 177 L209 232 Q224 231 238 225 L208 171", toast]),
+    ], joined("M181 177 L209 232", "Q224 230 238 225 L208 170", toast), line("M208 170 L238 225", 4.8)),
 
     turn("smallLines", [
       "Cross each leg just above the rocker to mark the hooves.",
@@ -867,7 +1090,7 @@ const horse = {
       "Runde über dem linken Ende des Ovals eine lange Schnauze nach links ab.",
       "Sopra l’estremità sinistra dell’ovale arrotonda un muso lungo verso sinistra.",
       "Teken boven de linkerkant van het ovaal een lange ronde snuit naar links.",
-    ], ["M103 83 L72 103 C47 120 25 92 46 73 L84 42", toast]),
+    ], ["M103 83 L73 103 C54 118 27 97 42 76 Q54 59 84 42", toast]),
 
     turn("point", [
       "Go up from the top of the nose to a pointed ear and back down.",
@@ -877,7 +1100,7 @@ const horse = {
       "Geh oben von der Schnauze zur Ohrspitze hoch und wieder hinunter.",
       "Dalla parte alta del muso sali alla punta dell’orecchio e ridiscendi.",
       "Ga van boven op de snuit omhoog naar een puntig oor en weer omlaag.",
-    ], ["M84 42 L88 18 Q107 22 109 42", toast]),
+    ], ["M84 42 Q81 29 86 17 Q106 21 109 42", toast]),
 
     turn("bend", [
       "Bend down from the ear to the body. Join the chin to the body too.",
@@ -907,7 +1130,27 @@ const horse = {
       "Gib dem Pferd ein dunkles Auge und ein kleineres Nasenloch an der Spitze der Nase.",
       "Fai un occhio scuro e una narice più piccola sulla punta del naso.",
       "Teken een donker oog en een kleiner neusgat bij het puntje van de neus.",
-    ], dot(90,61,5), dot(56,86,3)),
+    ], dot(89, 62, 6.5), dot(52, 83, 3.2)),
+
+    turn("band", [
+      "Give our horse a ribbon. Draw two sloping lines across the nose, with a narrow gap.",
+      "Ponle una cinta al caballo. Cruza el hocico con dos líneas inclinadas y deja un espacio pequeño entre ellas.",
+      "Ponle una cinta al caballo. Cruza el hocico con dos líneas inclinadas y deja un espacio pequeño entre ellas.",
+      "Un ruban pour le cheval ! Trace deux traits penchés en travers du museau et laisse un petit espace entre eux.",
+      "Gib unserem Pferd ein Band. Zieh zwei schräge Linien über die Schnauze. Lass ein wenig Platz dazwischen.",
+      "Un nastro per il cavallo! Traccia due linee inclinate sul muso e lascia poco spazio tra loro.",
+      "Geef ons paard een lint. Trek twee schuine lijnen over de snuit met een kleine ruimte ertussen.",
+    ], ["M62 56 Q74 72 86 94", red, ink, 3, "M62 56 Q74 72 86 94 L77 100 Q64 80 54 63Z"], line("M54 63 Q64 80 77 100", 3)),
+
+    turn("smile", [
+      "Try a tiny smile near the end of the nose. A little curl can change the face.",
+      "Prueba una sonrisita en la punta del hocico. ¡Una curva pequeña puede cambiarle la cara!",
+      "Prueba una sonrisita en la punta del hocico. ¡Una curva pequeña puede cambiarle la cara!",
+      "Essaie un sourire au bout du museau. Un petit trait courbe peut changer toute la tête !",
+      "Versuch ein Lächeln vorn am Maul. Schon ein kleiner Bogen kann den Ausdruck ändern.",
+      "Prova un sorrisetto in punta al muso. Basta una piccola curva per cambiare espressione.",
+      "Probeer een glimlachje aan het eind van de snuit. Eén boogje kan het hele gezicht veranderen.",
+    ], line("M47 104 Q61 103 62 94", 3)),
 
     turn("leafPoint", [
       "Sweep the tail out to a point, then curve back to the body.",
@@ -917,7 +1160,17 @@ const horse = {
       "Schwing den Schweif bis zur Spitze hinaus, dann im Bogen zurück zum Körper.",
       "Allunga la coda fino alla punta e torna al corpo con una curva.",
       "Zwaai de staart naar een punt en buig terug naar het lijf.",
-    ], ["M225 124 C272 94 269 146 292 164 C255 193 256 139 237 143", ginger]),
+    ], ["M222 122 C261 80 265 151 301 153 Q271 197 258 161 Q245 135 237 143", ginger, ink, 4.5]),
+
+    turn("texture", [
+      "Follow the tail’s bend with one light line. See how it suggests hair?",
+      "Sigue la curva de la cola con una línea suave. ¿Ves cómo parece pelo?",
+      "Sigue la curva de la cola con una línea suave. ¿Ves cómo parece pelo?",
+      "Suis la courbe de la queue d’un trait léger. Tu vois comme on imagine les crins ?",
+      "Folge der Biegung des Schweifs mit einem leichten Strich. Siehst du die Haare?",
+      "Segui la curva della coda con una linea leggera. Vedi come suggerisce i crini?",
+      "Volg de bocht van de staart met een lichte lijn. Zie je de haren al?",
+    ], line("M239 122 C255 119 266 164 281 158", 3.2, gold)),
 
     turn("bottom", [
       "Curve down from the back and up again to make a saddle.",
@@ -937,7 +1190,7 @@ const horse = {
       "Denkt euch je ein Weihnachtsmuster für den Sattel aus. Probier einen Stern.",
       "Inventate un motivo natalizio per la sella. Prova una stella.",
       "Bedenk elk een kerstpatroon voor het zadel. Probeer een ster.",
-    ], sparkle(161,132,15)),
+    ], sparkle(161,135,15)),
   ],
 }
 
@@ -947,13 +1200,13 @@ const robin = {
   title: ["Robin on holly", "Petirrojo en el acebo", "Petirrojo en el acebo", "Rouge-gorge sur le houx", "Rotkehlchen auf Stechpalme", "Pettirosso sull’agrifoglio", "Roodborstje op hulst"],
   steps: [
     turn("branchTop", [
-      "Start low on the left. Sweep the branch gently up to the right.",
-      "Empieza abajo a la izquierda. Traza la rama subiendo un poco hacia la derecha.",
-      "Empieza abajo a la izquierda. Traza la rama subiendo un poco hacia la derecha.",
-      "Pars en bas à gauche. Fais monter la branche doucement vers la droite.",
-      "Fang links unten an. Lass den Ast nach rechts leicht ansteigen.",
-      "Parti in basso a sinistra. Fai salire il ramo leggermente verso destra.",
-      "Begin linksonder. Laat de tak een beetje oplopen naar rechts.",
+      "Our robin needs a perch. Start low on the left and let a branch rise gently to the right.",
+      "Vamos a darle una rama al petirrojo. Empieza abajo a la izquierda y sube suavemente hacia la derecha.",
+      "Vamos a darle una rama al petirrojo. Empieza abajo a la izquierda y sube suavemente hacia la derecha.",
+      "Un perchoir pour le rouge-gorge ! Pars en bas à gauche et fais monter une branche doucement vers la droite.",
+      "Unser Rotkehlchen braucht einen Sitzplatz. Lass links unten einen Ast beginnen und nach rechts leicht ansteigen.",
+      "Un ramo per il pettirosso! Parti in basso a sinistra e sali dolcemente verso destra.",
+      "Ons roodborstje wil ergens zitten. Begin linksonder en laat een tak zachtjes naar rechts omhoog gaan.",
     ], ["M37 215 Q149 201 284 195"]),
 
     turn("perch", [
@@ -974,7 +1227,7 @@ const robin = {
       "Zeichne über dem Ast ein schräges Oval. Lass oben rechts eine Lücke für den Kopf.",
       "Sopra il ramo traccia un ovale inclinato. Lascia un’apertura in alto a destra per la testa.",
       "Teken boven de tak een schuin ovaal. Laat rechtsboven een opening voor de kop.",
-    ], ["M149 60 C100 60 49 134 109 167 C156 193 236 169 240 92", toast]),
+    ], ["M145 57 C86 63 55 139 111 169 C167 197 244 164 244 85", toast]),
 
     turn("birdHead", [
       "Round a smaller head over the gap. Leave a tiny opening on the right for a beak.",
@@ -984,7 +1237,7 @@ const robin = {
       "Setz einen kleineren runden Kopf in die Lücke. Lass rechts Platz für den Schnabel.",
       "Nello spazio libero arrotonda una testa più piccola. Lascia a destra un’apertura per il becco.",
       "Teken een kleinere ronde kop boven de opening. Laat rechts een gaatje voor de snavel.",
-    ], joined("M149 60 C162 9 235 10 247 59", "L245 83 L240 92", toast), line("M245 83 Q243 88 240 92",4.8)),
+    ], joined("M145 57 C158 4 239 8 247 59", "L245 79 L244 85", toast), line("M245 79 Q244 82 244 85", 4.8)),
 
     turn("beak", [
       "From the gap, go right to a point and back to the head for a little beak.",
@@ -994,7 +1247,7 @@ const robin = {
       "Geh von der Lücke nach rechts zur Spitze und zurück zum Kopf. Das ist der Schnabel.",
       "Dall’apertura vai verso destra fino alla punta del becco e torna alla testa.",
       "Ga vanaf de opening naar een punt rechts en terug naar de kop voor de snavel.",
-    ], ["M247 59 L280 76 L245 83", gold]),
+    ], ["M247 59 L275 70 L245 79", gold, ink, 4]),
 
     turn("birdEye", [
       "Above and behind the beak, place one dark eye.",
@@ -1004,7 +1257,17 @@ const robin = {
       "Setz das dunkle Auge etwas höher und weiter hinten als den Schnabel.",
       "Metti un occhio scuro un po’ più in alto e dietro al becco.",
       "Zet een donker oog iets boven en achter de snavel.",
-    ], dot(213,57,7,ink)),
+    ], dot(212, 54, 10, ink)),
+
+    turn("shineLight", [
+      "Save a little white circle near the top of the eye. See it catch the light?",
+      "Deja un circulito blanco en la parte alta del ojo. ¿Ves el brillo?",
+      "Deja un circulito blanco en la parte alta del ojo. ¿Ves el brillo?",
+      "Garde un petit rond blanc en haut de l’œil. Tu vois comme il brille ?",
+      "Lass oben im Auge einen kleinen Kreis weiß. Siehst du es glänzen?",
+      "Lascia un cerchietto bianco in alto nell’occhio. Vedi come brilla?",
+      "Laat boven in het oog een klein rondje wit. Zie je het oog glinsteren?",
+    ], ["M209 47 C213 47 213 53 209 53 C205 53 205 47 209 47Z", snow, snow, 1.2]),
 
     turn("wing", [
       "Inside the body, curve a leaf-shaped wing. Aim the tip down to the left.",
@@ -1014,7 +1277,7 @@ const robin = {
       "Zeichne in den Körper einen Flügel wie ein Blatt. Lass die Spitze nach links unten zeigen.",
       "Dentro il corpo disegna un’ala a forma di foglia. Punta in basso a sinistra.",
       "Teken in het lijf een vleugel als een blad. Laat de punt naar linksonder wijzen.",
-    ], ["M98 138 C106 72 170 62 169 104 Q168 146 98 138Z", ginger, ink, 4]),
+    ], ["M99 137 C105 74 159 62 166 95 Q180 140 99 137Z", ginger, ink, 4]),
 
     turn("feather", [
       "For a feather, try one light curve inside the wing, towards the tip.",
@@ -1024,7 +1287,7 @@ const robin = {
       "Für eine Feder zieh im Flügel einen leichten Bogen zur Spitze.",
       "Per una piuma prova una curva leggera dentro l’ala, verso la punta.",
       "Probeer voor een veer een licht boogje in de vleugel, richting de punt.",
-    ], line("M150 103 Q144 120 119 123",4,gold)),
+    ], line("M151 104 Q144 120 118 123", 4, gold)),
 
     turn("birdTail", [
       "Sweep a long tail down to the left. Stop where the body hides it.",
@@ -1034,7 +1297,7 @@ const robin = {
       "Schwing den Schwanz nach links unten. Hör dort auf, wo der Körper ihn verdeckt.",
       "Traccia una coda lunga verso il basso a sinistra. Fermati dove la copre il corpo.",
       "Buig de lange staart naar linksonder. Stop waar het lijf ervoor zit.",
-    ], ["M82 115 Q53 134 25 173 Q51 178 94 156", ginger]),
+    ], ["M84 111 Q51 127 22 168 Q61 169 98 159", ginger, ink, 4.4]),
 
     turn("birdLegs", [
       "Bring one short, thin leg down from the belly to the branch.",
@@ -1044,7 +1307,7 @@ const robin = {
       "Zieh ein kurzes, dünnes Bein vom Bauch bis zum Ast.",
       "Fai scendere una zampetta sottile dalla pancia fino al ramo.",
       "Trek een kort, dun pootje van de buik omlaag naar de tak.",
-    ], line("M143 177 L147 204",4)),
+    ], line("M143 178 L147 204", 4)),
 
     turn("birdSecondLeg", [
       "Leave a small gap. Draw the other leg in the same direction.",
@@ -1054,7 +1317,17 @@ const robin = {
       "Lass etwas Platz. Zieh das andere Bein in dieselbe Richtung.",
       "Lascia un piccolo spazio. Disegna l’altra zampa nella stessa direzione.",
       "Laat wat ruimte vrij. Teken de andere poot in dezelfde richting.",
-    ], line("M174 175 L178 202",4)),
+    ], line("M174 176 L178 202", 4)),
+
+    turn("shortLine", [
+      "Now give each foot a little toe. Curl it over the branch like a hook.",
+      "Ahora haz un dedo en cada patita. Cúrvalo sobre la rama como un gancho.",
+      "Ahora haz un dedo en cada pata. Cúrvalo sobre la rama como un gancho.",
+      "Ajoute un doigt à chaque patte. Recourbe-le en crochet sur la branche.",
+      "Gib jedem Fuß eine Zehe. Bieg sie wie einen Haken über den Ast.",
+      "Aggiungi un dito a ogni zampetta. Piegalo sul ramo come un uncino.",
+      "Geef elk pootje een teen. Krul die als een haakje over de tak.",
+    ], line("M147 204 Q156 198 157 211", 3.3), line("M178 202 Q187 196 188 209", 3.3)),
 
     turn("birdChest", [
       "Nest a smaller oval inside the right side of the body for a red breast.",
@@ -1064,7 +1337,17 @@ const robin = {
       "Zeichne rechts im Körper ein kleineres Oval für die rote Brust.",
       "Fai un ovale più piccolo a destra dentro il corpo per il petto rosso.",
       "Teken rechts in het lijf een kleiner ovaal voor de rode borst.",
-    ], oval(202,117,22,36,red,4)),
+    ], ["M209 74 C244 74 225 155 196 155 C168 155 170 74 209 74Z", red, ink, 4]),
+
+    turn("texture", [
+      "Try a few little dips on the breast. Lift your pencil between groups of feathers.",
+      "Haz unas curvitas en el pecho. Levanta el lápiz entre un grupo de plumas y el siguiente.",
+      "Haz unas curvitas en el pecho. Levanta el lápiz entre un grupo de plumas y el siguiente.",
+      "Fais quelques petits creux sur le poitrail. Lève ton crayon entre les groupes de plumes.",
+      "Versuch ein paar kleine Bögen auf der Brust. Heb den Stift zwischen den Federgruppen ab.",
+      "Prova qualche archetto sul petto. Alza la matita tra un gruppo di piume e l’altro.",
+      "Probeer een paar boogjes op de borst. Til je potlood op tussen de groepjes veren.",
+    ], line("M190 103 Q193 111 199 104 Q203 113 209 105", 3, berry), line("M199 120 Q203 126 208 120", 3, berry)),
 
     turn("leafPoint", [
       "Below the branch, curve out to points and back to make two holly leaves.",
@@ -1074,8 +1357,8 @@ const robin = {
       "Zeichne unter dem Ast zwei Stechpalmenblätter. Verbinde die Bögen zu Spitzen.",
       "Sotto il ramo unisci curve a punta per disegnare due foglie di agrifoglio.",
       "Teken onder de tak twee hulstblaadjes met boogjes die samen puntjes vormen.",
-    ], ["M202 217 Q191 208 169 218 Q180 227 161 241 Q185 237 188 254 Q191 233 202 217Z", pine, ink, 4],
-       ["M238 217 Q245 202 264 211 Q260 224 285 233 Q262 234 260 249 Q249 233 238 217Z", mint, ink, 4]),
+    ], ["M204 217 Q187 207 165 221 Q178 233 156 245 Q181 238 184 256 Q191 232 204 217Z", pine, ink, 3.5],
+       ["M235 216 Q246 200 265 211 Q257 226 286 232 Q261 234 259 251 Q246 229 235 216Z", mint, ink, 3.5]),
 
     turn("dots", [
       "Dot berries between the leaves. Tell each other where your robins might fly.",
@@ -1085,7 +1368,7 @@ const robin = {
       "Tupfe Beeren zwischen die Blätter. Erzählt euch, wohin eure Rotkehlchen fliegen.",
       "Metti delle bacche fra le foglie. Raccontatevi dove voleranno i vostri pettirossi.",
       "Zet besjes tussen de bladeren. Vertel elkaar waar jullie roodborstjes heen vliegen.",
-    ], dot(208,219,7,red,3), dot(232,219,7,red,3), dot(220,236,7,berry,3)),
+    ], dot(209, 218, 9, red, 3), dot(228, 217, 9, red, 3), dot(219, 235, 9, berry, 3)),
   ],
 }
 
@@ -1095,14 +1378,14 @@ const hearth = {
   title: ["Christmas fireplace", "Chimenea navideña", "Chimenea de Navidad", "Cheminée de Noël", "Weihnachtskamin", "Camino di Natale", "Kersthaard"],
   steps: [
     turn("box", [
-      "Draw a large rectangle. Leave space for a shelf above and a step below.",
-      "Dibuja un rectángulo grande. Deja espacio arriba para una repisa y abajo para un escalón.",
-      "Dibuja un rectángulo grande. Deja sitio arriba para una repisa y abajo para un escalón.",
-      "Trace un grand rectangle. Garde de la place pour une tablette en haut et une marche en bas.",
-      "Zeichne ein großes Rechteck. Lass oben Platz für ein Brett und unten für eine Stufe.",
-      "Traccia un rettangolo grande. Lascia spazio per una mensola sopra e uno scalino sotto.",
-      "Teken een grote rechthoek. Laat boven ruimte voor een plank en onder voor een opstapje.",
-    ], ["M46 62 H274 V231 H46 Z", toast]),
+      "Let’s build our fireplace around a broad rectangle. Leave space for a shelf above and a step below.",
+      "Empieza la chimenea con un rectángulo ancho. Deja espacio para una repisa arriba y un escalón abajo.",
+      "Empieza la chimenea con un rectángulo ancho. Deja sitio para una repisa arriba y un escalón debajo.",
+      "Commençons la cheminée par un large rectangle. Garde de la place pour une tablette en haut et une marche en bas.",
+      "Beginne den Kamin mit einem breiten Rechteck. Lass oben Platz für ein Brett und unten für eine Stufe.",
+      "Inizia il camino con un rettangolo largo. Lascia spazio per una mensola sopra e un gradino sotto.",
+      "Begin de haard met een brede rechthoek. Laat bovenaan ruimte voor een plank en onderaan voor een opstapje.",
+    ], ["M46 62 H274 V231 H46 Z", cream]),
 
     turn("wideBox", [
       "Rest a wide shelf on top. Let it stick out on both sides.",
@@ -1132,17 +1415,37 @@ const hearth = {
       "Beginne auf der Stufe. Zeichne in der Mitte einen hohen Bogen für die Kaminöffnung.",
       "Parti dal gradino. Traccia un arco alto al centro per il camino.",
       "Begin op de opstap. Maak in het midden een hoge boog voor de haard.",
-    ], ["M99 231 V170 C99 93 221 93 221 170 V231", blue]),
+    ], ["M99 231 V172 C99 93 221 93 221 172 V231", blue]),
+
+    turn("lowCurve", [
+      "Rest a log at the foot of your arch. Try a long shape with a rounded end.",
+      "Pon un tronco al pie del arco. Haz una forma larga con un extremo redondeado.",
+      "Pon un tronco al pie del arco. Haz una forma larga con un extremo redondeado.",
+      "Pose une bûche au pied de l’arche. Essaie une forme longue avec un bout arrondi.",
+      "Leg ein Holzscheit unten in den Bogen. Zeichne eine lange Form mit einem runden Ende.",
+      "Appoggia un ceppo alla base dell’arco. Prova una forma lunga con un’estremità tonda.",
+      "Leg een houtblok onder in de boog. Maak een lange vorm met een rond uiteinde.",
+    ], ["M122 231 C109 231 109 210 122 210 H198 C211 210 211 231 198 231", ginger, ink, 3.5]),
+
+    turn("insideCurve", [
+      "Follow one end with a curve just inside. Now you can see the cut end of the log.",
+      "Repite la curva de un extremo por dentro. Ya se ve el corte del tronco.",
+      "Repite la curva de un extremo por dentro. Ya se ve el corte del tronco.",
+      "Suis la courbe du bout à l’intérieur. On voit maintenant le bois coupé.",
+      "Folge innen der Rundung an einem Ende. So wird die Schnittfläche sichtbar.",
+      "Segui la curva di un’estremità all’interno. Ora puoi vedere il taglio del ceppo.",
+      "Volg de bocht aan één kant vanbinnen. Nu zie je waar het hout is gezaagd.",
+    ], joined("M122 210 C135 210 135 231 122 231", "C109 231 109 210 122 210", toast, 3)),
 
     turn("point", [
-      "For a paper flame, sway up to a point and round the bottom.",
-      "Para una llama de papel, sube en curva hasta una punta y redondea la base.",
-      "Para una llama de papel, sube en curva hasta una punta y redondea la base.",
-      "Pour une flamme en papier, ondule vers la pointe et arrondis le bas.",
-      "Schwing für eine Papierflamme zu einer Spitze hoch. Runde sie unten ab.",
-      "Per una fiamma di carta ondeggia fino alla punta e arrotonda la base.",
-      "Teken een papieren vlam met een golvende punt en een ronde onderkant.",
-    ], ["M124 196 C124 170 161 171 153 128 Q188 146 183 177 L198 163 C213 252 114 238 124 196Z", red, ink, 4]),
+      "A flame on paper can dance! Sway up to a point, then bend down to the log.",
+      "¡La llama de papel puede bailar! Sube en curva hasta una punta y baja hasta el tronco.",
+      "¡La llama de papel puede bailar! Sube en curva hasta una punta y baja hasta el tronco.",
+      "Notre flamme de papier danse ! Monte en courbe jusqu’à une pointe, puis redescends sur la bûche.",
+      "Eine Flamme auf Papier kann tanzen! Schwing zu einer Spitze hoch und zum Holzscheit zurück.",
+      "La fiamma di carta balla! Sali con una curva fino a una punta e ridiscendi verso il ceppo.",
+      "Je papieren vlam danst! Zwaai omhoog naar een punt en buig terug naar het houtblok.",
+    ], ["M146 210 C105 193 158 159 152 125 Q182 143 179 174 L193 161 C208 190 191 205 178 210", red, ink, 4]),
 
     turn("flame", [
       "Nest a smaller flame inside. Leave a border for a second colour.",
@@ -1152,7 +1455,7 @@ const hearth = {
       "Zeichne eine kleinere Flamme hinein. Lass einen Rand für eine zweite Farbe.",
       "Disegna una fiamma più piccola dentro. Lascia un bordo per un secondo colore.",
       "Zet er een kleinere vlam in. Laat een rand voor een tweede kleur.",
-    ], ["M162 170 C162 189 133 191 149 211 Q165 224 179 204 Q185 185 162 170Z", gold, ink, 3.5]),
+    ], ["M161 164 C157 179 135 190 153 201 Q169 211 179 191 Q177 177 161 164Z", gold, ink, 3.3]),
 
     turn("sameHeight", [
       "Hang a little rectangle on each side for stocking tops. Compare their bottom edges.",
@@ -1184,15 +1487,27 @@ const hearth = {
       "Maak de bocht voor de rechtersok andersom. Laat de tenen naar elkaar wijzen.",
     ], ["M257 83 V116 Q257 151 216 127 C193 114 208 91 223 101 V83", red, ink, 4]),
 
+    turn("mirror", [
+      "Curve around the tip of each stocking. Let the curves face opposite ways, like a mirror.",
+      "Rodea la punta de cada media con una curva. Ponlas de frente, como en un espejo.",
+      "Rodea la punta de cada calcetín con una curva. Ponlas frente a frente, como en un espejo.",
+      "Dessine une courbe au bout de chaque chaussette. Mets-les face à face comme dans un miroir.",
+      "Zieh einen Bogen um jede Sockenspitze. Lass die Bögen wie im Spiegel zueinander zeigen.",
+      "Segui la punta di ogni calza con una curva. Fai due curve una di fronte all’altra, come allo specchio.",
+      "Maak een boogje bij de punt van elke sok. Laat de boogjes naar elkaar kijken, net als in een spiegel.",
+    ], joined("M97 101 Q87 118 104 127", "C127 114 112 91 97 101", snow, 3.4),
+       joined("M223 101 Q233 118 216 127", "C193 114 208 91 223 101", snow, 3.4)),
+
     turn("stone", [
-      "Try a small rectangle beside the arch for a brick. One can suggest a whole wall.",
-      "Prueba un rectángulo pequeño junto al arco para hacer un ladrillo. Con uno basta.",
-      "Prueba un rectángulo pequeño junto al arco para hacer un ladrillo. Con uno basta.",
-      "Essaie un petit rectangle à côté de l’arche pour une brique. Une seule suffit.",
-      "Zeichne neben den Bogen ein kleines Rechteck für einen Ziegel. Einer reicht schon.",
-      "Prova un rettangolino accanto all’arco per un mattone. Ne basta uno.",
-      "Probeer een kleine rechthoek naast de boog als baksteen. Eén is al genoeg.",
-    ], ["M57 173 H87 V188 H57 Z", ginger, ink, 3.5]),
+      "Try a few little rectangular bricks beside the arch. Leave a gap between bricks.",
+      "Prueba unos ladrillitos rectangulares a los lados del arco. Deja un espacio entre ellos.",
+      "Prueba unos ladrillos rectangulares a los lados del arco. Deja hueco entre ellos.",
+      "Essaie quelques petites briques rectangulaires de chaque côté de l’arche. Espace-les un peu.",
+      "Zeichne ein paar rechteckige Ziegel neben den Bogen. Lass kleine Lücken dazwischen.",
+      "Prova qualche mattoncino rettangolare ai lati dell’arco. Lascia un po’ di spazio tra i mattoni.",
+      "Teken een paar rechthoekige stenen naast de boog. Laat kleine stukjes vrij tussen de stenen.",
+    ], ["M57 162 H87 V177 H57Z", toast, ink, 3], ["M65 185 H92 V199 H65Z", toast, ink, 3],
+       ["M228 183 H254 V198 H228Z", toast, ink, 3], ["M240 206 H264 V219 H240Z", toast, ink, 3]),
 
     turn("pattern", [
       "Decorate the shelf together. Take turns choosing the next shape.",
@@ -1202,7 +1517,7 @@ const hearth = {
       "Schmückt das Brett zusammen. Wählt abwechselnd die nächste Form.",
       "Decorate insieme la mensola. Scegliete a turno la forma successiva.",
       "Versier samen de plank. Kies om de beurt de volgende vorm.",
-    ], sparkle(95,48,10), dot(127,48,5,blush), sparkle(160,48,10), dot(193,48,5,blush), sparkle(225,48,10)),
+    ], sparkle(95,48,8), dot(127,48,5,blush), sparkle(160,48,8), dot(193,48,5,blush), sparkle(225,48,8)),
   ],
 }
 
@@ -1212,13 +1527,13 @@ const aurora = {
   title: ["Northern lights", "Aurora boreal", "Aurora boreal", "Aurore boréale", "Nordlichter", "Aurora boreale", "Noorderlicht"],
   steps: [
     turn("wavy", [
-      "Low on your paper, sweep over a snowy hill and into a dip.",
-      "En la parte baja de la hoja, sube por una colina nevada y baja al valle.",
-      "En la parte baja de la hoja, sube por una colina nevada y baja al valle.",
-      "En bas de la feuille, monte sur une colline enneigée et redescends dans un creux.",
-      "Schwing unten auf dem Blatt über einen Schneehügel in eine Mulde.",
-      "In basso sul foglio sali su una collina innevata e scendi a valle.",
-      "Ga onderaan je papier over een sneeuwheuvel en dan omlaag het dal in.",
+      "Let’s save most of the page for the lights. Down low, sweep over a snowy hill and into a dip.",
+      "Deja casi toda la hoja para las luces. Abajo, sube por una colina nevada y baja a un valle.",
+      "Deja casi toda la hoja para las luces. Abajo, sube por una colina nevada y baja a un valle.",
+      "Garde presque toute la feuille pour les lumières. En bas, monte sur une colline enneigée et redescends dans un creux.",
+      "Lass viel Platz für die Lichter. Schwing unten auf dem Blatt über einen Schneehügel in eine Mulde.",
+      "Lascia quasi tutto il foglio per le luci. In basso sali su una collina innevata e scendi a valle.",
+      "Houd veel ruimte vrij voor het licht. Ga onderaan je papier over een sneeuwheuvel en dan omlaag het dal in.",
     ], ["M25 218 Q96 192 160 218 Q229 242 295 218"]),
 
     turn("arch", [
@@ -1259,7 +1574,7 @@ const aurora = {
       "Folge mit einer zweiten Welle. Ändere den Abstand, damit das Band sich zu drehen scheint.",
       "Seguila con una seconda onda. Cambia la distanza per far sembrare che il nastro giri.",
       "Volg de golf met nog een golf. Wissel de afstand af zodat het lint lijkt te draaien.",
-    ], joined("M51 111 C120 67 130 174 226 56", "C146 142 111 18 51 111", mint, 3.5)),
+    ], joined("M51 111 C120 67 130 174 226 56", "C146 142 111 18 51 111", lagoon, 3.5)),
 
     turn("textureLine", [
       "Add short strokes across the ribbon, longer where it widens.",
@@ -1272,6 +1587,16 @@ const aurora = {
     ], line("M87 81 L86 94",3.5,lemon), line("M101 79 L100 94",3.5,lemon),
        line("M115 82 L114 98",3.5,lemon), line("M129 87 L128 105",3.5,lemon),
        line("M143 92 L142 109",3.5,lemon), line("M157 94 L156 109",3.5,lemon)),
+
+    turn("doubleCurve", [
+      "Send a second ribbon above the first. Leave a sliver of dark sky between them.",
+      "Pon otra cinta encima de la primera. Deja una tirita de cielo oscuro entre las dos.",
+      "Dibuja otra cinta sobre la primera. Deja una franja de cielo oscuro entre las dos.",
+      "Fais flotter un deuxième ruban au-dessus du premier. Laisse un filet de ciel sombre entre les deux.",
+      "Lass ein zweites Band über dem ersten schweben. Lass dazwischen einen schmalen Streifen Himmel frei.",
+      "Fai ondeggiare un altro nastro sopra il primo. Lascia una striscia di cielo scuro tra i due.",
+      "Laat een tweede lint boven het eerste zweven. Houd een dun strookje donkere lucht vrij ertussen.",
+    ], ["M100 61 C140 47 151 81 207 49 Q171 88 100 61Z", "#bfa6fa", ink, 3.2]),
 
     turn("triangle", [
       "Balance a tall triangular fir above the hill on the left.",
@@ -1304,15 +1629,27 @@ const aurora = {
     ], ["M132 192 L150 150 L168 192 Z", mint, ink, 4], line("M150 192 V214",5,ginger)),
 
     turn("pattern", [
-      "In the dip, make a fir with a zigzag pattern on both sides. Choose your own edges.",
-      "En el valle, haz un abeto con un diseño en zigzag a ambos lados. Elige tus propios bordes.",
-      "En el valle, haz un abeto con un diseño en zigzag a ambos lados. Elige tus propios bordes.",
-      "Dans le creux, fais des zigzags des deux côtés du sapin. Choisis ton motif.",
-      "Zeichne in die Mulde eine Tanne mit Zickzackmuster an beiden Seiten. Wähle dein Muster.",
-      "Nella valle fai un abete con zigzag su entrambi i lati. Scegli il tuo motivo.",
-      "Zet een den in het dal met aan beide kanten zigzaglijntjes. Kies je eigen patroon.",
-    ], ["M187 207 L208 169 H198 L226 113 L254 169 H244 L265 207 Z", pine, ink, 4],
+      "Try a fir in the dip. Zigzag down both sides and add a trunk that reaches the snow.",
+      "Prueba un abeto en el valle. Baja en zigzag por los dos lados y agrega un tronco que llegue a la nieve.",
+      "Prueba un abeto en el valle. Baja en zigzag por los dos lados y añade un tronco que llegue a la nieve.",
+      "Essaie un sapin dans le creux. Descends des deux côtés en zigzag et ajoute un tronc jusqu’à la neige.",
+      "Setz eine Tanne in die Mulde. Zeichne die Seiten im Zickzack und den Stamm bis zum Schnee.",
+      "Prova un abete nella valle. Scendi a zigzag sui due lati e aggiungi un tronco che arrivi alla neve.",
+      "Probeer een den in het dal. Ga aan beide kanten zigzaggend omlaag en teken de stam tot aan de sneeuw.",
+    ], joined("M226 113 L198 169 H208 L187 207", "H265 L244 169 H254 L226 113", pine, 4),
+       line("M226 113 L254 169 H244 L265 207 H187", 4),
        ["M219 207 V230", ginger, ink, 4, "M219 230 V207 H233 V230Z"], line("M233 207 V230", 4)),
+
+    turn("wavyLine", [
+      "Imagine snow on the branches. Let a wavy line mark how far down it reaches.",
+      "Imagina nieve en las ramas. Dibuja una línea ondulada para mostrar hasta dónde llega.",
+      "Imagina nieve en las ramas. Dibuja una línea ondulada para mostrar hasta dónde llega.",
+      "Imagine de la neige sur les branches. Fais onduler un trait là où la neige s’arrête.",
+      "Stell dir Schnee auf den Zweigen vor. Zeig mit einer Wellenlinie, wie weit er reicht.",
+      "Immagina la neve sui rami. Una linea ondulata mostra fin dove arriva.",
+      "Denk aan sneeuw op de takken. Laat met een golflijn zien tot waar de sneeuw komt.",
+    ], joined("M74 143 Q81 151 87 142 Q93 153 102 143", "L88 114", snow, 3),
+       joined("M207 151 Q216 160 225 149 Q233 160 245 151", "L226 113", snow, 3)),
 
     turn("stars", [
       "Take turns adding stars. Try a tiny dot for the most distant one.",
@@ -1322,8 +1659,8 @@ const aurora = {
       "Setzt abwechselnd Sterne. Probier für den fernsten einen winzigen Punkt.",
       "Aggiungete a turno delle stelle. Prova un puntino per quella più lontana.",
       "Voeg om de beurt sterren toe. Probeer een stipje voor de verste ster.",
-    ], dot(182,54,4,lemon,2), dot(116,133,3,snow,2), dot(267,159,3,snow,2),
-       sparkle(140,51,14), sparkle(186,136,12), sparkle(247,102,10)),
+    ], dot(181, 39, 3.5, lemon, 2), dot(116, 133, 3, snow, 2), dot(263, 159, 3, snow, 2),
+       sparkle(142, 40, 10), sparkle(182, 136, 12), sparkle(243, 106, 9)),
   ],
 }
 

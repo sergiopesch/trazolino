@@ -1,5 +1,5 @@
-// Offline release checks for the Christmas course. The separate voice edit
-// check binds each excerpt to its transcript, source take and speaker.
+// The Christmas course has its own script and locally generated audio.
+// Check the product that families actually play against its authoring data.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -13,6 +13,9 @@ import { messages, textIndex } from "../src/christmas/copy.js";
 import { stagesFor } from "../src/christmas/stages.js";
 import prompts from "../src/christmas/prompts.js";
 import directory from "../src/christmas/directory.json" with { type: "json" };
+import { identity, speakers, greetings } from "../src/christmas/speakers.js";
+import colouring from "../src/christmas/colouring.js";
+import guidance from "../src/christmas/guidance.js";
 import { voice } from "../src/christmas/voices.js";
 import voices from "../src/christmas/voices.json" with { type: "json" };
 
@@ -120,28 +123,15 @@ export function checkScore(bytes, label) {
   assert.equal(offset, bytes.length, label + " frame count mismatch");
 }
 
-function checkClip(clip, locale, hashes, expected) {
-  const { src, durationMs } = clip;
-  text(clip.text, locale + " transcript");
-  assert(Number.isSafeInteger(durationMs) && durationMs > 0, locale + " duration");
-  const original = /^\/narration\/clip-([a-f0-9]{64})\.mp3$/.exec(src);
-  if (!original) {
-    assert(src.startsWith(`/christmas/voices/${locale}/`) && /^[\w/-]+\.mp3$/.test(src), src);
-  }
+function checkClip(clip, locale, hashes, key, expectedText) {
+  const { src, text: spoken, durationMs } = clip;
+  const [expectedHash, length] = voices[locale].clips[key];
+  assert.equal(spoken, expectedText, locale + " transcript " + key);
+  assert(Number.isSafeInteger(durationMs) && durationMs > 0 && durationMs === length, key);
+  assert.match(expectedHash, /^[a-f0-9]{64}$/);
+  assert.equal(src, "/christmas/voices/" + locale + "/" + expectedHash + ".mp3", key);
   if (!hashes.has(src)) hashes.set(src, digest(readAsset(src)));
-  assert.equal(hashes.get(src), original ? original[1] : expected, src);
-}
-
-function checkTake(locale, cue, take, hashes) {
-  const bank = voices[locale];
-  const { src, text, durationMs, hintId, sha256 } = bank.cues[cue];
-  const hint = bank.hints[hintId];
-  assert.deepEqual(take, { src, text, durationMs, hint }, locale + " " + cue);
-  assert.notEqual(src, hint.src, locale + " " + cue);
-  checkClip(take, locale, hashes, sha256);
-  // The adult greeting has no Help button. Validate its reserve pointer
-  // without counting the unused hint as a recording played in the course.
-  checkClip(hint, locale, cue === "welcome" ? new Map() : hashes);
+  assert.equal(hashes.get(src), expectedHash, src);
 }
 
 export function checkChristmas() {
@@ -153,13 +143,16 @@ export function checkChristmas() {
   assert.deepEqual(new Set(Object.keys(prompts)), ids, "Missing or stale family prompts");
   assert.equal(LOCALES.length, 9);
   assert.deepEqual(new Set(Object.keys(voices)), new Set(LOCALES.map(locale => locale.id)));
-  assert.equal(new Set(LOCALES.map(locale => locale.voiceId)).size, LOCALES.length);
+  assert.equal(new Set(Object.values(voices).map(bank => bank.voiceId)).size, LOCALES.length);
+  assert.deepEqual(new Set(Object.keys(colouring)), ids, "Missing or stale colour demonstration");
+  for (const [key, labels] of Object.entries(guidance)) translations(labels, key);
   for (const [key, labels] of Object.entries(messages)) translations(labels, key);
 
   const recordings = new Map(), scores = new Set();
   for (const [index, lesson] of lessons.entries()) {
     checkLesson(lesson);
     const prompt = prompts[lesson.id];
+    translations(colouring[lesson.id], lesson.id + " colour");
     translations(prompt.look, lesson.id + " observation");
     translations(prompt.explore, lesson.id + " exploration");
     const src = musicUrl(index);
@@ -172,12 +165,12 @@ export function checkChristmas() {
 
   const listings = directory.flat();
   let combinations = 0, stages = 0;
-  for (const { id: locale, voiceId, textLocale } of LOCALES) {
+  for (const { id: locale, textLocale } of LOCALES) {
     const column = textIndex(locale);
     assert.equal(written[column], textLocale, locale);
-    assert.equal(voices[locale].voiceId, voiceId, locale);
+    assert.equal(voices[locale].voiceId, identity(speakers[locale]), locale);
     assert.equal(new Set(lessons.map(lesson => lesson.title[column])).size, lessons.length, locale);
-    checkTake(locale, "welcome", voice(locale, "welcome"), recordings);
+    checkClip(voice(locale, "welcome"), locale, recordings, "welcome", greetings[column]);
     for (const [index, lesson] of lessons.entries()) {
       const label = locale + " " + lesson.id;
       const sequence = stagesFor(lesson, index, locale);
@@ -192,7 +185,7 @@ export function checkChristmas() {
       assert.equal(sequence[0].caption, prompts[lesson.id].look[column], label);
       assert.equal(sequence.at(-1).caption, prompts[lesson.id].explore[column], label);
       for (const [i, stage] of sequence.entries()) {
-        const { cue, take, caption, strokes } = stage;
+        const { cue, take, caption, strokes, key } = stage;
         const context = `${label}, stage ${i + 1}`;
         text(caption, context);
         if (stage.phase === "drawing") {
@@ -201,7 +194,9 @@ export function checkChristmas() {
           assert.equal(caption, authored.text[column], context);
           assert.equal(strokes, authored.marks.length, context);
         }
-        checkTake(locale, cue, take, recordings);
+        assert.notEqual(take.src, take.hint.src, context);
+        checkClip(take, locale, recordings, key, caption);
+        checkClip(take.hint, locale, recordings, "help/" + cue, guidance[cue][column]);
       }
       combinations++;
       stages += sequence.length;

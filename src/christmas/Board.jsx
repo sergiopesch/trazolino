@@ -16,18 +16,25 @@ const OVERRIDES = { actions: () => ({}), tools: () => ({}) };
 const OPTIONS = { onClipboardPasteRaw: () => false };
 const NO_MEDIA = [];
 const VIEW_BOX = `0 0 ${PAGE.w} ${PAGE.h}`;
+// Same cue as the printed step cards. The dot stays in place to guide
+// children who look up again after trying a line on their own paper.
+const NEW_INK = "#b51938";
 const USER = {
   userPreferences: { id: "local-demonstration", colorScheme: "light", areKeyboardShortcutsEnabled: false },
   setUserPreferences: () => {},
 };
 
 function Pencil({ x, y }) {
-  // Pivot at the graphite tip. Near the top of the sheet, tilt the pencil
-  // towards the margin so the eraser stays in view.
-  const tilt = 32 + Math.max(0, 46 - y) * 1.3;
-  const angle = tilt * (1 - 2 * clamp((x - 208) / 64));
+  // Keep the graphite tip on the stroke. Allow for the eraser's width when
+  // tilting the pencil along an edge. Only a tight corner needs foreshortening.
+  const above = Math.max(0, y - 7);
+  const right = Math.max(0, PAGE.w - x - 7);
+  const reach = Math.max(1, Math.min(46, Math.hypot(above, right)));
+  const minAngle = Math.acos(clamp(above / reach)) * 180 / Math.PI;
+  const maxAngle = Math.asin(clamp(right / reach)) * 180 / Math.PI;
+  const angle = Math.min(maxAngle, Math.max(minAngle, 32));
   return (
-    <g data-lesson-pencil="" transform={`translate(${x} ${y}) rotate(${angle})`}
+    <g data-lesson-pencil="" transform={`translate(${x} ${y}) rotate(${angle}) scale(1 ${reach / 46})`}
       stroke={INK} strokeWidth="1.55">
       <path d="M-5 -12V-41Q-5 -45 0 -45T5 -41V-12L0 0Z" fill="#ffdba8" />
       <path d="M-5 -12V-34H5V-12L2 -14L0 -12L-2 -14Z" fill="#ffbe2d" />
@@ -46,15 +53,25 @@ function PaintLayer({ paintD, fill, colour, shading }) {
   </SVGContainer>;
 }
 
-function Mark({ d, stroke, strokeWidth, outline, colour, drawing, tipX, tipY }) {
-  if (!outline && !drawing) return null;
+function Mark({ d, stroke, strokeWidth, outline, colour, drawing, tipX, tipY,
+  current, startX, startY, startRadius }) {
+  if (!outline && !drawing && !current) return null;
   return (
     <SVGContainer viewBox={VIEW_BOX} width={PAGE.w} height={PAGE.h}>
+      {current && !outline && (
+        <circle data-lesson-halo="" cx={startX} cy={startY} r="10" fill="#ffcf4d" fillOpacity=".38"
+          stroke="#da920f" strokeWidth="1" aria-hidden="true" />
+      )}
       {outline > 0 && (
-        <path data-lesson-ink="" d={d} stroke={colour > 0 ? stroke : INK} strokeWidth={strokeWidth} fill="none"
+        <path data-lesson-ink="" d={d} stroke={current ? NEW_INK : colour > 0 ? stroke : INK}
+          strokeWidth={strokeWidth} fill="none"
           pathLength="1" strokeDasharray={outline < 1 ? `${outline} 1` : undefined} />
       )}
       {drawing && <Pencil x={tipX} y={tipY} />}
+      {current && (
+        <circle data-lesson-start="" cx={startX} cy={startY} r={outline ? startRadius : 4}
+          stroke="#9c1230" strokeWidth="1.5" fill="#fff0ab" aria-hidden="true" />
+      )}
     </SVGContainer>
   );
 }
@@ -67,17 +84,22 @@ class LessonMark extends BaseBoxShapeUtil {
     w: T.number, h: T.number, d: T.string, stroke: T.string, strokeWidth: T.number,
     fill: T.string, paintD: T.string, shading: T.string, outline: T.number, colour: T.number,
     drawing: T.boolean, tipX: T.number, tipY: T.number,
+    current: T.boolean, startX: T.number, startY: T.number, startRadius: T.number,
   };
 
   getDefaultProps() {
     return {
       ...PAGE, ...paint([""]), shading: "", outline: 0, colour: 0,
       drawing: false, tipX: 0, tipY: 0,
+      current: false, startX: 0, startY: 0, startRadius: 4,
     };
   }
 
   component(shape) { return <Mark {...shape.props} />; }
   backgroundComponent(shape) { return <PaintLayer {...shape.props} />; }
+  // The localized caption describes the whole step. Individual gestures,
+  // including those waiting to be drawn, have no keyboard actions.
+  canTabTo() { return false; }
   getIndicatorPath(shape) { return new Path2D(shape.props.d); }
 }
 
@@ -115,12 +137,18 @@ function prepareDrawing(lesson) {
       const path = makePath(props.d);
       const paintPath = props.paintD === props.d ? path : makePath(props.paintD);
       const length = path.getTotalLength();
+      const origin = path.getPointAtLength(0);
       // Keep even the smallest dots and dashes visible long enough to copy.
       const weight = Math.max(25, length);
       const coloured = props.fill !== "none" || props.stroke !== INK;
       const mark = {
         id: createShapeId(`lesson-${index}-${i}`), index, path, length, weight,
-        props: { ...props, shading: props.fill !== "none" ? crayonPath(paintPath) : "" },
+        props: {
+          ...props, shading: props.fill !== "none" ? crayonPath(paintPath) : "",
+          startX: origin.x, startY: origin.y,
+          // Scale the dot down for tiny eyes and dashes so the line stays readable.
+          startRadius: Math.min(4, props.strokeWidth * 0.85, Math.max(1.4, length / 12)),
+        },
         start: total, colourStart: colourWeight, coloured,
       };
       total += weight;
@@ -137,10 +165,15 @@ function prepareDrawing(lesson) {
 
 function renderFrame(editor, drawing, step, progress, revealMs) {
   const changes = [];
+  let approaching = false;
   for (const mark of drawing.marks) {
     const shape = editor.getShape(mark.id);
     const { outline, colour, active, lift } = frameForMark(mark, drawing, step, progress, revealMs);
     const pencil = active || lift !== null;
+    // Reveal the next starting point as the pencil lifts. In still mode
+    // all the new lines and their starting points are visible together.
+    const current = step === mark.index && (outline > 0 || pencil || approaching);
+    approaching = lift !== null;
     const tip = pencil && mark.path.getPointAtLength(outline * mark.length);
     if (lift !== null) {
       // Move through the air without drawing a line to the next gesture.
@@ -152,12 +185,12 @@ function renderFrame(editor, drawing, step, progress, revealMs) {
     const tipX = tip ? tip.x : 0;
     const tipY = tip ? tip.y : 0;
     const previous = shape.props;
-    if (previous.outline === outline && previous.colour === colour && previous.drawing === pencil &&
-        previous.tipX === tipX && previous.tipY === tipY) continue;
+    if (previous.current === current && previous.outline === outline && previous.colour === colour &&
+        previous.drawing === pencil && previous.tipX === tipX && previous.tipY === tipY) continue;
     changes.push({
       ...shape,
       props: {
-        ...previous, outline, colour, drawing: pencil, tipX, tipY,
+        ...previous, current, outline, colour, drawing: pencil, tipX, tipY,
       },
     });
   }
@@ -300,6 +333,7 @@ function LessonBoard({ lesson, stepIndex = -1, progress = 1, revealMs, onReady, 
 
   return (
     <div ref={host} className="christmas-board" role="region" aria-label={label}
+      data-tracing={!reduced && stepIndex >= 0 && stepIndex < drawing.steps && progress < 1 ? "" : undefined}
       onPointerDownCapture={blockDrawing} onPointerUpCapture={blockDrawing}
       onPasteCapture={stopInput} onDragOverCapture={stopInput} onDropCapture={stopInput}
       onContextMenuCapture={stopInput}>

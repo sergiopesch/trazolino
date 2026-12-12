@@ -6,7 +6,7 @@ import { LocaleContext, useLocale } from "../i18n.jsx";
 import { Modal } from "../Modal.jsx";
 import { Privacy } from "../Privacy.jsx";
 import { HowItWorks } from "../HowItWorks.jsx";
-import { messages, textIndex } from "./copy.js";
+import { messages, speakerFlag, textIndex } from "./copy.js";
 import directory from "./directory.json";
 import { Brand } from "./Brand.jsx";
 import "./winter.css";
@@ -31,7 +31,7 @@ function Header({ show }) {
       <button className="winter-link" onClick={() => show("adults")}>{t("For grown-ups")}</button>
       <button className="locale-button" onClick={() => show("language")} aria-haspopup="dialog"
         aria-label={lang.name + " " + t(lang.region) + " · " + t("Choose your language")}>
-        <span aria-hidden="true">{lang.flag}</span>{lang.name}<CaretDownIcon size={18} weight="bold" />
+        <span aria-hidden="true">{speakerFlag(lang)}</span>{lang.name}<CaretDownIcon size={18} weight="bold" />
       </button>
       <button className="winter-menu" onClick={() => show("menu")} aria-label={t("About the studio")}><ListIcon size={26} weight="bold" /></button>
     </nav>
@@ -91,7 +91,7 @@ function InfoDialog({ type, show, select, words }) {
   if (type === "language") return <Modal title={t("Choose your language")} onClose={close} className="winter-languages">
     <div className="voice-grid">
       {LOCALES.map(lang => <button key={lang.id} onClick={() => select(lang.id)} aria-pressed={lang.id === locale}>
-        <span aria-hidden="true">{lang.flag}</span>
+        <span aria-hidden="true">{speakerFlag(lang)}</span>
         <span><strong lang={lang.id}>{lang.name}</strong><small>{t(lang.region)}</small></span>
         {lang.id === locale && <CheckIcon weight="bold" aria-hidden="true" />}
       </button>)}

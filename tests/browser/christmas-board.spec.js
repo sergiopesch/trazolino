@@ -18,7 +18,7 @@ async function visibleInk(page) {
     const pixels = ctx.getImageData(16, 16, 96, 96).data;
     let ink = 0;
     for (let i = 0; i < pixels.length; i += 4) {
-      if (pixels[i] < 125 && pixels[i + 1] < 125 && pixels[i + 2] < 125 && pixels[i + 3] > 200) ink++;
+      if ((pixels[i] < 125 || (pixels[i] < 205 && pixels[i + 1] < 65)) && pixels[i + 1] < 125 && pixels[i + 2] < 125 && pixels[i + 3] > 200) ink++;
     }
     return ink;
   }, png.toString("base64"));
@@ -36,13 +36,18 @@ test.describe("Christmas teaching board", () => {
     for (const [i, stage] of sequence.slice(0, 2).entries()) {
       if (i) await next(page).click();
       await expect(caption(page)).toHaveText(stage.caption);
-      await expect(page.locator(".voice-caption")).toHaveText(stage.take.text);
+      await expect(caption(page)).toHaveText(stage.take.text);
+      await expect(page.locator(".voice-caption")).toHaveCount(0);
       const voice = page.locator("audio").first();
       await expect(voice).toHaveAttribute("src", stage.take.src);
       await expect(voice).toHaveJSProperty("playbackRate", SPEECH_RATE);
       await expect(voice).toHaveJSProperty("ended", true, { timeout: 20000 });
       await expect.poll(() => visibleInk(page)).toBeGreaterThan(i ? 12 : 65);
       await expect(page.locator(".paper-offer")).toHaveCount(0);
+      if (i === 1) {
+        await expect(board(page).locator("[data-lesson-start]")).toHaveCount(1);
+        await expect(board(page).locator("[data-lesson-ink]")).toHaveAttribute("stroke", "#b51938");
+      }
     }
   });
 

@@ -71,7 +71,7 @@ function scoreDuration(bytes) {
 }
 
 // Bind each form to the bytes the reviewer can play offline. The voice check
-// also verifies source-take hashes, sentence boundaries and speaker IDs.
+// also verifies script and audio hashes, durations and speaker IDs.
 function collectPackets() {
   execFileSync(process.execPath, ["scripts/christmas-voices.mjs", "--check"], { cwd: root });
   const coverage = checkChristmas();
@@ -86,7 +86,7 @@ function collectPackets() {
     return assets.get(src);
   }
   function script(lesson, index, locale) {
-    const { voiceId, cues } = voices[locale];
+    const { voiceId } = voices[locale];
     function recording(key, { src, durationMs, text }) {
       return { key, voiceId, text, durationMs, playbackRate: SPEECH_RATE, ...asset(src) };
     }
@@ -96,7 +96,7 @@ function collectPackets() {
       return {
         id: `${lesson.id}/${n + 1}/${cue}`, phase, cue, caption, strokes,
         demoMs: demo, quietMs: Number.isFinite(total) ? total - demo : null,
-        instruction: recording(cue, take), hint: recording(cues[cue].hintId, take.hint),
+        instruction: recording(stage.key, take), hint: recording("help/" + cue, take.hint),
       };
     });
     return { locale, voiceId, title: lesson.title[textIndex(locale)],
@@ -195,7 +195,7 @@ function render(packet) {
       <small>${stage.strokes} new strokes · ${stage.demoMs / 1000} s demonstration · ${quiet}</small></div>
       <div><strong>On screen</strong><p>${lang(locale, stage.caption)}</p>
       ${locale === DEFAULT_LOCALE ? "" : `<small>English source · ${esc(en.caption)}</small>`}
-      ${player("Voice tip", stage.instruction, locale, en.instruction)}
+      ${player("Teacher", stage.instruction, locale, en.instruction)}
       ${player("Help", stage.hint, locale, en.hint)}</div></article>`;
   }).join("\n");
   const rows = messages.map(({ context, key, source, local }) =>
@@ -205,7 +205,7 @@ function render(packet) {
     <a href="#labels">Controls and adult guidance</a>
     <h1>${lang(locale, local.title)} · ${locale}</h1>
     <p>${esc(source.title)} · ${packet.level} · ${esc(packet.name)} (${esc(packet.region)}) · Voice <code>${esc(local.voiceId)}</code></p>
-    <p>${pending} Start quietly. Listen for words cut short and check that each tip helps with the marks in red.
+    <p>${pending} Start quietly. Listen for words cut short and check that each spoken instruction matches the caption and the marks in red.
     The adult and child read the caption together. Check the full sequence and timing in the app too.</p>
     <p>These players use the original speed. The lesson requests ${SPEECH_RATE}× speed with pitch preservation.</p>
     <section>${player("Adult setup greeting", local.greeting, locale, source.greeting)}

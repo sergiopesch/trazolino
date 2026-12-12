@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkChristmas, checkLesson, checkPath, checkScore } from "../scripts/check-christmas.mjs";
-import { lessonCues, stagesFor } from "../src/christmas/stages.js";
+import { stagesFor } from "../src/christmas/stages.js";
 import { stageTiming, SPEECH_RATE, tailGain } from "../src/christmas/playback.js";
 import { LOCALES } from "../src/locale-registry.js";
 import intermediate from "../src/christmas/intermediate.js";
@@ -100,15 +100,30 @@ test("the pencil travels without drawing for 350 ms between strokes, including a
 
 test("moving a lesson in the library cannot swap its spoken observation, colouring or independent idea", () => {
   const lessons = [...beginner, ...intermediate, ...expert];
-  assert.deepEqual(new Set(Object.keys(lessonCues)), new Set(lessons.map(l => l.id)));
   for (const lesson of lessons) {
     const a = stagesFor(lesson, 0, "es-419"), b = stagesFor(lesson, 29, "es-419");
     assert.deepEqual(a, b);
-    assert.deepEqual([a[0].cue, a.at(-2).cue, a.at(-1).cue], lessonCues[lesson.id]);
+    assert.deepEqual([a[0].key, a.at(-2).key, a.at(-1).key],
+      ["start", "colour", "finish"].map(part => lesson.id + "/" + part));
   }
-  assert.deepEqual(lessonCues.cocoa, ["cupLook", "cupColour", "cupExplore"]);
-  assert.deepEqual(lessonCues.train, ["trainLook", "trainColour", "trainExplore"]);
-  assert.equal(lessonCues.tree[0], "taperLook");
+});
+
+test("every movement, observation and colour invitation speaks exactly the visible instruction", () => {
+  for (const { id } of LOCALES) {
+    const introductions = new Set();
+    for (const lesson of [...beginner, ...intermediate, ...expert]) {
+      const stages = stagesFor(lesson, 0, id);
+      introductions.add(stages[0].take.src);
+      assert.equal(stages[0].phase, "see");
+      for (const { key, caption, take } of stages) {
+        assert.equal(take.text, caption, key);
+        assert(take.src.startsWith("/christmas/voices/" + id + "/"));
+        assert(take.hint.src.startsWith("/christmas/voices/" + id + "/"));
+        assert.notEqual(take.src, take.hint.src);
+      }
+    }
+    assert.equal(introductions.size, 30);
+  }
 });
 
 test("all regional demonstrations reserve speech time, a pencil lift and a separate practice window", () => {

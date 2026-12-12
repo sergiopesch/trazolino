@@ -18,7 +18,7 @@ export function Crayon({ paintD, fill, shading, colour = 1 }) {
     <defs>
       <pattern id={grain} width={tile} height={tile} patternUnits="userSpaceOnUse">
         <rect width={tile} height={tile} fill={fill} />
-        <g fill="white" opacity=".41">{flecks}</g>
+        <g fill="white" opacity={fill === "#32332e" || fill === "#25282a" ? 0 : 0.16}>{flecks}</g>
       </pattern>
       {colour < 1 && <clipPath id={clip}><path d={paintD} /></clipPath>}
     </defs>

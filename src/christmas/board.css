@@ -8,3 +8,11 @@
 .christmas-board .tl-background {
   background: #fff;
 }
+
+/* Let the last red line settle into charcoal while the next start is
+   indicated. Static examples and reduced-motion playback change instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-board[data-tracing] [data-lesson-ink] {
+    transition: stroke 180ms ease-out;
+  }
+}
