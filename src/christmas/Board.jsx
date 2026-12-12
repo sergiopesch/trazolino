@@ -15,6 +15,7 @@ const COMPONENTS = { ContextMenu: null };
 const OVERRIDES = { actions: () => ({}), tools: () => ({}) };
 const OPTIONS = { onClipboardPasteRaw: () => false };
 const NO_MEDIA = [];
+const VIEW_BOX = `0 0 ${PAGE.w} ${PAGE.h}`;
 const USER = {
   userPreferences: { id: "local-demonstration", colorScheme: "light", areKeyboardShortcutsEnabled: false },
   setUserPreferences: () => {},
@@ -26,7 +27,7 @@ function Pencil({ x, y }) {
   const tilt = 32 + Math.max(0, 46 - y) * 1.3;
   const angle = tilt * (1 - 2 * clamp((x - 208) / 64));
   return (
-    <g transform={`translate(${x} ${y}) rotate(${angle})`}
+    <g data-lesson-pencil="" transform={`translate(${x} ${y}) rotate(${angle})`}
       stroke={INK} strokeWidth="1.55">
       <path d="M-5 -12V-41Q-5 -45 0 -45T5 -41V-12L0 0Z" fill="#ffdba8" />
       <path d="M-5 -12V-34H5V-12L2 -14L0 -12L-2 -14Z" fill="#ffbe2d" />
@@ -40,7 +41,7 @@ function Pencil({ x, y }) {
 
 function PaintLayer({ paintD, fill, colour, shading }) {
   if (!colour || fill === "none") return null;
-  return <SVGContainer>
+  return <SVGContainer viewBox={VIEW_BOX} width={PAGE.w} height={PAGE.h}>
     <Crayon paintD={paintD} fill={fill} colour={colour} shading={shading} />
   </SVGContainer>;
 }
@@ -48,10 +49,10 @@ function PaintLayer({ paintD, fill, colour, shading }) {
 function Mark({ d, stroke, strokeWidth, outline, colour, drawing, tipX, tipY }) {
   if (!outline && !drawing) return null;
   return (
-    <SVGContainer>
+    <SVGContainer viewBox={VIEW_BOX} width={PAGE.w} height={PAGE.h}>
       {outline > 0 && (
-        <path d={d} stroke={colour > 0 ? stroke : INK} strokeWidth={strokeWidth} fill="none"
-          pathLength="1" strokeDasharray={drawing ? `${outline} 1` : undefined} />
+        <path data-lesson-ink="" d={d} stroke={colour > 0 ? stroke : INK} strokeWidth={strokeWidth} fill="none"
+          pathLength="1" strokeDasharray={outline < 1 ? `${outline} 1` : undefined} />
       )}
       {drawing && <Pencil x={tipX} y={tipY} />}
     </SVGContainer>
@@ -126,23 +127,37 @@ function prepareDrawing(lesson) {
       if (coloured) colourWeight += weight;
       return mark;
     });
-    for (const mark of group) marks.push({ ...mark, total });
+    group.forEach((mark, order) => marks.push({
+      ...mark, total, order, count: group.length,
+      nextTip: group[order + 1]?.path.getPointAtLength(0),
+    }));
   });
   return { marks, colourWeight, steps: lesson.steps.length };
 }
 
-function renderFrame(editor, drawing, step, progress) {
+function renderFrame(editor, drawing, step, progress, revealMs) {
   const changes = [];
   for (const mark of drawing.marks) {
     const shape = editor.getShape(mark.id);
-    const { outline, colour, active } = frameForMark(mark, drawing, step, progress);
-    if (shape.props.outline === outline && shape.props.colour === colour && shape.props.drawing === active) continue;
-    const tip = active && mark.path.getPointAtLength(outline * mark.length);
+    const { outline, colour, active, lift } = frameForMark(mark, drawing, step, progress, revealMs);
+    const pencil = active || lift !== null;
+    const tip = pencil && mark.path.getPointAtLength(outline * mark.length);
+    if (lift !== null) {
+      // Move through the air without drawing a line to the next gesture.
+      const ease = lift * lift * (3 - 2 * lift);
+      tip.x += (mark.nextTip.x - tip.x) * ease;
+      tip.y += (mark.nextTip.y - tip.y) * ease;
+      tip.y -= Math.min(12, tip.y / 2) * Math.sin(Math.PI * lift);
+    }
+    const tipX = tip ? tip.x : 0;
+    const tipY = tip ? tip.y : 0;
+    const previous = shape.props;
+    if (previous.outline === outline && previous.colour === colour && previous.drawing === pencil &&
+        previous.tipX === tipX && previous.tipY === tipY) continue;
     changes.push({
       ...shape,
       props: {
-        ...shape.props, outline, colour, drawing: active,
-        tipX: tip ? tip.x : 0, tipY: tip ? tip.y : 0,
+        ...previous, outline, colour, drawing: pencil, tipX, tipY,
       },
     });
   }
@@ -183,10 +198,28 @@ const TeachingSurface = memo(function TeachingSurface({ onMount }) {
   );
 });
 
-function LessonBoard({ lesson, stepIndex = -1, progress = 1, onReady, label }) {
+// Measure the rendered paths against their sheet, independently of the
+// browser's scroll position. A horizontal or vertical line can have a zero
+// height or width, and the first frame may show only the pencil tip.
+function showsDrawing(sheet) {
+  const page = sheet.getBoundingClientRect();
+  if (!page.width || !page.height) return false;
+  for (const mark of sheet.querySelectorAll("[data-lesson-ink], [data-lesson-pencil]")) {
+    if (mark.checkVisibility && !mark.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const style = getComputedStyle(mark);
+    if (style.visibility !== "visible" || style.opacity === "0" || style.stroke === "none" ||
+        style.strokeWidth === "0px" || style.strokeOpacity === "0") continue;
+    const bounds = mark.getBoundingClientRect();
+    if ((bounds.width || bounds.height) && bounds.left < page.right && bounds.right > page.left &&
+        bounds.top < page.bottom && bounds.bottom > page.top) return true;
+  }
+  return false;
+}
+
+function LessonBoard({ lesson, stepIndex = -1, progress = 1, revealMs, onReady, onUnavailable, label }) {
   const host = useRef(null);
-  const ready = useRef(onReady);
-  ready.current = onReady;
+  const callbacks = useRef(null);
+  callbacks.current = { onReady, onUnavailable };
   const drawing = useMemo(() => prepareDrawing(lesson), [lesson]);
   const [editor, setEditor] = useState(null);
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -213,26 +246,57 @@ function LessonBoard({ lesson, stepIndex = -1, progress = 1, onReady, label }) {
   }, []);
 
   useLayoutEffect(() => {
-    if (!editor || editor.isDisposed) return;
+    const sheet = host.current;
+    const gated = () => sheet.querySelector("[data-testid='tl-license-expired']");
     const fit = () => {
-      const { width, height } = host.current.getBoundingClientRect();
-      if (!width || !height || editor.isDisposed) return;
+      if (!editor || editor.isDisposed || gated()) return;
+      // Use layout pixels, not the scaled screen rect of an embedded preview.
+      const { clientWidth: width, clientHeight: height } = sheet;
+      if (!width || !height) return;
+      editor.updateViewportScreenBounds(sheet);
       const z = Math.max(0.1, Math.min(4, width / PAGE.w, height / PAGE.h));
       editor.setCamera({ x: (width / z - PAGE.w) / 2, y: (height / z - PAGE.h) / 2, z }, { force: true });
     };
     const observer = new ResizeObserver(fit);
-    observer.observe(host.current);
+    observer.observe(sheet);
     fit();
-    return () => observer.disconnect();
+
+    // Mounting is not a guarantee that a gesture was painted. The SDK may
+    // also withdraw the editor after validation. Report that state to the
+    // lesson once and leave the SDK's decision intact. Never recreate it.
+    let ready = false;
+    let misses = 0;
+    let timer;
+    const check = () => {
+      if (!sheet.isConnected) return;
+      if (gated()) return callbacks.current.onUnavailable?.("licence");
+      if (editor?.isDisposed) return callbacks.current.onUnavailable?.("canvas");
+      if (editor && !document.hidden) {
+        if (showsDrawing(sheet)) {
+          misses = 0;
+          if (!ready) {
+            ready = true;
+            callbacks.current.onReady?.();
+          }
+        } else {
+          // Allow transient layout changes, including rotation on phones.
+          if (++misses >= 6) return callbacks.current.onUnavailable?.("canvas");
+          if (misses === 1) fit();
+        }
+      }
+      timer = window.setTimeout(check, misses ? 200 : 500);
+    };
+    const frame = requestAnimationFrame(check);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
   }, [editor]);
 
   useLayoutEffect(() => {
-    if (editor && !editor.isDisposed) renderFrame(editor, drawing, stepIndex, reduced ? 1 : clamp(progress));
-  }, [editor, drawing, stepIndex, progress, reduced]);
-
-  useEffect(() => {
-    if (editor && !editor.isDisposed) ready.current?.();
-  }, [editor]);
+    if (editor && !editor.isDisposed) renderFrame(editor, drawing, stepIndex, reduced ? 1 : clamp(progress), revealMs);
+  }, [editor, drawing, stepIndex, progress, reduced, revealMs]);
 
   return (
     <div ref={host} className="christmas-board" role="region" aria-label={label}

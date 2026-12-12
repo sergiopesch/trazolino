@@ -16,7 +16,7 @@ import expert from "../src/christmas/expert.js";
 import { messages, textIndex } from "../src/christmas/copy.js";
 import { PAGE, paint } from "../src/christmas/geometry.js";
 import { musicUrl } from "../src/christmas/music.js";
-import { stageTiming } from "../src/christmas/playback.js";
+import { SPEECH_RATE, stageTiming } from "../src/christmas/playback.js";
 import { stagesFor } from "../src/christmas/stages.js";
 import { voice } from "../src/christmas/voices.js";
 import voices from "../src/christmas/voices.json" with { type: "json" };
@@ -88,7 +88,7 @@ function collectPackets() {
   function script(lesson, index, locale) {
     const { voiceId, cues } = voices[locale];
     function recording(key, { src, durationMs, text }) {
-      return { key, voiceId, text, durationMs, ...asset(src) };
+      return { key, voiceId, text, durationMs, playbackRate: SPEECH_RATE, ...asset(src) };
     }
     const stages = stagesFor(lesson, index, locale).map((stage, n) => {
       const { phase, cue, caption, take, strokes } = stage;
@@ -207,6 +207,7 @@ function render(packet) {
     <p>${esc(source.title)} · ${packet.level} · ${esc(packet.name)} (${esc(packet.region)}) · Voice <code>${esc(local.voiceId)}</code></p>
     <p>${pending} Start quietly. Listen for words cut short and check that each tip helps with the marks in red.
     The adult and child read the caption together. Check the full sequence and timing in the app too.</p>
+    <p>These players use the original speed. The lesson requests ${SPEECH_RATE}× speed with pitch preservation.</p>
     <section>${player("Adult setup greeting", local.greeting, locale, source.greeting)}
     ${player("Lesson music", music, locale)}</section>
     ${stages}

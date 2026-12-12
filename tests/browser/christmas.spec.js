@@ -39,6 +39,11 @@ test.describe("Christmas edition", () => {
       await start(page, id);
       const first = stagesFor(lessons[level][subject], track, id)[0];
       await expect(caption(page)).toHaveText(first.caption);
+      if (first.caption !== first.take.text)
+        await expect(page.locator(".voice-caption")).toHaveText(first.take.text);
+      const expected = lessons[level][subject].steps.flatMap(step => step.marks.map(mark => mark[0]));
+      expect(await page.locator(".lesson-reference > path[fill='none']").evaluateAll(paths =>
+        paths.map(path => path.getAttribute("d")))).toEqual(expected);
       await expect.poll(() => playing(page, first.take.src)).toBe(true);
       await expect.poll(() => playing(page, musicUrl(track))).toBe(true);
       await expectReflow(page);

@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFile, access, readdir } from "node:fs/promises";
 import config from "../vite.config.mjs";
 import { securityHeaders } from "../config/security.js";
+import beginner from "../src/christmas/beginner.js";
 import { REVIEW_STAGES } from "../src/review-tour.js";
 import { sha256 } from "../scripts/release-metadata.mjs";
 
@@ -208,7 +209,7 @@ test("packaged entry matches production configuration and ships only static publ
       "keyed build includes the genuine tldraw SDK",
     );
     assert.ok(
-      source.includes("Draw a triangle near the top."),
+      source.includes(beginner[0].steps[0].text[0]) && source.includes("paper-guide"),
       "keyed build includes the authored lesson",
     );
     assert.ok(

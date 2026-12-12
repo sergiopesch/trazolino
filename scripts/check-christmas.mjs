@@ -139,7 +139,9 @@ function checkTake(locale, cue, take, hashes) {
   assert.deepEqual(take, { src, text, durationMs, hint }, locale + " " + cue);
   assert.notEqual(src, hint.src, locale + " " + cue);
   checkClip(take, locale, hashes, sha256);
-  checkClip(hint, locale, hashes);
+  // The adult greeting has no Help button. Validate its reserve pointer
+  // without counting the unused hint as a recording played in the course.
+  checkClip(hint, locale, cue === "welcome" ? new Map() : hashes);
 }
 
 export function checkChristmas() {

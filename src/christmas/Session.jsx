@@ -10,12 +10,13 @@ import { Modal } from "../Modal.jsx";
 import { Privacy } from "../Privacy.jsx";
 import DemonstrationErrorBoundary from "../DemonstrationErrorBoundary.js";
 import { Brand } from "./Brand.jsx";
+import { LessonReference, PaperGuide } from "./PaperGuide.jsx";
 import { Artwork } from "./Artwork.jsx";
 import { textIndex } from "./copy.js";
 import { musicUrl } from "./music.js";
 import { voice } from "./voices.js";
 import { stagesFor } from "./stages.js";
-import { useInterruption, useLessonSound, usePaperClock } from "./playback.js";
+import { setSpeechPace, useInterruption, useLessonSound, usePaperClock } from "./playback.js";
 import "./session.css";
 
 function Toggle({ label, description, checked, onChange }) {
@@ -64,6 +65,8 @@ export function Setup({ index, lesson, options, update, words, begin, exit }) {
     setPreview(type);
     setError(false);
     node.volume = type === "music" ? options.volume : 1;
+    if (type === "voice") setSpeechPace(node);
+    else { node.defaultPlaybackRate = 1; node.playbackRate = 1; }
     node.src = type === "music" ? musicUrl(index) : voice(locale, "welcome").src;
     node.play().catch(e => {
       if (e.name !== "AbortError" && audio.current) {
@@ -167,6 +170,7 @@ export function Player({ lesson, index, words, options, update, exit }) {
   const [ready, setReady] = useState(false);
   const [attempt, retry] = useState(0);
   const [boardIssue, setBoardIssue] = useState(null);
+  const [pictures, setPictures] = useState(false);
   const Board = useMemo(() => lazy(attempt ? () => import("./Board.jsx?retry") : boardLoader), [attempt]);
   const stage = sequence[position];
   const final = stage.phase === "explore";
@@ -193,14 +197,23 @@ export function Player({ lesson, index, words, options, update, exit }) {
     return () => motion.removeEventListener("change", sync);
   }, [motion]);
   const still = reduced || options.still;
-  const playing = ready && !paused && !dialog && !boardIssue;
+  const available = pictures || (ready && !boardIssue);
+  const playing = available && !paused && !dialog;
+  function unavailable(reason) {
+    setBoardIssue(reason);
+    setReady(false);
+  }
+  function continueOnPaper() {
+    setPictures(true);
+    go(position);
+  }
   const sound = useLessonSound({
     take: stage.take, track: musicUrl(index), run, options, hintRun,
-    hint: helping && hintOn, enabled: playing || (helping && hintOn && ready && !boardIssue && !paused),
+    hint: helping && hintOn, enabled: playing || (helping && hintOn && available && !paused),
   });
-  const { progress, quiet } = usePaperClock({
+  const { progress, quiet, revealMs } = usePaperClock({
     stage, run, still, enabled: playing && !sound.buffering, hold: options.manual || hold || final, slow: options.slow,
-    onNext: () => go(position + 1),
+    speaking: sound.talking, onNext: () => go(position + 1),
   });
   useInterruption(() => {
     sound.silence();
@@ -211,18 +224,21 @@ export function Player({ lesson, index, words, options, update, exit }) {
     document.querySelector(".lesson-heading h1")?.focus({ preventScroll: true });
     // A full module failure is handled by the boundary. Also cover a request
     // that never settles, leaving the adult an explicit retry.
-    if (ready) return;
+    if (ready || boardIssue || pictures) return;
     const timer = setTimeout(() => setBoardIssue(issue => issue || "timeout"), 18000);
     return () => clearTimeout(timer);
-  }, [attempt, ready]);
+  }, [attempt, ready, boardIssue, pictures]);
   function retryBoard() {
     if (attempt > 0) { location.reload(); return; }
-    setBoardIssue(false);
+    setBoardIssue(null);
     setReady(false);
     retry(n => n + 1);
   }
   const close = () => show(null);
   const done = () => { sound.silence(); show("done"); };
+  const inGuide = Boolean(boardIssue || pictures);
+  const drawing = stage.phase === "drawing";
+  const canRetry = boardIssue === "failed" || boardIssue === "timeout";
   return <div className="winter-player">
     <audio ref={sound.speech} preload="none" onPlaying={() => { sound.speak(true); sound.buffer(false); }}
       onWaiting={() => sound.buffer(true)} onPause={() => { sound.speak(false); sound.buffer(false); }}
@@ -234,15 +250,24 @@ export function Player({ lesson, index, words, options, update, exit }) {
     <main className="lesson-wrap">
       <section className="board-sheet" aria-label={t("Watch here. Draw on paper.")}>
         <div className="sheet-surface">
-          <DemonstrationErrorBoundary key={attempt} resetKey={attempt} locale={locale} onRetry={retryBoard}
-            onError={() => setBoardIssue("failed")}>
-            <Suspense fallback={<span role="status">{t("Getting our drawing ready…")}</span>}>
-              <Board lesson={lesson} stepIndex={position - 1} progress={still ? 1 : progress}
-                onReady={() => { setReady(true); setBoardIssue(false); }} label={t("Teacher demonstration — draw on your paper")} />
-            </Suspense>
-          </DemonstrationErrorBoundary>
+          {inGuide ? (
+            <PaperGuide lesson={lesson} stepIndex={position - 1} />
+          ) : (
+            <DemonstrationErrorBoundary key={attempt} resetKey={attempt} locale={locale} onRetry={retryBoard}
+              onError={() => unavailable("failed")}>
+              <Suspense fallback={<PaperGuide lesson={lesson} stepIndex={position - 1} />}>
+                <Board lesson={lesson} stepIndex={position - 1} progress={still ? 1 : progress}
+                  revealMs={revealMs} onUnavailable={unavailable} onReady={() => setReady(true)}
+                  label={t("Teacher demonstration — draw on your paper")} />
+              </Suspense>
+            </DemonstrationErrorBoundary>
+          )}
         </div>
-        {boardIssue === "timeout" && !ready && <button className="slow-retry" onClick={retryBoard}>{t("Try again")}</button>}
+        {boardIssue && !pictures && <div className="demonstration-unavailable paper-offer" role="alert">
+          <p>{t("The drawing demonstration is unavailable.")}</p>
+          <button className="primary guide-continue" onClick={continueOnPaper}>{words.guideContinue}</button>
+          {canRetry && <button onClick={retryBoard}>{t("Try loading the demonstration again")}</button>}
+        </div>}
         <div className="board-actions">
           <button onClick={() => go(position - 1)} disabled={!position}><ArrowLeftIcon weight="bold" />{t("Back")}</button>
           <button onClick={() => pause(!paused)}>{paused ? <PlayIcon weight="fill" /> : <PauseIcon weight="fill" />}
@@ -252,14 +277,19 @@ export function Player({ lesson, index, words, options, update, exit }) {
         </div>
       </section>
       <article className="step-panel">
-        <img src={"/christmas/art/" + String(index + 1).padStart(2, "0") + ".webp"} alt="" width="508" height="337" />
+        <LessonReference lesson={lesson} />
         <div className="step-copy" aria-live="polite" aria-atomic="true">
           <h2>{words[stage.phase]}</h2>
           <p className="step-caption">{stage.caption}</p>
+          {stage.take.text !== stage.caption && options.voice && <p className="voice-caption">
+            <SpeakerHighIcon aria-hidden="true" weight="fill" />{stage.take.text}
+          </p>}
         </div>
         <p className="lesson-status" role="status">
-          {sound.failure ? t("Sound couldn’t play. Try again, or read the written steps together.") :
+          {!available ? (boardIssue ? words.paperSteps : t("Getting our drawing ready…")) :
+            sound.failure ? t("Sound couldn’t play. Try again, or read the written steps together.") :
             paused ? t("The drawing and sound are paused. We’ll stay right here.") :
+            pictures && drawing ? words.guideTip :
             final || hold || options.manual ? t("All the time you need.") :
             quiet ? t(stage.phase === "colour" ? "Your quiet colouring time." : "Your quiet drawing time.") :
             t("Watch here. Draw on paper.")}
@@ -295,7 +325,7 @@ export function Player({ lesson, index, words, options, update, exit }) {
         {sound.hintPlaying ? <StopIcon /> : <SpeakerHighIcon />}
         {t(sound.hintPlaying ? "help.stopHint" : "help.playHint")}
       </button>}
-      {stage.caption !== stage.take.text && <p className="gentle-note">{stage.take.text}</p>}
+      <p className="gentle-note">{stage.caption}</p>
       <button className="primary wide" onClick={close}>{t("Back to this step")}</button>
     </Modal>}
     {dialog === "settings" && <Settings {...{ options, words, update, close }} privacy={() => show("privacy")} />}

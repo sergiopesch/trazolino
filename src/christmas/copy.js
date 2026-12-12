@@ -18,6 +18,20 @@ export const messages = {
   explore: ["Make it yours", "Hazlo a tu manera", "Hazlo a tu manera", "À toi d’inventer", "Deine eigene Idee", "Fallo a modo tuo", "Maak het van jou"],
   return: ["Back to lessons", "Volver a las clases", "Volver a las clases", "Retour aux cours", "Zurück zur Auswahl", "Torna alle lezioni", "Terug naar de lessen"],
   audio: ["Voice tips", "Consejos de voz", "Consejos de voz", "Conseils audio", "Gesprochene Tipps", "Consigli vocali", "Gesproken tips"],
+  paperSteps: ["Step pictures", "Dibujos por pasos", "Dibujos por pasos", "Étapes en images", "Schrittbilder", "Passaggi illustrati", "Stappen in beeld"],
+  guideContinue: [
+    "Continue with step pictures", "Continuar con dibujos por pasos", "Seguir con dibujos por pasos",
+    "Continuer en images", "Mit Schrittbildern weiter", "Continua con le immagini", "Verder met stapplaatjes"
+  ],
+  guideTip: [
+    "Start at the little dot. Try the new lines in red.",
+    "Empieza en el puntito. Prueba las líneas nuevas que ves en rojo.",
+    "Empieza en el puntito. Prueba las líneas nuevas que ves en rojo.",
+    "Pars du petit point. Essaie de tracer les nouveaux traits en rouge.",
+    "Beginne am kleinen Punkt. Probiere die neuen roten Linien aus.",
+    "Parti dal puntino. Prova a tracciare le nuove linee rosse.",
+    "Begin bij de stip. Probeer de nieuwe rode lijnen te tekenen."
+  ],
   coach: [
     "Read the steps together. The voice gives tips for each movement.",
     "Lean juntos los pasos. La voz da consejos para cada movimiento.",

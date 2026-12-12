@@ -2,7 +2,7 @@
 
 ## At the table
 
-Give each person a sheet of paper and a pencil. Put the screen where both can see it and keep the paper within easy reach. Let the child choose a picture. The first image shows what the lines could become. The large example on the board is the one to follow. The smaller crayon illustration suggests a different way to finish.
+Give each person a sheet of paper and a pencil. Put the screen where both can see it and keep the paper within easy reach. Let the child choose a picture. The first image shows what the lines could become. The large example on the board is the one to follow. The small colour reference comes from exactly the same lines as the moving pencil.
 
 Try the tree first. Ask where it looks widest. Invite the child to point, then each draw a triangle with space above it. As you draw the next layer, say what you notice about your own line. “Mine goes a little further out on this side.” If the child wants help, show that movement again on your paper. They can leave the decorations for another day.
 
@@ -14,7 +14,7 @@ Every lesson has a question about the picture, a sequence of pencil movements, a
 
 | Beginner | Try this on your own pages | Intermediate | Try this on your own pages | Expert | Try this on your own pages |
 | --- | --- | --- | --- | --- | --- |
-| Christmas tree | Build wider layers under a point. | Gingerbread friend | Change an arm to show a dance. | Gingerbread cottage | Turn a small spiral into a path. |
+| Christmas tree | Build wider layers under a point. | Gingerbread friend | Change an arm to show a dance. | Gingerbread cottage | Fit new windows into a taller building. |
 | Snowman | Stack circles of different sizes. | Reindeer | Branch a line into antlers. | Snow globe | Scale down a cabin to fit between trees. |
 | Candy cane | Draw a curve and follow its bend. | Festive hot cocoa | Let steam curl into a shape. | Santa’s sleigh | Hide part of a passenger behind the rim. |
 | Christmas bauble | Fit a band and loop to a round shape. | Santa Claus | Carry a wavy edge around the beard. | Christmas polar bear | Repeat a pattern across a curved shape. |
@@ -36,17 +36,19 @@ These design choices draw on the [project’s evidence review](../research/teach
 
 ## Teaching board and pacing
 
-The catalogue in `src/christmas/directory.json` loads first. Selecting a card loads its level and the family setup. Starting the lesson loads the tldraw SDK. Each of 453 gestures has a locked shape on a 320 by 280 page. A separate fill contour can reuse an earlier edge. The moving pencil follows the visible path by distance. The colouring pass reveals clipped crayon strokes. Reduced motion and still demonstrations show the current step complete.
+The catalogue in `src/christmas/directory.json` loads first. Selecting a card loads its level and the family setup. Starting the lesson loads the tldraw SDK. Each of 464 gestures has a locked shape on a 320 by 280 page. A separate fill contour can reuse an earlier edge. The moving pencil follows the visible path by distance. The colouring pass reveals clipped crayon strokes. Reduced motion and still demonstrations show the current step complete.
 
-The three level files contain 61, 84 and 106 drawing steps. Adding three other stages per lesson gives 341 stages per voice. The written columns are English, Latin American Spanish, Spain Spanish, French, German, Italian and Dutch. The three English speakers share that first column. The nine versions total 3,069 stages.
+The three level files contain 66, 105 and 122 drawing steps. Adding three other stages per lesson gives 383 stages per voice. The written columns are English, Latin American Spanish, Spain Spanish, French, German, Italian and Dutch. The three English speakers share that first column. The nine versions total 3,447 stages.
 
 `playback.js` reserves time for the longer of the demonstration and spoken cue. Ordinary practice allows 18 seconds to observe, 34 seconds plus 6.5 seconds per pencil contact to draw, and 90 seconds for colour. Extra slow extends demonstration and practice time. The clock ignores long gaps. A hidden page or interruption silences playback and requires the grown-up to continue. These times are adjustable starting points for families.
 
+The pencil pauses briefly between separate marks. The board checks for visible ink or a pencil, checks again after a resize and monitors later canvas loss. If the editor fails, the lesson stops and displays the current paper step. The family can choose **Continue with step pictures**. This uses standalone static illustrations and restarts the current instruction. A red line indicates the new movement and a ring marks the starting point. A rejected editor is never restarted. A production build without a key still serves the screenshot tour only.
+
 ## Voice and music
 
-The adult reads each Christmas direction. An accompanying voice gives a technique tip for the movement. For example, where the screen asks for a triangle with room for the star, the voice describes the slope up to the tip and back down. Help contains the written technique and an additional recorded tip. The two texts serve different roles. A non-reader needs the grown-up for the subject-specific words.
+The adult reads each Christmas direction. An accompanying voice gives a technique tip for the movement. For example, where the screen asks for a triangle with room for the star, the voice describes the slope up to the tip and back down. The exact spoken line appears by the speaker icon, or once as the main direction when they match. Help gives an additional recorded tip alongside the original direction. The two texts serve different roles. A non-reader needs the grown-up for the subject-specific words.
 
-The [nine-voice sample](media/christmas-voices.mp3) uses the same closing idea in each accent. See the [transcript](media/christmas-voices.txt). The editor selects complete phrases from fixed recordings, with the original speaker for each option. It uses no model training, speech service or pitch conversion. The complete bank includes 575 local edits and 937 original takes. The lessons and greetings use 1,476 distinct files from this bank.
+The [nine-voice sample](media/christmas-voices.mp3) plays one uninterrupted clip per voice, with a one-second gap. The Venezuelan Spanish example starts at 0:25. See the [transcript](media/christmas-voices.txt). The editor selects one original recording or a continuous excerpt from one recording. There are no splices between takes. The player requests 0.92× speed with pitch preservation and budgets the slower duration before practice. The sampler is at the original speed. Across all nine lesson sequences, 3,231 instructions use uncut files, 216 use single-source excerpts and all 3,447 Help assignments use uncut files. The player uses 2,237 unique speech files, including the welcome previews.
 
 The [music sampler](media/christmas-music.mp3) visits six scores in order, beginning with the tree, penguin, holly, mitten, elf and robin. The [music guide](christmas-music.md) describes the instruments, the thirty scores and the technical checks.
 

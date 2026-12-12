@@ -22,14 +22,24 @@ function segmentProgress(progress, total, start, weight) {
 
 // Negative steps show the finished subject for observation. Drawing steps
 // trace one gesture at a time. Colouring and exploration follow the outline.
-export function frameForMark(mark, { steps, colourWeight }, step, progress) {
+export function frameForMark(mark, { steps, colourWeight }, step, progress, revealMs = 0) {
   const preview = step < 0 || step > steps;
+  // Reserve a short pencil lift between gestures, never after the last one.
+  // Share the remaining demonstration time in proportion to stroke length.
+  const gaps = (mark.count ?? 1) - 1;
+  const gap = gaps && revealMs > 0 ? Math.min(350 / revealMs, 0.3 / gaps) : 0;
+  const drawingTime = 1 - gaps * gap;
+  const offset = (mark.order ?? 0) * gap;
+  const start = offset + drawingTime * mark.start / mark.total;
+  const end = offset + drawingTime * (mark.start + mark.weight) / mark.total;
   const outline = step === mark.index
-    ? segmentProgress(progress, mark.total, mark.start, mark.weight)
+    ? segmentProgress(progress, 1, start, end - start)
     : Number(preview || step > mark.index);
-  const active = step === mark.index && progress * mark.total >= mark.start && outline < 1;
+  const active = step === mark.index && progress >= start && outline < 1;
+  const lift = step === mark.index && mark.order < gaps && progress >= end && progress < end + gap
+    ? (progress - end) / gap : null;
   const colour = mark.coloured && step === steps
     ? segmentProgress(progress, colourWeight, mark.colourStart, mark.weight)
     : Number(mark.coloured && preview);
-  return { outline, colour, active };
+  return { outline, colour, active, lift };
 }

@@ -2,29 +2,53 @@ import prompts from "./prompts.js";
 import { voice } from "./voices.js";
 import { textIndex } from "./copy.js";
 
-// Choose a colouring move for the picture rather than using a blanket fill.
-const colourMoves = [
-  "colour", "white", "colourInside", "light", "patch", "sparkle", "turnPage", "layer", "shade", "colourTip",
-  "colourInside", "shade", "light", "white", "layer", "overlap", "sparkle", "colourSlow", "colourDepth", "patch",
-  "layer", "white", "overlap", "colourInside", "colourTip", "colourDepth", "shade", "light", "colourSlow", "layer",
-];
-const lookingMoves = [
-  "look","compare","outline","smallInside","look","outline","look","big","compare","look",
-  "outline","compare","look","smallInside","outline","height","look","height","compare","big",
-  "compare","smallInside","look","height","compare","big","outline","look","smallInside","near",
-];
+// Bind observation, colouring and independent variation to the drawing ID.
+// Inserting a drawing in the catalogue must never move another lesson's audio.
+export const lessonCues = {
+  tree: ["taperLook", "colour", "explore"],
+  snowman: ["bodyLook", "snowColour", "explore"],
+  cane: ["outline", "colourPattern", "explore"],
+  ornament: ["smallInside", "colourSpots", "explore"],
+  gift: ["height", "patch", "explore"],
+  hat: ["outline", "sparkle", "explore"],
+  mitten: ["look", "turnPage", "celebrate"],
+  stocking: ["big", "white", "explore"],
+  holly: ["compare", "colourInside", "explore"],
+  bell: ["taperLook", "colourTip", "celebrate"],
+  gingerbread: ["outline", "colourInside", "explore"],
+  reindeer: ["faceLook", "light", "explore"],
+  cocoa: ["cupLook", "cupColour", "cupExplore"],
+  santa: ["outline", "white", "explore"],
+  wreath: ["smallInside", "colourSpots", "explore"],
+  penguin: ["height", "white", "explore"],
+  snowflake: ["look", "sparkle", "celebrate"],
+  nutcracker: ["height", "colourSlow", "explore"],
+  candle: ["compare", "colourTip", "explore"],
+  elf: ["faceLook", "patch", "explore"],
+  cottage: ["cottageLook", "houseColour", "houseExplore"],
+  globe: ["smallInside", "white", "landscapeExplore"],
+  sleigh: ["look", "overlap", "explore"],
+  bear: ["faceLook", "colourInside", "explore"],
+  train: ["trainLook", "trainColour", "trainExplore"],
+  village: ["houseLook", "houseColour", "houseExplore"],
+  horse: ["outline", "colourSlow", "explore"],
+  robin: ["birdLook", "birdColour", "birdExplore"],
+  hearth: ["smallInside", "turnPage", "explore"],
+  aurora: ["near", "snowColour", "landscapeExplore"],
+};
 
-export function stagesFor(lesson, index, locale) {
+export function stagesFor(lesson, _index, locale) {
   const column = textIndex(locale);
   const prompt = prompts[lesson.id];
+  const [see, colour, explore] = lessonCues[lesson.id];
   function step(phase, cue, text, marks = []) {
     const take = voice(locale, cue);
     return { phase, cue, caption: text?.[column] ?? take.text, take, strokes: marks.length };
   }
   return [
-    step("see", lookingMoves[index], prompt.look),
+    step("see", see, prompt.look),
     ...lesson.steps.map(({ cue, text, marks }) => step("drawing", cue, text, marks)),
-    step("colour", colourMoves[index]),
-    step("explore", index % 3 === 1 ? "celebrate" : "explore", prompt.explore),
+    step("colour", colour),
+    step("explore", explore, prompt.explore),
   ];
 }

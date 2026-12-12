@@ -11,7 +11,7 @@
         "Albero di Natale",
         "Kerstboom"
       ],
-      "count": 9
+      "count": 10
     },
     {
       "id": "snowman",
@@ -24,7 +24,7 @@
         "Pupazzo di neve",
         "Sneeuwpop"
       ],
-      "count": 10
+      "count": 12
     },
     {
       "id": "cane",
@@ -37,7 +37,7 @@
         "Bastoncino di zucchero",
         "Zuurstok"
       ],
-      "count": 9
+      "count": 10
     },
     {
       "id": "ornament",
@@ -76,7 +76,7 @@
         "Berretto di Babbo Natale",
         "Kerstmuts"
       ],
-      "count": 8
+      "count": 9
     },
     {
       "id": "mitten",
@@ -143,7 +143,7 @@
         "Omino di pan di zenzero",
         "Peperkoekmannetje"
       ],
-      "count": 11
+      "count": 13
     },
     {
       "id": "reindeer",
@@ -156,7 +156,7 @@
         "Renna",
         "Rendier"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "id": "cocoa",
@@ -169,7 +169,7 @@
         "Cioccolata di Natale",
         "Kerstchocolademelk"
       ],
-      "count": 11
+      "count": 14
     },
     {
       "id": "santa",
@@ -182,7 +182,7 @@
         "Babbo Natale",
         "Kerstman"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "id": "wreath",
@@ -195,7 +195,7 @@
         "Ghirlanda di Natale",
         "Kerstkrans"
       ],
-      "count": 10
+      "count": 11
     },
     {
       "id": "penguin",
@@ -208,7 +208,7 @@
         "Pinguino d’inverno",
         "Winterpinguïn"
       ],
-      "count": 12
+      "count": 14
     },
     {
       "id": "snowflake",
@@ -221,7 +221,7 @@
         "Fiocco di neve",
         "Sneeuwvlok"
       ],
-      "count": 10
+      "count": 11
     },
     {
       "id": "nutcracker",
@@ -234,7 +234,7 @@
         "Schiaccianoci",
         "Notenkraker"
       ],
-      "count": 12
+      "count": 18
     },
     {
       "id": "candle",
@@ -247,7 +247,7 @@
         "Candela di Natale",
         "Kerstkaars"
       ],
-      "count": 12
+      "count": 13
     },
     {
       "id": "elf",
@@ -260,7 +260,7 @@
         "Elfo di Natale",
         "Kerstelfje"
       ],
-      "count": 12
+      "count": 15
     }
   ],
   [
@@ -275,7 +275,7 @@
         "Casetta di pan di zenzero",
         "Peperkoekhuisje"
       ],
-      "count": 13
+      "count": 16
     },
     {
       "id": "globe",
@@ -301,7 +301,7 @@
         "Slitta di Babbo Natale",
         "Kerstslee"
       ],
-      "count": 13
+      "count": 15
     },
     {
       "id": "bear",
@@ -314,7 +314,7 @@
         "Orso polare di Natale",
         "Kerstijsbeer"
       ],
-      "count": 14
+      "count": 15
     },
     {
       "id": "train",
@@ -327,7 +327,7 @@
         "Trenino",
         "Speelgoedtrein"
       ],
-      "count": 13
+      "count": 15
     },
     {
       "id": "village",
@@ -340,7 +340,7 @@
         "Villaggio innevato",
         "Besneeuwd dorp"
       ],
-      "count": 14
+      "count": 17
     },
     {
       "id": "horse",
@@ -353,7 +353,7 @@
         "Cavallo a dondolo",
         "Hobbelpaard"
       ],
-      "count": 14
+      "count": 17
     },
     {
       "id": "robin",
@@ -366,7 +366,7 @@
         "Pettirosso sull’agrifoglio",
         "Roodborstje op hulst"
       ],
-      "count": 15
+      "count": 17
     },
     {
       "id": "hearth",

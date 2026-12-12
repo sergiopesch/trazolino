@@ -85,7 +85,24 @@
 .board-actions svg, .step-actions svg, .next-step svg { font-size: 1.18em; }
 .board-actions button[aria-pressed=true] { color: white; background: var(--pine); }
 .step-panel { padding: clamp(20px, 2.05vw, 34px); gap: clamp(12px,2vh,25px); }
-.step-panel > img { width: min(100%, 35.5vh, 393px); height: auto; object-fit: contain; border-radius: 20px; align-self: center; aspect-ratio: 1.51; }
+.step-panel .lesson-reference {
+  width: 100%; height: clamp(105px, 19vh, 202px); background: #edf7ff;
+  border-radius: 18px; padding: 8px; align-self: center;
+}
+.paper-guide { position: absolute; inset: 0; width: 100%; height: 100%; padding: 4px; }
+.step-copy .voice-caption {
+  display: block; color: #345472; margin: 12px 0 0;
+  font: 700 clamp(16px,1.2vw,20px)/1.35 Nunito,sans-serif;
+}
+.voice-caption svg { display: inline-block; vertical-align: -.12em; margin-inline-end: 7px; color: var(--pine); }
+.winter .paper-offer.demonstration-unavailable {
+  position: static; flex-direction: row; color: var(--ink); background: transparent;
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  flex-wrap: wrap; padding: 8px 4px 0; line-height: 1.3; font-size: 16px;
+}
+.winter .paper-offer p { margin: 0; }
+.winter .paper-offer button.guide-continue { padding: 8px 16px; text-decoration: none; font-size: 16px; }
+.board-sheet:has(.paper-offer) .sheet-surface { min-height: 225px; }
 .step-copy { margin-block: auto; }
 .winter .step-copy h2 { font: 700 clamp(30px, 2.7vw, 43px)/1.13 var(--title); letter-spacing: -.025em; }
 .step-copy .step-caption { font: 700 clamp(19px,min(1.73vw,2.65vh),27px)/1.4 Nunito, sans-serif; margin: 14px 0 0; text-wrap: pretty; }
@@ -105,7 +122,7 @@
   .winter-player .winter-header { min-height: 62px; }
   .lesson-heading { min-height: 76px; }
   .step-panel { gap: 12px; padding: 22px; }
-  .step-panel > img { width: auto; height: 19vh; max-width: 100%; }
+  .step-panel .lesson-reference { height: clamp(95px,15vh,148px); }
   .step-copy .step-caption { margin-top: 8px; }
 }
 @media(max-width: 1100px) {
@@ -125,7 +142,10 @@
   .sheet-surface { border-radius: 14px; }
   .step-panel { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: stretch; padding: 18px; border-radius: 22px; }
   .step-copy, .lesson-status { grid-column: 1 / -1; }
-  .step-panel > img { display: none; }
+  .step-panel .lesson-reference { display: none; }
+  .board-sheet:has(.paper-offer) { height: auto; max-height: none; }
+  .winter .paper-offer.demonstration-unavailable { font-size: 15px; gap: 4px; }
+  .step-copy .voice-caption { margin-top: 8px; font-size: 15px; }
   .step-actions button { padding: 8px; }
   .board-actions { padding-top: 10px; }
   .board-actions button { flex: 1; }

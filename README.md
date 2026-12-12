@@ -6,7 +6,7 @@
 
 Draw a tree together, invent a jumper for a polar bear or build a snowy village. Trazolino shows a pencil moving across a read-only tldraw board. The child and their grown-up each draw on paper.
 
-[Christmas guide](docs/christmas.md) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
+[Christmas guide](docs/christmas.md) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
 
 ![Trazolino Christmas library with level buttons and illustrated drawing choices](docs/media/home.png)
 
@@ -25,13 +25,15 @@ Draw a tree together, invent a jumper for a polar bear or build a snowy village.
 
 | Level | Drawings | Practice |
 | --- | --- | --- |
-| Beginner | 10 pictures with 8–10 steps each | Big shapes, open curves and where lines meet |
-| Intermediate | 10 pictures with 10–12 steps each | Repeated shapes, balance and overlapping details |
-| Expert | 10 pictures with 12–15 steps each | Proportion, spaces between shapes, foreground and distance |
+| Beginner | 10 pictures with 8–12 steps each | Big shapes, open curves and where lines meet |
+| Intermediate | 10 pictures with 11–18 steps each | Repeated shapes, balance and overlapping details |
+| Expert | 10 pictures with 12–17 steps each | Proportion, spaces between shapes, foreground and distance |
 
 The three English voices are British, Irish and Scottish. The two Spanish options include Venezuelan-accented Latin American Spanish and Spanish from Spain. French, German, Italian and Dutch complete the nine options. The three English voices share written directions. Each voice has its own recordings for coaching and hints. [Listen with the transcript and timestamps](docs/media/christmas-voices.txt).
 
-The new audio edits use existing Trazolino recordings. They teach the movement and do not read every new caption word for word. All 30 [instrumental scores](docs/christmas-music.md) were composed and synthesised locally. Both voice and music are optional. Music softens under the voice.
+Each tip is a continuous recording from the selected speaker. The line beside the speaker icon gives their exact words. The grown-up reads the picture-specific direction with the child. All 30 [instrumental scores](docs/christmas-music.md) were composed and synthesised locally. Both voice and music are optional. Music softens under the voice.
+
+If the teaching board cannot display the drawing, the lesson stops and offers **Continue with step pictures**. The same step stays visible. Each new line is red with a dot where the pencil starts. This option uses still illustrations and preserves the language, voice and pacing controls. The tldraw SDK still enforces its licence.
 
 ## Privacy and supervision
 
