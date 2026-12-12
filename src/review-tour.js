@@ -10,29 +10,29 @@ export const REVIEW_STAGES = [
   },
   {
     id: "head",
-    label: "One round shape",
+    label: "First triangle",
     title: "Begin with one small instruction.",
     caption:
-      "A round head is the first drawing movement. Trazolino demonstrates one small part at a time. More time holds the current part until the family chooses to continue.",
+      "Notice how the tree gets wider near the bottom. Start with a triangle near the top and save a little space for the star.",
     image: "/review/tour-head.jpg",
-    alt: "Local tldraw teaching board showing one round cat head and the instruction to draw one round shape on paper.",
+    alt: "A pencil tracing the first two sides of a triangle on the tldraw teaching board.",
   },
   {
     id: "detail",
     label: "One small detail",
     title: "Add a little, then take your time.",
     caption:
-      "Ears, eyes, a nose and a smile arrive in separate steps. Show again replays the current part; Back, Help and Pause support our own pace.",
+      "After the branches and trunk, add a star. Replay the points or ask for a tip. A grown-up can pause the pencil for as long as you need.",
     image: "/review/tour-detail.jpg",
-    alt: "Local tldraw prototype at the small-smile step, with a cat face and Back, Show again, Help and Next step controls.",
+    alt: "The pencil draws a star at the top of the Christmas tree. Replay and Help sit next to the drawing.",
   },
   {
     id: "finish",
     label: "Make it yours",
     title: "Leave room for a child's own idea.",
     caption:
-      "After the optional details, we can keep exploring or finish. The cat on screen is a demonstration, not a score or an evaluation of the drawing on paper.",
+      "What could grow beside this tree? Try a smaller triangle, share ideas or leave the picture just as it is. The final step waits for you.",
     image: "/review/tour-finish.jpg",
-    alt: "The local tldraw prototype's final creative step, showing the completed example cat and an invitation to keep exploring on paper.",
+    alt: "The local tldraw prototype's final creative step, showing the completed Christmas tree and an invitation to keep exploring on paper.",
   },
 ];

@@ -1,88 +1,137 @@
-@import "./palette.css";
-@import "@fontsource/nunito/latin-400.css";
-@import "@fontsource/nunito/latin-700.css";
+@import "@fontsource/fredoka/latin-700.css";
+@import "@fontsource/nunito/latin-600.css";
+@import "@fontsource/nunito/latin-800.css";
 
 :root {
-  font-family: Nunito, ui-rounded, system-ui, sans-serif;
-  font-synthesis: none;
+  --ink: #0a2143;
+  --berry: #e12336;
+  --gold: #ffcf23;
+  --pine: #105b43;
   color: var(--ink);
-  background: var(--paper);
+  background: #fff;
+  font: 800 100%/1.4 Nunito, ui-rounded, system-ui, sans-serif;
+  font-synthesis: none;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-a { color: var(--selection); text-underline-offset: 4px; }
-a:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid #2156ba; outline-offset: 5px; }
+
 .about-header {
-  max-width: 1440px;
-  margin: auto;
-  padding: 20px 4%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  max-width: 1600px;
+  margin: auto;
+  padding: 8px clamp(18px, 3vw, 48px);
+}
+.about-brand,
+.about-story h1,
+.about-story h2 {
+  font-family: Fredoka, ui-rounded, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
 }
 .about-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: inherit;
+  min-height: 44px;
+  font-size: 36px;
   text-decoration: none;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -1.1px;
 }
-.about-brand img { object-fit: contain; }
-.about-back {
+.about-brand img { width: 2.4em; height: auto; margin: 0 -.2em 0 -.44em; }
+.about-back,
+.about-actions a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 18px;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 17px;
+}
+.about-back {
+  gap: 10px;
+  border: 2px solid var(--ink);
   text-decoration: none;
 }
-.about-back:hover, .about-personal:hover { background: var(--hover); }
+.about-back::before {
+  content: "";
+  width: .5em;
+  height: .5em;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 0 3px 3px;
+  transform: rotate(45deg);
+}
+.about-back:hover, .about-personal:hover { background: #e9f5ff; }
+
 .about-page {
   display: grid;
-  grid-template-columns: clamp(180px, 22vw, 240px) minmax(0, 1fr);
-  align-items: start;
-  gap: 48px;
-  max-width: 1100px;
-  margin: 44px auto 52px;
+  grid-template-rows: min(26vw, 450px) auto;
+  place-items: center;
+  max-width: 1740px;
+  margin: 0 auto;
+  padding-bottom: 68px;
+  background: url("/christmas/art/winter.webp") center top / 100% auto no-repeat;
+}
+.about-portrait {
+  width: min(20vw, 290px);
+  height: auto;
+  border: clamp(4px, .56vw, 9px) solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 5px 12px #0a21432b;
+}
+.about-story {
+  width: min(100%, 800px);
+  min-width: 0;
   padding: 0 28px;
+  overflow-wrap: anywhere;
 }
-.about-portrait { display: block; width: 100%; height: auto; border-radius: 24px; }
-.about-story h1 { margin: 0 0 20px; font-size: clamp(38px, 5vw, 64px); font-weight: 700; line-height: 1.1; letter-spacing: -1.8px; }
-.about-story h1 .about-name { text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: .13em; text-underline-offset: .06em; text-decoration-skip-ink: none; }
-.about-story p { margin: 0 0 20px; font-size: 18px; line-height: 1.65; color: var(--muted); }
-.about-story .about-intro { font-size: 23px; color: var(--ink); line-height: 1.45; }
-.about-story h2 { margin: 32px 0 12px; font-size: 25px; font-weight: 700; letter-spacing: -.6px; line-height: 1.25; }
-.about-story .about-wish { color: var(--ink); font-weight: 700; }
-.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
-.about-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; font-size: 16px; font-weight: 700; border-radius: 999px; }
-.about-primary { color: var(--ink); text-decoration: none; background: var(--action); border: 1px solid var(--action-line); }
-.about-primary:hover { background: var(--action-hover); }
-@media (max-width: 800px) {
-  .about-page { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 740px; }
-  .about-portrait { width: 128px; border-radius: 20px; }
+.about-story h1 {
+  margin: 0 auto 36px;
+  text-align: center;
+  font-size: clamp(40px, 5vw, 68px);
+  text-wrap: balance;
 }
-@media (max-width: 620px) {
-  .about-header { padding: 12px 16px; gap: 8px; }
-  .about-brand { font-size: 24px; gap: 4px; }
-  .about-brand img { width: 40px; height: 36px; }
-  .about-back { font-size: 12px; padding-inline: 10px; }
-  .about-page { margin: 32px auto 40px; padding-inline: 24px; }
-  .about-story .about-intro { font-size: 21px; }
+.about-name { position: relative; display: inline-block; color: var(--berry); }
+.about-name::after {
+  content: "";
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  height: .31em;
+  border-radius: 50%;
+  border-top: .1em solid var(--gold);
+  transform: rotate(-2deg);
+}
+.about-story p { margin: 0 0 20px; font: 600 19px/1.56 Nunito, system-ui, sans-serif; }
+.about-story .about-intro { font-size: 22px; font-weight: 800; line-height: 1.46; }
+.about-story h2 { margin: 34px 0 16px; font-size: 32px; color: var(--pine); }
+.about-story .about-wish { padding-left: 20px; border-left: 5px solid var(--gold); font-weight: 800; }
+.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+.about-actions a { max-width: 100%; min-height: 52px; }
+.about-primary { background: var(--gold); text-decoration: none; box-shadow: 0 3px 0 #dca913; }
+.about-primary:hover { background: #ffdc5e; }
+
+@media (max-width: 760px) {
+  .about-page { grid-template-rows: 30vw auto; padding-bottom: 44px; }
+  .about-portrait { width: 26vw; }
+  .about-story h1 { margin: 12px 0 30px; }
+  .about-story h2 { font-size: 28px; }
   .about-story p { font-size: 17px; }
-  .about-story h2 { font-size: 23px; }
-  .about-actions { gap: 4px; }
+  .about-story .about-intro { font-size: 19px; }
 }
-
-.about-brand img { width: clamp(140px, 22vw, 240px); height: auto; }
-
-.about-story { min-width: 0; overflow-wrap: anywhere; }
-.about-actions a { max-width: 100%; text-align: center; }
-.about-back { text-align: center; }
+@media (max-width: 540px) {
+  .about-header { padding: 10px 14px; gap: 10px; }
+  .about-brand { font-size: clamp(21px, 6vw, 28px); }
+  .about-back { font-size: 14px; gap: 6px; padding: 6px 10px; border-radius: 14px; }
+  .about-story { padding: 0 20px; }
+  .about-actions { flex-direction: column; gap: 8px; }
+  .about-primary { width: 100%; }
+}

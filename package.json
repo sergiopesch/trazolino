@@ -5,16 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-lesson-directory.mjs --check && node scripts/generate-preview-outlines.mjs --check",
+    "prebuild": "node scripts/generate-lesson-directory.mjs --check && node scripts/generate-preview-outlines.mjs --check && npm run check:christmas",
+    "check:christmas": "node scripts/christmas-directory.mjs && node scripts/christmas-voices.mjs --check && node scripts/check-christmas.mjs",
     "build": "vite build && node scripts/prepare-build.mjs",
     "preview": "vite preview",
     "test": "node --test --test-isolation=none tests/*.test.js tests/*.test.mjs",
     "update:previews": "node scripts/generate-preview-outlines.mjs --write",
-    "update:directory": "node scripts/generate-lesson-directory.mjs --write",
+    "update:directory": "node scripts/generate-lesson-directory.mjs --write && node scripts/christmas-directory.mjs --write",
     "update:social-card": "node scripts/render-social-card.mjs",
     "check": "npm run typecheck && npm run build && npm test",
     "test:browser": "playwright test",
     "verify:production": "node scripts/verify-production.mjs",
+    "review:christmas": "node scripts/christmas-review.mjs",
     "review:localization": "node scripts/localization-review.mjs",
     "test:accessibility": "playwright test accessibility.spec.js",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.browser.json --noEmit && tsc --project tsconfig.tools.json --noEmit",
@@ -22,6 +24,7 @@
     "verify:engine-parity": "node scripts/verify-engine-parity.mjs"
   },
   "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
     "@fontsource/nunito": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tldraw/assets": "^5.5.2",

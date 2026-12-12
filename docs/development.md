@@ -2,6 +2,10 @@
 
 Use Node.js 24 and `npm ci`. `npm run dev` serves the lesson on localhost. `npm run check` builds and runs the tests; `npm run preview` serves the production output. Production builds require a valid tldraw key to enable the lesson, as explained in [deployment](deployment.md).
 
+## Christmas edition
+
+The default browser entry is now [the Christmas studio](christmas.md). Its lessons, localised prompts, timings, drawing shapes and audio assignments are in `src/christmas/`. Use `npm run check:christmas` and `npm run review:christmas` for this edition. The following platform notes describe the original lessons, which remain available to the existing local tools and regression suite via `npm run dev -- --mode classic`. Production selects only the Christmas entry or the licence-review tour.
+
 ## Shared platform core
 
 Lesson progression and pacing now live in `src/core/` under strict TypeScript checking. The family UI uses the existing compatibility entries; the local agent workspace uses the same engine for isolated rehearsals. See [platform architecture and local agent examples](platform.md) and the [domain vocabulary](../CONTEXT.md). Run `npm run typecheck` for a focused compiler check, or `npm run check` for the required full build and verification. Family screens, settings, supervision controls, entry loading and error handling now use strict TypeScript too. Edit their `.tsx` implementations; the matching `.jsx` files preserve existing import paths. Browser checking uses Vite bundler resolution, while the shared core remains independent of browser globals.

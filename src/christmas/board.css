@@ -1,0 +1,10 @@
+.christmas-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.christmas-board,
+.christmas-board .tl-background {
+  background: #fff;
+}

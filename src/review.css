@@ -1,4 +1,24 @@
+@import "@fontsource/fredoka/latin-700.css";
+
+.licence-review .winter-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 clamp(26px, 3vw, 40px)/1 Fredoka, Nunito, sans-serif;
+  letter-spacing: -1px;
+}
+.licence-review .winter-brand img {
+  width: 1.65em;
+  height: auto;
+}
+.licence-review :is(h1, h2, h3) { font-family: Fredoka, Nunito, sans-serif; }
+.review-hero h1 span { color: #ce172f; }
+.licence-review .review-link { color: #105b43; }
 .licence-review {
+  --ink: #0a2143;
+  --selection: #105b43;
+  --note: #ecf7ff;
+  --note-line: #c1daf0;
   width: min(1184px, calc(100% - 64px));
   margin: auto;
 }

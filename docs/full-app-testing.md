@@ -12,7 +12,7 @@ Use this process when asked to test the entire app, all lessons, or all language
 
 - Run `npm run check` on the matching source. Run `npm run test:browser` for local browser coverage when practical; see its configuration for projects and server requirements.
 - For production, run the revision-bound `npm run verify:production -- --url https://trazolino.org --commit <full-40-character-deployed-commit>` and retain its report. Follow [deployment verification](deployment.md#repeatable-production-verification) for prerequisites, target identity and interpretation. A failed, skipped or unavailable check remains visible in the report.
-- Run `npm run review:localization` to produce the current review packets. Follow [localization guidance](localization/README.md) for source, recording identity and human-review evidence. Packet generation is not a review.
+- Run `npm run review:christmas` for the Christmas edition and `npm run review:localization` for the original catalogue. Use the paired captions, technique recordings and requested hints in the appropriate packet. Follow [localization guidance](localization/README.md) for source, recording identity and human-review evidence. Packet generation is not a review.
 
 ## 3. Exercise the lesson matrix
 

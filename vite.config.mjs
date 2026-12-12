@@ -11,6 +11,7 @@ export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   const reviewOnly =
     command === "build" && !env.VITE_TLDRAW_LICENSE_KEY?.trim();
+  const classic = command === "serve" && mode === "classic";
   // Display only non-identifying parent information. The SDK verifies the key.
   let licenceInfo = null;
   try {
@@ -32,13 +33,16 @@ export default defineConfig(({ command, mode }) => {
     // Missing or malformed keys remain the SDK's responsibility.
   }
   return {
+    // Two independent dev servers run side by side during browser tests.
+    ...(classic && { cacheDir: "node_modules/.vite-classic" }),
     define: { __TLDRAW_LICENSE_INFO__: JSON.stringify(licenceInfo) },
     resolve: {
       // Keep the unlicensed SDK out of the hosted review build entirely.
       alias: {
         "@site-entry": fileURLToPath(
           new URL(
-            reviewOnly ? "./src/LicenceReview.jsx" : "./src/LessonEntry.jsx",
+            reviewOnly ? "./src/LicenceReview.jsx" :
+              classic ? "./src/ClassicLessonEntry.jsx" : "./src/LessonEntry.jsx",
             import.meta.url,
           ),
         ),

@@ -6,6 +6,7 @@ import {
   PauseIcon,
   PencilSimpleIcon,
 } from "@phosphor-icons/react";
+import { Brand } from "./christmas/Brand.jsx";
 import { REVIEW_STAGES } from "./review-tour.js";
 import "./review.css";
 
@@ -20,9 +21,7 @@ export function SiteEntry() {
   return (
     <main className="licence-review">
       <header className="review-header">
-        <div className="brand">
-          <img className="brand-signature" src="/brand/signature.svg" width="240" height="76" alt="Trazolino" />
-        </div>
+        <Brand />
         <span className="review-badge">Hobby licence review</span>
       </header>
 
@@ -30,14 +29,13 @@ export function SiteEntry() {
         <div className="review-hero-copy">
           <p className="eyebrow">A PERSONAL, NONCOMMERCIAL FAMILY PROJECT</p>
           <h1 id="review-title">
-            One little line.
-            <br />
-            No need to rush.
+            Let’s draw<br />
+            <span>Christmas!</span>
           </h1>
           <p className="review-lead">
-            I'm building a drawing companion for time with my daughter. It shows
-            one little part on screen, then waits while we try it together on
-            paper.
+            Pick a Christmas tree, a robin or a whole snowy village. Watch one
+            pencil movement, then try it together on paper. There are 30 drawings
+            to explore at your own pace.
           </p>
           <p className="review-hero-note">
             <span aria-hidden="true" />
@@ -49,10 +47,10 @@ export function SiteEntry() {
         </div>
         <figure className="review-hero-media">
           <img
-            src="/review/tour-finish.jpg"
+            src="/review/collection.jpg"
             width="1280"
             height="960"
-            alt="Actual local Trazolino prototype, with a completed cat on its tldraw demonstration board and family-controlled lesson buttons."
+            alt="Trazolino’s Christmas drawing collection with a tree, a snowman, a candy cane and a bauble."
             fetchPriority="high"
           />
           <figcaption>
@@ -62,11 +60,10 @@ export function SiteEntry() {
       </section>
 
       <div className="review-status" role="note">
-        <strong>A preview for my hobby licence application.</strong>
+        <strong>Screenshot preview only.</strong>
         <p>
-          This page presents the local prototype through screenshots. The hosted
-          lesson will be enabled after a hobby licence is approved and its key
-          is configured.
+          This build has no tldraw key. The hosted lesson will be enabled after a hobby licence
+          key is configured for this domain.
         </p>
       </div>
 
@@ -133,13 +130,13 @@ export function SiteEntry() {
           </h2>
           <p>
             The local prototype uses the tldraw React SDK as a read-only
-            teaching board. Authored cat drawings are revealed one movement at a
+            teaching board. Each Christmas drawing unfolds one movement at a
             time, with replay and a stable view of the earlier steps.
           </p>
           <p>
             tldraw gives me the drawing surface, shape records and camera
-            controls. The lesson controller handles pacing separately: neither
-            narration nor the end of a demonstration moves us to the next step.
+            controls. Each demonstration leaves quiet time for practice. We can
+            also choose when to move on ourselves.
           </p>
           <p>
             My daughter draws on paper. The website doesn't capture or evaluate
@@ -160,7 +157,7 @@ export function SiteEntry() {
             <div>
               <dt>Current status</dt>
               <dd>
-                Working local prototype. Hosted lesson awaiting a hobby key.
+                This build shows a tour of the local Christmas edition.
               </dd>
             </div>
             <div>
@@ -191,8 +188,8 @@ export function SiteEntry() {
               <div>
                 <strong>A grown-up alongside.</strong>
                 <p>
-                  Designed for an adult to stay present. Age bands offer
-                  starting guidance, not a test of a child's ability.
+                  The adult stays alongside, reads the steps and can try each
+                  movement on a separate piece of paper.
                 </p>
               </div>
             </li>
@@ -228,7 +225,7 @@ export function SiteEntry() {
             src="/review/showcase-mobile.jpg"
             width="375"
             height="849"
-            alt="Actual phone-sized local prototype showing the final creative step, a cat demonstration and large labelled lesson controls."
+            alt="Actual phone-sized local prototype showing the final creative step, a Christmas tree demonstration and large labelled lesson controls."
             loading="eager"
           />
           <figcaption>The same local prototype, at phone size.</figcaption>

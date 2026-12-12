@@ -189,7 +189,7 @@ test("packaged entry matches production configuration and ships only static publ
   // SDK licence value) into failure output.
   if (lessonSelected) {
     assert.ok(
-      source.includes("Every drawing starts"),
+      source.includes("Drawing lessons") && source.includes("Christmas!"),
       "keyed build includes the home page",
     );
     assert.ok(
@@ -200,7 +200,7 @@ test("packaged entry matches production configuration and ships only static publ
       new URL("../dist/client/narration/NOTICE.md", import.meta.url),
     );
     assert.ok(
-      files.some((name) => /DemonstrationBoard.*\.js$/.test(name)),
+      files.some((name) => /^Board-.*\.js$/.test(name)),
       "keyed build includes the lazy teacher board",
     );
     assert.ok(
@@ -208,11 +208,11 @@ test("packaged entry matches production configuration and ships only static publ
       "keyed build includes the genuine tldraw SDK",
     );
     assert.ok(
-      source.includes("Paper, pencil, together."),
+      source.includes("Draw a triangle near the top."),
       "keyed build includes the authored lesson",
     );
     assert.ok(
-      source.includes("Draw one second bubble higher up."),
+      source.includes("Northern lights") && source.includes("/christmas/voices/"),
       "keyed build includes the later authored microsteps",
     );
     assert.ok(
