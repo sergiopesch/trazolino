@@ -43,6 +43,7 @@ test("About remains readable without JavaScript and loads only local resources",
     expect(response.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hi, I'm Sergio.");
     await expect(page.getByText("This is done with a grown-up right by their side.", { exact: false })).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Christmas edition" })).toContainText("Mexican accent");
     expect(requests.every(request => new URL(request.url).origin === new URL(baseURL).origin)).toBe(true);
     expect(requests.some(request => ["script", "media"].includes(request.type))).toBe(false);
     await page.getByRole("link", { name: "Back to drawing", exact: true }).click();

@@ -1,7 +1,7 @@
 {
   "status": "assistant-authored-awaiting-native-human-review",
   "source": "src/about-copy.json",
-  "sha256": "6c03d1296711ffb86ec7cab7a33081c9382373ef778ea6c934753c6692582d51",
-  "scope": "Founder story and navigation only. Preserve first-person voice, paper-first drawing, nine-language availability, Venezuelan roots, open source nature, and Christmas/future plans. English voice variants share the English text. No lesson or narration changes.",
-  "review": "Assistant editorial pass against the English source and locale guides. English text uses exact owner wording. Translated content maintains conversational register per locale conventions. Browser review and responsive regression evidence remain pending. Native-language review remains pending."
+  "sha256": "8f13f3a37ba6bd7b393416be3c250110e39de1d0fc89f3703aa8b49d8b7e06aa",
+  "scope": "The existing founder story and navigation are unchanged. A separate editorial note covers the 30 Christmas lessons and the change from a Venezuelan to a Mexican accent for Latin American Spanish. Three English voice options share one written version.",
+  "review": "Assistant checked the new note against the locale guides and Christmas voice credits. Local Chromium checks passed for the note, return link and horizontal reflow at widths of 320, 390 and 1440 pixels across all nine options. Automated axe checks passed at 1440 pixels. The static English note was also checked with JavaScript disabled. Native-speaker and owner review of this note remain pending."
 }

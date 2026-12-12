@@ -60,6 +60,7 @@ for (const language of LANGUAGES) {
     await expect(page.locator('html')).toHaveAttribute('lang', language.id);
     await expect(page.locator('h1')).toHaveText(about.greeting + 'Sergio.');
     await expect(page.getByText(about.purpose, { exact: true })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: about.edition })).toContainText(about.editionNote);
     await capture('about', page.locator('body'));
     await auditAccessibility(page, testInfo, 'localized-about');
     await page.reload();
