@@ -4,9 +4,11 @@
 
 # Trazolino · Christmas on paper
 
+[Open Trazolino](https://trazolino.org/) · [Español latinoamericano](https://trazolino.org/?lang=es-419) · [Español de España](https://trazolino.org/?lang=es-ES)
+
 Draw a tree together, invent a jumper for a polar bear or build a snowy village. Trazolino shows a pencil moving across a read-only tldraw board. The child and their grown-up each draw on paper.
 
-[Christmas guide](docs/christmas.md) · [All 30 drawings](docs/media/christmas-gallery.jpg) · [Teaching notes](docs/christmas-art.md) · [Watch the snowman lesson](docs/media/snowman-es-419-excerpt.mp4) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
+[Christmas guide](docs/christmas.md) · [All 30 drawings](docs/media/christmas-gallery.jpg) · [Teaching notes](docs/christmas-art.md) · [Watch the snowman lesson](docs/media/snowman-es-419-excerpt.mp4) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Speech review](docs/christmas-speech.md) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
 
 ![Trazolino Christmas library with level buttons and illustrated drawing choices](docs/media/home.png)
 

@@ -1,5 +1,7 @@
 # Multilingual narration releases
 
+This page covers the original catalogue. For the Christmas edition, see the [recording workflow](christmas.md#local-recording-workflow) and [speech review](christmas-speech.md).
+
 Each prepared voice has its own locale ID, source plan, narration index, durations, manifest and availability descriptor. British English is `en-GB`, Irish English is `en-IE`, Scottish English is the application-specific BCP 47 private-use variant `en-GB-x-scotland`, Latin American Spanish is `es-419`, and French is `fr-FR`. A voice or language must not silently fall back to another locale's narration. Scottish and Irish English currently share the authored English teaching text; their voice recordings remain separate.
 
 French lesson records under `research/french-reviewed` are source-linked to the English lesson and geometry. `scripts/export-reviewed-french.mjs` verifies every source hash, phase and step before producing the French runtime catalogue and narration text. Its review status records assistant review only. Independent native-speaker review and full human listening remain separate from all automated checks.

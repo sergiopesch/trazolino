@@ -47,7 +47,7 @@ jobs:
             /scripts/browser-ci.mjs
             /config/browser-projects.json
             /config/security.js
-            /src/narration-index.json
+            /src/christmas/voices.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -132,7 +132,7 @@ jobs:
             /scripts/browser-ci.mjs
             /config/browser-projects.json
             /config/security.js
-            /src/narration-index.json
+            /src/christmas/voices.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:

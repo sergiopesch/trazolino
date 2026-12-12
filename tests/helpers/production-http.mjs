@@ -15,7 +15,7 @@ export function fixtureFetch(change = () => {}) {
     if (route === "/release.json") { body = JSON.stringify(marker); headers.set("Content-Type", "application/json"); }
     else if (route === "/") body = document;
     else if (route.startsWith("/assets/")) { body = "/* fixture */"; headers.set("Content-Type", "application/javascript"); }
-    else if (route.startsWith("/narration/")) {
+    else if (route.startsWith("/christmas/")) {
       assert.equal(options.headers.Range, "bytes=0-99");
       status = 206; body = new Uint8Array(100);
       headers.set("Content-Type", "audio/mpeg"); headers.set("Content-Range", "bytes 0-99/1000");

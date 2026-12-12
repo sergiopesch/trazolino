@@ -12,6 +12,12 @@ The current Vercel project name is `trazolino` in scope `sergiopeschs-projects`.
 
 After a repository rename, update existing clone remotes with `git remote set-url origin https://github.com/sergiopesch/trazolino.git`. Verify a fresh branch deployment and the post-merge production workflow against the new repository identity. The production workflow verifies the custom domain directly.
 
+## Christmas release
+
+The [Christmas studio](christmas.md) is the default lesson entry on `main`. Open [the English catalogue](https://trazolino.org/) or [the Latin American Spanish catalogue](https://trazolino.org/?lang=es-419). The original course remains available for local regression work through `npm run dev -- --mode classic`. Both editions use the same adult supervision requirements.
+
+Review the [30 teaching plans](christmas-art.md) and [voice checks](christmas-speech.md) when changing the course. The Christmas bank contains its own narration, Help recordings and music. Its Latin American Spanish narrator uses a Mexican voice. The original course used a Venezuelan voice.
+
 ## Vercel settings
 
 Import `sergiopesch/trazolino` into the intended Vercel account/team. Use the repository root and the Vite framework preset. The committed configuration supplies:
@@ -38,7 +44,7 @@ Set `VITE_TLDRAW_LICENSE_KEY` in Vercel's Production and Preview environment set
 
 The initial deployment used an any-domain evaluation key that expired **2026-11-08**. On 11 November 2026 tldraw approved a non-commercial hobby licence covering `trazolino.org` and `drawingteacher-paper-studio.sergiopesch.chatgpt.site`, expiring **2027-11-11**. The expired evaluation key caused the SDK to remove the live board shortly after it appeared. With no key, production builds intentionally select the licence-review page. Do not publish a development build or change the SDK to evade its checks.
 
-The temporary home-page outage notice was introduced while a valid key for the public domain was pending. Restore such a notice if the board becomes unavailable again; do not imply that a new licence is active until the live lesson has been checked.
+A branch preview and the public domain may have different licence coverage. Watch the whole opening and the first pencil stroke before accepting the board. If the editor disappears during a lesson, the app silences playback and offers **Continue with step pictures** or **Continuar con dibujos por pasos**. Confirm that the current drawing remains visible and that choosing the option restarts the same instruction. Record this as a fallback. Active-board acceptance requires a visible tldraw demonstration on the target host.
 
 No `ELEVENLABS_API_KEY`, OpenAI key or generation credentials belong in Vercel. Prepared MP3 playback makes no generation calls.
 
@@ -47,8 +53,8 @@ No `ELEVENLABS_API_KEY`, OpenAI key or generation credentials belong in Vercel. 
 1. Run `npm ci` and `npm run check` from a clean checkout.
 2. Check the preview on desktop and mobile: collection, language, drawing, adult acknowledgement, Begin, narration, demonstration, Pause, More time, Replay and mute.
 3. Confirm the actual production URL is accessible without a Vercel login. Keep preview protection enabled as appropriate.
-4. Check `/`, a JS asset, an MP3 range request, and a missing asset. Verify security headers and confirm private paths such as `/.env.local` and `/src/main.jsx` return 404.
-5. Check an English lesson and a Spanish lesson, including one of the newly completed drawings.
+4. Check `/`, a JS asset, the Christmas audio ranges and a missing asset. Verify security headers and confirm private paths such as `/.env.local` and `/src/main.jsx` return 404.
+5. Start the tree in English and the snowman in Latin American Spanish. Check that the text and voice agree, earlier strokes stay visible and the new red stroke starts at the dot. Check Help and pause before continuing.
 
 With Git integration, pushes to `main` trigger production builds, and other branches create previews. The build includes the test gate. Native listening, family acceptance and educational review remain separate from automated checks.
 
@@ -67,15 +73,17 @@ On a clean Linux runner, use `npx playwright install --with-deps chromium firefo
 
 After content validation, the build writes a public `release.json` containing only a schema version, Git revision, dirty-checkout flag and SHA-256 of the built HTML. Vercel source archives use the documented [`VERCEL_GIT_COMMIT_SHA`](https://vercel.com/docs/environment-variables/system-environment-variables) identity; local builds use Git and mark uncommitted changes. Unidentified archives cannot pass production verification. The marker is diagnostic evidence, not a security attestation. No licence key, provider credential, repository path or account information is included.
 
-The command checks the release marker against the expected commit and served HTML, the compiled JavaScript entry, all seven security headers, six private/missing paths and a real 100-byte MP3 range request. It then runs the nine catalogues and voice samples, English family controls, Spanish interruption handling and compiled drawing-download recovery across all five browser configurations. Browser failures, skipped checks and retries fail verification. A second HTTP pass rejects a deployment whose revision or HTML fingerprint changed during the run.
+The command checks the release marker against the expected commit and served HTML, the compiled JavaScript entry, all seven security headers and six private or missing paths. It requests bytes 0–99 of the Christmas tree opening in British English and Latin American Spanish and the matching music track. The speech paths come from `src/christmas/voices.json`. All three files must return HTTP 206, the expected byte range and 100 bytes of audio.
 
-Each invocation creates a unique ignored directory in `output/production-verification/`, with `summary.json`, Playwright's `browser.json`, a lesson screenshot per browser and failure traces. `--output /absolute/directory` chooses a different parent directory; previous reports are retained. Failed runs also write a summary and return a nonzero exit code. Do not commit the generated reports or traces. Run the command after a deployment is Ready, or pass `--wait 600` to wait up to ten minutes for two consecutive complete HTTP checks of the expected revision and identical HTML fingerprint, ten seconds apart. An old marker, mismatched HTML, or temporary release/HTML/entry request failure resets that streak. The successful readiness check becomes the recorded pre-browser HTTP pass; there is no separate marker-only handoff. Redirects, protected deployments, dirty/invalid markers (including older revisions), missing headers, exposed private paths and media failures fail immediately; an older revision is never counted as a pass. The command does not promote or roll back releases.
+The production suite runs the Christmas and About tests across five browser configurations. It checks the nine language selections, regional playback, supervision, English interruption handling, the Spanish deep link, board visibility and recovery from failed module downloads. Browser failures, skipped checks and retries fail verification. A second HTTP pass rejects a deployment whose revision or HTML fingerprint changed during the run.
+
+Each invocation creates a unique ignored directory in `output/production-verification/`, with `summary.json`, Playwright's `browser.json` and failure traces. `--output /absolute/directory` chooses a different parent directory; previous reports are retained. Failed runs also write a summary and return a nonzero exit code. Do not commit the generated reports or traces. Run the command after a deployment is Ready, or pass `--wait 600` to wait up to ten minutes for two consecutive complete HTTP checks of the expected revision and identical HTML fingerprint, ten seconds apart. An old marker, mismatched HTML, or temporary release/HTML/entry request failure resets that streak. The successful readiness check becomes the recorded pre-browser HTTP pass; there is no separate marker-only handoff. Redirects, protected deployments, dirty/invalid markers (including older revisions), missing headers, exposed private paths and media failures fail immediately; an older revision is never counted as a pass. The command does not promote or roll back releases.
 
 The public-site checks require a properly licensed active lesson. A restricted no-key build may pass content validation but will fail the lesson browser checks as expected. Headless browser playback and volume-state evidence do not replace real iPhone/iPad listening, device locking, native-language review or family testing.
 
 Vercel may reserialize `vercel.json` before the build. The release identity accepts that unstaged rewrite only when its parsed configuration is identical to the committed file and there are no other checkout changes or file-mode changes. Actual configuration changes, staged edits, other source changes and untracked files still mark the release dirty. The Vercel build also checks this identity before publishing.
 
-Dynamic module entries load through `import()` rather than also being module-preloaded. This prevents a failed preload from blocking an explicit retry in WebKit when the module imports shared code from its importer. CSS and shared dependency preloads remain enabled. The production suite interrupts both compiled drawing and language downloads, then verifies recovery without bypassing supervision or changing language early.
+Dynamic module entries load through `import()` rather than also being module-preloaded. This prevents a failed preload from blocking an explicit retry in WebKit when the module imports shared code from its importer. CSS and shared dependency preloads remain enabled. The production suite interrupts the session and board downloads separately, then verifies that retry preserves supervision and the current instruction.
 
 The console gate records the known tldraw 5.5.2 optional diagnostic as expected only when the browser also reports an enforced `connect-src` policy violation for that CDN. Its report omits URL queries. Licence/runtime errors, other endpoints and other SDK versions still fail. No diagnostic request is permitted, and the application's privacy policy is unchanged.
 
