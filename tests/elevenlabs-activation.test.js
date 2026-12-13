@@ -685,7 +685,10 @@ test("ElevenLabs activation validates full reviewed bundles and rolls back local
   const result = spawnSync("python3", ["-B", "-c", program], {
     cwd: root,
     encoding: "utf8",
-    timeout: 30000,
+    // Four complete offline loop renders can outlast 30 s on shared CI cores.
+    // Each FFmpeg operation also has its own timeout and audio quality guards.
+    timeout: 180000,
   });
+  assert.ifError(result.error);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 });

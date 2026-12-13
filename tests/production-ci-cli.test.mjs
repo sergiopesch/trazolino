@@ -16,7 +16,7 @@ test("the real production CI commands bind isolated fixture reports to one stabl
   t.after(() => rmSync(root, { recursive: true, force: true }));
   // Match the workflow's sparse checkout: no installed dependencies or application bundle.
   for (const file of [".gitignore", "scripts/production-ci.mjs", "scripts/browser-ci.mjs", "scripts/production-checks.mjs",
-    "scripts/release-metadata.mjs", "scripts/wait-for-production.mjs", "config/browser-projects.json", "config/security.js", "src/narration-index.json"]) {
+    "scripts/release-metadata.mjs", "scripts/wait-for-production.mjs", "config/browser-projects.json", "config/security.js", "src/christmas/voices.json"]) {
     const destination = path.join(root, file);
     mkdirSync(path.dirname(destination), { recursive: true });
     copyFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), destination);

@@ -56,8 +56,11 @@ test("the real licensed entry keeps lesson data and the SDK behind dynamic impor
   }
   visit(root);
   const inputs = [...seen].flatMap(path => Object.keys(outputs[path].inputs));
-  assert.ok(inputs.includes("src/StudioEntry.jsx"));
-  assert.ok(inputs.includes("src/lesson-directory.json"));
+  assert.ok(inputs.includes("src/christmas/Studio.jsx"));
+  assert.ok(inputs.includes("src/christmas/directory.json"));
+  assert.equal(inputs.some(path => /^src\/christmas\/(?:Session|Board|beginner|intermediate|expert|voices|prompts)\./.test(path)), false);
   assert.equal(inputs.filter(path => /^(?:src\/(?:App\.(?:jsx|tsx)|Catalogue\.(?:jsx|tsx)|lesson-catalogue\.js|lessons\/|narration-(?:index|durations))|node_modules\/(?:@tldraw|tldraw)\/)/.test(path)).length, 0);
-  assert.ok(Object.values(outputs).some(output => output.entryPoint === "src/App.jsx"));
+  for (const name of ["Session.jsx", "Board.jsx", "beginner.js", "intermediate.js", "expert.js"]) {
+    assert.ok(Object.values(outputs).some(output => output.entryPoint === "src/christmas/" + name), name);
+  }
 });

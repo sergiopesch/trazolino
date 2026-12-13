@@ -28,12 +28,12 @@ test("propagation requires two complete HTTP passes for the exact commit without
   const result = await waitForProduction(target, clock(async (url, options) => {
     assert.equal(url.origin, target.origin);
     assert.equal(options.redirect, "manual");
-    assert.deepEqual(options.headers, url.pathname.startsWith("/narration/")
+    assert.deepEqual(options.headers, url.pathname.startsWith("/christmas/")
       ? { "Cache-Control": "no-cache", Range: "bytes=0-99" } : { "Cache-Control": "no-cache" });
     return s.fetcher(url, options);
   }));
   assert.deepEqual(result.release, marker);
-  assert.equal(result.checks.length, 10);
+  assert.equal(result.checks.length, 12);
   assert.deepEqual(result.readiness, { attempts: 3, stableSamples: 2, intervalMs: 10 });
 });
 
@@ -97,8 +97,8 @@ test("security, invalid identity, private path and media failures fail immediate
     (route, r) => { if (route === "/release.json") r.body = "malformed JSON"; },
     (route, r) => { if (route === "/") r.headers.delete("Content-Security-Policy"); },
     (route, r) => { if (route === "/src/main.jsx") r.status = 200; },
-    (route, r) => { if (route.startsWith("/narration/")) r.status = 503; },
-    (route, r) => { if (route.startsWith("/narration/")) r.body = new Uint8Array(99); },
+    (route, r) => { if (route.startsWith("/christmas/")) r.status = 503; },
+    (route, r) => { if (route.startsWith("/christmas/")) r.body = new Uint8Array(99); },
   ]) {
     const s = sequence([change]);
     await assert.rejects(waitForProduction(target, clock(s.fetcher)));
@@ -114,7 +114,7 @@ test("a security failure after a good sample is not hidden by readiness retries"
 
 test("readiness cannot succeed at its deadline and rejects invalid wait settings before fetching", async () => {
   let time = 0;
-  const s = sequence([undefined, (route) => { if (route.startsWith("/narration/")) time = 30; }]);
+  const s = sequence([undefined, (route) => { if (route.startsWith("/christmas/")) time = 30; }]);
   const options = { ...clock(s.fetcher), now: () => time, delay: async ms => { time += ms; } };
   await assert.rejects(waitForProduction(target, options), /Timed out/);
   for (const timeoutMs of [0, -1, 900001, 1.5, NaN])

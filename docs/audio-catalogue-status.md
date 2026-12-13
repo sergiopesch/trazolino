@@ -1,5 +1,7 @@
 # Demo audio catalogue
 
+This page covers the original catalogue. For the Christmas edition, see the [recording workflow](christmas.md#local-recording-workflow) and [speech review](christmas-speech.md).
+
 This source snapshot records complete authored lesson audio included in the release. Independent native-speaker review and full human listening remain pending for the new locales; automated validation does not replace those reviews.
 
 | Locale | Complete lessons | Narration keys |

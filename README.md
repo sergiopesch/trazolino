@@ -2,98 +2,67 @@
   <img src="public/brand/pencil.webp" width="96" alt="A friendly drawing pencil" />
 </p>
 
-# Trazolino
+# Trazolino · Christmas on paper
 
-**A little guidance on screen. A world of imagination on paper.**
+[Open Trazolino](https://trazolino.org/) · [Español latinoamericano](https://trazolino.org/?lang=es-419) · [Español de España](https://trazolino.org/?lang=es-ES)
 
-Trazolino is a parent-supervised drawing teacher. Children draw on real paper while a read-only teaching board demonstrates one small part at a time, with prepared narration, quiet practice and room to make the drawing their own.
+Draw a tree together, invent a jumper for a polar bear or build a snowy village. Trazolino shows a pencil moving across a read-only tldraw board. The child and their grown-up each draw on paper.
 
-[Try Trazolino](https://trazolino.org) · [About](https://trazolino.org/about/) · [Run locally](#run-locally) · [Deployment guide](docs/deployment.md) · [Lesson authoring guide](DRAWING_LESSON_TEMPLATE.md)
+[Christmas guide](docs/christmas.md) · [All 30 drawings](docs/media/christmas-gallery.jpg) · [Teaching notes](docs/christmas-art.md) · [Watch the snowman lesson](docs/media/snowman-es-419-excerpt.mp4) · [Spanish lesson](docs/media/christmas-es-419.png) · [Step pictures](docs/media/christmas-steps.png) · [Phone layout](docs/media/christmas-phone.png) · [Music sampler](docs/media/christmas-music.mp3) · [Nine voices](docs/media/christmas-voices.mp3) · [Speech review](docs/christmas-speech.md) · [Run locally](#run-locally) · [Deployment](docs/deployment.md)
 
-![Trazolino home, with Basic, Intermediate and Expert drawing collections](docs/media/home.png)
+![Trazolino Christmas library with level buttons and illustrated drawing choices](docs/media/home.png)
 
-## Our goal
+## Draw together
 
-Help families enjoy drawing together and help children build confidence in their own ideas. The screen provides a patient demonstration; the paper belongs to the child. A successful session leaves space for observation, experimentation and a drawing that feels like theirs.
+[Watch a 72-second Spanish excerpt](docs/media/snowman-es-419-excerpt.mp4) with [optional captions](docs/media/snowman-es-419-excerpt.vtt). This local recording shows the opening, hat, two snowballs, scarf, smile and final invitation. It skips some steps and shortens the quiet practice intervals. In the lesson, each family can pause for as long as they want.
 
-We are building toward accessible, multilingual drawing practice with clear adult controls and minimal data collection. Educational effectiveness is a goal to evaluate with families and educators, not a claim established by the software tests.
+1. Pick a language and voice, a level and a picture. All 30 drawings are available from the start.
+2. Get two sheets of paper, pencils and any colours you like. A grown-up confirms they’ll stay throughout. Choose **At our pace** to decide when to move on.
+3. Look at the picture together. Wave back at the snowman or try the gingerbread friend’s dance pose. Give the child time to point to something they notice.
+4. Listen to the direction. The same sentence appears on screen. Find the dot, watch the red line grow and try it on your own sheets.
+5. Choose **Replay** for another look, **Help** for a recorded tip or **More time** to keep drawing. Select the step number to revisit any part.
+6. Add colour or leave the lines as they are. Try the final idea together or invent a different one. This step waits until you finish.
 
-## See a lesson
+![A pencil adds the next layer of the tree, with playback controls, a coloured reference and the written direction](docs/media/lesson.png)
 
-![A real lesson demonstration draws a flower on the teaching board](docs/media/lesson-demo.gif)
+## The collection
 
-*Captured from the app with reduced motion. The silent GIF shows a few sample steps; the live lesson includes narration, generous practice time and optional music.*
+| Level | Drawings | Practice |
+| --- | --- | --- |
+| Beginner | 10 pictures with 9–18 steps each | Big shapes, open curves and where lines meet |
+| Intermediate | 10 pictures with 12–20 steps each | Repeated shapes, balance and overlapping details |
+| Expert | 10 pictures with 16–22 steps each | Proportion, spaces between shapes, foreground and distance |
 
-1. Choose a collection, language and drawing.
-2. Gather paper and pencils. An adult confirms they will stay for the session.
-3. Watch a small demonstration, listen, then draw on paper.
-4. Use **Pause**, **More time**, **Replay** or the optional manual controls whenever needed.
-5. Finish with open exploration: add your own details and colours.
+The nine options are British, Irish and Scottish English, Latin American and Spain Spanish, French, German, Italian and Dutch. The three English speakers share written directions. The Christmas recordings use new synthetic voices. Latin American Spanish uses a Mexican voice in place of the original Venezuelan speaker. [Hear each snowman opening](docs/media/christmas-voices.mp3) or [follow the transcript](docs/media/christmas-voices.txt).
 
-![A drawing lesson with a read-only demonstration board and family pacing controls](docs/media/lesson.png)
+We recorded the complete picture-specific instructions and separate Help prompts locally using [Piper](public/christmas/voices/NOTICE.md). The player runs these recordings at their original speed. All 30 [instrumental scores](docs/christmas-music.md) were composed and synthesised locally. Both voice and music are optional. Music softens under the voice.
 
-## What is included
+If the teaching board cannot display the drawing, the lesson stops and offers **Continue with step pictures**. The same step stays visible. Each new line is red with a dot where the pencil starts. This option uses still illustrations and preserves the language, voice and pacing controls. The tldraw SDK still enforces its licence.
 
-| Feature | Current release |
-| --- | --- |
-| Drawing collection | 30 authored lessons: 10 Basic, 10 Intermediate, 10 Expert |
-| British, Irish and Scottish English | All 30 lessons, with separate prepared voices and hints |
-| Latin American Spanish | All 30 lessons, with Venezuelan-accented Carito narration and hints |
-| French | All 30 lessons, with prepared narration and hints |
-| Spain Spanish, German, Italian and Dutch | All 30 lessons, with separate prepared voices and hints; see [catalogue coverage](docs/audio-catalogue-status.md) |
-| Teaching | Stories, observation, native tldraw demonstrations, colouring and open exploration |
-| Sound | Prepared voice recordings and optional instrumental music, served with the site |
-| Family controls | Adult setup, unlimited pause/replay/more time, mute and interruption handling |
-| Accessibility | Large labelled controls, keyboard focus, reduced motion and text instructions |
+## Privacy and supervision
 
-The released catalogues have passed automated source, coverage and audio-integrity checks. Independent native-speaker review and full human listening remain pending; French text has received assistant editorial review. Levels describe drawing complexity, not age, ability or an assessment of a child.
-
-## Paper first, parent supervised
-
-An adult must stay with the child throughout the session. The acknowledgement is a local declaration; it does not verify identity or continuous supervision.
-
-The application has no microphone or camera capture, uploads, child accounts, advertising, analytics integrations or stored child profiles. It cannot see or evaluate the paper drawing. Prepared media is played locally in the browser after download; no live AI or generation service runs during a lesson. The hosting provider still handles ordinary web requests and its operational logs.
-
-Application code controls the authored sequence. Voice recordings have no authority to change settings or decide whether a child is ready. Practice windows are adjustable teaching choices, and the family can always pause or add time.
+An adult stays alongside the child. A local acknowledgement cannot verify identity or continuous supervision. Trazolino never captures or evaluates the paper drawing. There is no camera, microphone, upload, account, advertising, analytics integration, live AI or stored child profile. The hosting provider handles ordinary web requests and operational logs.
 
 ## Run locally
 
-Use **Node.js 24** and npm:
+Use Node.js 24. From a checkout of this edition, run
 
-```bash
-git clone https://github.com/sergiopesch/trazolino.git
-cd trazolino
+```sh
 npm ci
 npm run dev
 ```
 
-Development on localhost runs the full lesson. For a production build, copy `.env.example` to `.env.local` and supply your own valid `VITE_TLDRAW_LICENSE_KEY`. Without a key, the build intentionally serves the licence-review page and excludes the teaching SDK.
+Development on localhost runs the full lesson. The prepared recordings, music, fonts, illustration files and tldraw assets are included. No generation services or credentials are needed. Production builds require a valid `VITE_TLDRAW_LICENSE_KEY` for the deployment domain. Without a key the build shows the Christmas screenshot tour and excludes the teaching SDK.
 
-```bash
-npm run check     # build, verify prepared audio, run the test suite
-npm run preview   # inspect the production build locally
+```sh
+npm run check:christmas
+npm run check
+npm run review:christmas
+npx playwright install chromium
+npm run test:browser -- christmas --project=desktop-chromium --project=small-screen-chromium
 ```
 
-For the desktop and small-screen browser regression suite, run `npx playwright install chromium` once, then `npm run test:browser`. It starts its own local development server and needs no licence key or generation credentials. See [verification and evidence](docs/development.md#regression-checks).
-
-The audio and graphics are included, so normal development and playback require no AI-provider account or generation credits. Offline generation tools are separate and require explicit credentials and a bounded budget; see [development](docs/development.md).
-
-## How it is built
-
-React 19 and Vite power the interface. The genuine tldraw SDK renders the read-only teacher board. Authored lesson data and a shared TypeScript core coordinate demonstration, narration and practice. A local agent workspace can inspect public localized lessons and rehearse the same rules within an explicit content grant; it has no access to family sessions. See the [platform architecture, examples and security boundary](docs/platform.md). Fonts, graphics and prepared audio are served from the same origin.
-
-```text
-src/          Interface, lesson content, controller and media manifests
-public/       Graphics, fonts, SDK assets, narration and music
-config/       Shared production and preview security headers
-scripts/      Build validation, curriculum and offline media tools
-tests/        Controller, content, audio, geometry and deployment checks
-research/     Curriculum sources, evidence notes and translation material
-docs/         Development, deployment and README media
-vercel.json   Hosting configuration; deploys only dist/client
-```
-
-Vercel runs `npm run check` before publishing. Failed tests or inconsistent released narration stop the deployment. See [deployment and rollback](docs/deployment.md).
+The full source suite requires Python 3 and FFmpeg 8.x for the original offline audio fixtures. The browser configuration starts the Christmas studio and a separate local server for the original regression tests. See the [Christmas guide](docs/christmas.md) for authoring, media checks and test scope, and [development](docs/development.md) for the original platform and its tooling.
 
 ## Project status and rights
 
@@ -108,4 +77,4 @@ Trazolino's own code is released under the MIT License (see the [LICENSE](LICENS
 However, Trazolino depends on third-party components that have their own licenses:
 
 - **tldraw** (version 5.5.2): The drawing SDK uses the [tldraw license](public/tldraw/LICENSE.md), which is a proprietary license. Anyone deploying Trazolino for production use must obtain their own tldraw license key. For licensing options and requirements, see the [tldraw licensing documentation](https://tldraw.dev/community/license).
-- Other third-party components retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md), [narration provenance](public/narration/NOTICE.md), and [music provenance](public/music/NOTICE.md).
+- Other third-party components retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md), [narration provenance](public/narration/NOTICE.md), and [Christmas media provenance](public/christmas/voices/NOTICE.md).

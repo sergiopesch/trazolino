@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { productionTarget, verifyRelease, checkProductionHttp } from "../scripts/production-checks.mjs";
+import voices from "../src/christmas/voices.json" with { type: "json" };
 import { releaseMetadata } from "../scripts/release-metadata.mjs";
 import { commit, document, marker, fixtureFetch } from "./helpers/production-http.mjs";
 
@@ -80,7 +81,12 @@ test("Vercel config reserialization preserves identity without accepting source 
 test("production checks verify build identity, every header, compiled entry, private paths and exact audio ranges", async () => {
   const result = await checkProductionHttp(productionTarget("https://example.test", commit), fixtureFetch());
   assert.deepEqual(result.release, marker);
-  assert.equal(result.checks.length, 10);
+  assert.equal(result.checks.length, 12);
+  assert.deepEqual(result.checks.filter(c => c.status === 206).map(c => c.path), [
+    `/christmas/voices/en-GB/${voices["en-GB"].clips["tree/start"][0]}.mp3`,
+    `/christmas/voices/es-419/${voices["es-419"].clips["tree/start"][0]}.mp3`,
+    "/christmas/music/01.mp3",
+  ]);
   assert.equal(result.checks.filter(c => c.status === 404).length, 6);
 });
 
@@ -92,8 +98,8 @@ test("production checks reject stale HTML, exposed private paths, missing header
     (route, r) => { if (route === "/") r.headers.delete("Content-Security-Policy"); },
     (route, r) => { if (route === "/release.json") r.status = 302; },
     (route, r) => { if (route === "/release.json") r.body = JSON.stringify({ ...marker, dirty: true }); },
-    (route, r) => { if (route.startsWith("/narration/")) r.status = 200; },
-    (route, r) => { if (route.startsWith("/narration/")) r.body = new Uint8Array(99); },
-    (route, r) => { if (route.startsWith("/narration/")) r.headers.set("Content-Range", "bytes 1-100/1000"); },
+    (route, r) => { if (route.startsWith("/christmas/voices/en-GB/")) r.status = 200; },
+    (route, r) => { if (route.startsWith("/christmas/voices/es-419/")) r.body = new Uint8Array(99); },
+    (route, r) => { if (route.startsWith("/christmas/music/")) r.headers.set("Content-Range", "bytes 1-100/1000"); },
   ]) await assert.rejects(checkProductionHttp(target, fixtureFetch(mutate)));
 });

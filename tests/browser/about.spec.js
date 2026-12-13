@@ -1,7 +1,7 @@
 import { test, expect } from "./fixtures.js";
 import { auditAccessibility, expectReflow, expectReachableControls, tabTo } from "./accessibility-helpers.js";
 
-test("About is reachable by keyboard and returns to the drawing choices", async ({ page }, testInfo) => {
+test("About is reachable by keyboard and returns to the drawing choices", async ({ page, baseURL }, testInfo) => {
   await page.goto("/");
   const about = page.getByRole("link", { name: "About", exact: true });
   await expect(about).toBeVisible();
@@ -25,8 +25,12 @@ test("About is reachable by keyboard and returns to the drawing choices", async 
   }
   await page.getByRole("link", { name: "Let's draw together" }).click();
   await expect(page.locator("#home-title")).toBeVisible();
-  await page.getByRole("button", { name: /^Basic drawing .*10 drawings Explore(?: Basic)?$/ }).click();
-  await expect(page.locator(".catalogue-page")).toBeVisible();
+  if (baseURL === testInfo.config.metadata.christmasURL) {
+    await expect(page.locator("button.drawing-card")).toHaveCount(10);
+  } else {
+    await page.getByRole("button", { name: /^Basic drawing .*10 drawings Explore(?: Basic)?$/ }).click();
+    await expect(page.locator(".catalogue-page")).toBeVisible();
+  }
 });
 
 test("About remains readable without JavaScript and loads only local resources", async ({ browser, baseURL }) => {
@@ -39,6 +43,7 @@ test("About remains readable without JavaScript and loads only local resources",
     expect(response.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hi, I'm Sergio.");
     await expect(page.getByText("This is done with a grown-up right by their side.", { exact: false })).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Christmas edition" })).toContainText("Mexican accent");
     expect(requests.every(request => new URL(request.url).origin === new URL(baseURL).origin)).toBe(true);
     expect(requests.some(request => ["script", "media"].includes(request.type))).toBe(false);
     await page.getByRole("link", { name: "Back to drawing", exact: true }).click();

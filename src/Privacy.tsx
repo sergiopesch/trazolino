@@ -1,7 +1,7 @@
 import { useLocale } from "./i18n.jsx";
 import { Modal } from "./Modal.jsx";
 
-export function Privacy({ onClose }: { onClose: () => void }) {
+export function Privacy({ onClose, christmas = false }: { onClose: () => void; christmas?: boolean }) {
   const { t } = useLocale();
   return (
     <Modal
@@ -33,7 +33,7 @@ export function Privacy({ onClose }: { onClose: () => void }) {
         </a>{" "}
         ·{" "}
         <a
-          href="/narration/NOTICE.md"
+          href={christmas ? "/christmas/voices/NOTICE.md" : "/narration/NOTICE.md"}
           target="_blank"
           rel="noopener noreferrer"
         >

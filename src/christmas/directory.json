@@ -1,0 +1,398 @@
+[
+  [
+    {
+      "id": "tree",
+      "title": [
+        "Christmas tree",
+        "Árbol de Navidad",
+        "Árbol de Navidad",
+        "Sapin de Noël",
+        "Weihnachtsbaum",
+        "Albero di Natale",
+        "Kerstboom"
+      ],
+      "count": 11
+    },
+    {
+      "id": "snowman",
+      "title": [
+        "Snowman",
+        "Muñeco de nieve",
+        "Muñeco de nieve",
+        "Bonhomme de neige",
+        "Schneemann",
+        "Pupazzo di neve",
+        "Sneeuwpop"
+      ],
+      "count": 18
+    },
+    {
+      "id": "cane",
+      "title": [
+        "Candy cane",
+        "Bastón de caramelo",
+        "Bastón de caramelo",
+        "Sucre d’orge",
+        "Zuckerstange",
+        "Bastoncino di zucchero",
+        "Zuurstok"
+      ],
+      "count": 11
+    },
+    {
+      "id": "ornament",
+      "title": [
+        "Christmas bauble",
+        "Esfera de Navidad",
+        "Bola de Navidad",
+        "Boule de Noël",
+        "Weihnachtskugel",
+        "Pallina di Natale",
+        "Kerstbal"
+      ],
+      "count": 10
+    },
+    {
+      "id": "gift",
+      "title": [
+        "Wrapped present",
+        "Regalo envuelto",
+        "Regalo envuelto",
+        "Cadeau emballé",
+        "Weihnachtsgeschenk",
+        "Pacco regalo",
+        "Kerstcadeau"
+      ],
+      "count": 11
+    },
+    {
+      "id": "hat",
+      "title": [
+        "Santa’s hat",
+        "Gorro de Santa",
+        "Gorro de Papá Noel",
+        "Bonnet du père Noël",
+        "Weihnachtsmütze",
+        "Berretto di Babbo Natale",
+        "Kerstmuts"
+      ],
+      "count": 10
+    },
+    {
+      "id": "mitten",
+      "title": [
+        "Cosy mitten",
+        "Manopla de invierno",
+        "Manopla de invierno",
+        "Moufle douillette",
+        "Kuschelhandschuh",
+        "Moffola di lana",
+        "Warme want"
+      ],
+      "count": 9
+    },
+    {
+      "id": "stocking",
+      "title": [
+        "Christmas stocking",
+        "Bota de Navidad",
+        "Calcetín de Navidad",
+        "Chaussette de Noël",
+        "Weihnachtsstrumpf",
+        "Calza di Natale",
+        "Kerstsok"
+      ],
+      "count": 11
+    },
+    {
+      "id": "holly",
+      "title": [
+        "Christmas holly",
+        "Acebo navideño",
+        "Acebo de Navidad",
+        "Houx de Noël",
+        "Stechpalme",
+        "Agrifoglio",
+        "Hulsttakje"
+      ],
+      "count": 12
+    },
+    {
+      "id": "bell",
+      "title": [
+        "Jingle bell",
+        "Campanita navideña",
+        "Campanilla de Navidad",
+        "Clochette de Noël",
+        "Weihnachtsglöckchen",
+        "Campanella di Natale",
+        "Kerstbel"
+      ],
+      "count": 10
+    }
+  ],
+  [
+    {
+      "id": "gingerbread",
+      "title": [
+        "Gingerbread friend",
+        "Galleta de jengibre",
+        "Galleta de jengibre",
+        "Bonhomme en pain d’épices",
+        "Lebkuchenmännchen",
+        "Omino di pan di zenzero",
+        "Peperkoekmannetje"
+      ],
+      "count": 14
+    },
+    {
+      "id": "reindeer",
+      "title": [
+        "Reindeer",
+        "Reno",
+        "Reno",
+        "Renne",
+        "Rentier",
+        "Renna",
+        "Rendier"
+      ],
+      "count": 14
+    },
+    {
+      "id": "cocoa",
+      "title": [
+        "Festive hot cocoa",
+        "Chocolate navideño",
+        "Chocolate navideño",
+        "Chocolat chaud de Noël",
+        "Weihnachtskakao",
+        "Cioccolata di Natale",
+        "Kerstchocolademelk"
+      ],
+      "count": 16
+    },
+    {
+      "id": "santa",
+      "title": [
+        "Santa Claus",
+        "San Nicolás",
+        "Papá Noel",
+        "Père Noël",
+        "Weihnachtsmann",
+        "Babbo Natale",
+        "Kerstman"
+      ],
+      "count": 14
+    },
+    {
+      "id": "wreath",
+      "title": [
+        "Christmas wreath",
+        "Corona navideña",
+        "Corona de Navidad",
+        "Couronne de Noël",
+        "Weihnachtskranz",
+        "Ghirlanda di Natale",
+        "Kerstkrans"
+      ],
+      "count": 13
+    },
+    {
+      "id": "penguin",
+      "title": [
+        "Winter penguin",
+        "Pingüino de invierno",
+        "Pingüino de invierno",
+        "Manchot d’hiver",
+        "Winterpinguin",
+        "Pinguino d’inverno",
+        "Winterpinguïn"
+      ],
+      "count": 15
+    },
+    {
+      "id": "snowflake",
+      "title": [
+        "Snowflake",
+        "Copo de nieve",
+        "Copo de nieve",
+        "Flocon de neige",
+        "Schneeflocke",
+        "Fiocco di neve",
+        "Sneeuwvlok"
+      ],
+      "count": 12
+    },
+    {
+      "id": "nutcracker",
+      "title": [
+        "Nutcracker",
+        "Cascanueces",
+        "Cascanueces",
+        "Casse-noisette",
+        "Nussknacker",
+        "Schiaccianoci",
+        "Notenkraker"
+      ],
+      "count": 20
+    },
+    {
+      "id": "candle",
+      "title": [
+        "Christmas candle",
+        "Vela navideña",
+        "Vela de Navidad",
+        "Bougie de Noël",
+        "Weihnachtskerze",
+        "Candela di Natale",
+        "Kerstkaars"
+      ],
+      "count": 14
+    },
+    {
+      "id": "elf",
+      "title": [
+        "Christmas elf",
+        "Duende navideño",
+        "Duende de Navidad",
+        "Lutin de Noël",
+        "Weihnachtself",
+        "Elfo di Natale",
+        "Kerstelfje"
+      ],
+      "count": 16
+    }
+  ],
+  [
+    {
+      "id": "cottage",
+      "title": [
+        "Gingerbread cottage",
+        "Casita de jengibre",
+        "Casita de jengibre",
+        "Maison en pain d’épices",
+        "Lebkuchenhaus",
+        "Casetta di pan di zenzero",
+        "Peperkoekhuisje"
+      ],
+      "count": 19
+    },
+    {
+      "id": "globe",
+      "title": [
+        "Snow globe",
+        "Bola de nieve",
+        "Bola de nieve",
+        "Boule à neige",
+        "Schneekugel",
+        "Palla di neve",
+        "Sneeuwbol"
+      ],
+      "count": 16
+    },
+    {
+      "id": "sleigh",
+      "title": [
+        "Santa’s sleigh",
+        "Trineo de Santa",
+        "Trineo de Papá Noel",
+        "Traîneau du père Noël",
+        "Weihnachtsschlitten",
+        "Slitta di Babbo Natale",
+        "Kerstslee"
+      ],
+      "count": 17
+    },
+    {
+      "id": "bear",
+      "title": [
+        "Christmas polar bear",
+        "Oso polar navideño",
+        "Oso polar navideño",
+        "Ours polaire de Noël",
+        "Weihnachtseisbär",
+        "Orso polare di Natale",
+        "Kerstijsbeer"
+      ],
+      "count": 19
+    },
+    {
+      "id": "train",
+      "title": [
+        "Toy train",
+        "Tren de juguete",
+        "Tren de juguete",
+        "Petit train",
+        "Spielzeugzug",
+        "Trenino",
+        "Speelgoedtrein"
+      ],
+      "count": 19
+    },
+    {
+      "id": "village",
+      "title": [
+        "Snowy village",
+        "Pueblo nevado",
+        "Pueblo nevado",
+        "Village enneigé",
+        "Verschneites Dorf",
+        "Villaggio innevato",
+        "Besneeuwd dorp"
+      ],
+      "count": 22
+    },
+    {
+      "id": "horse",
+      "title": [
+        "Rocking horse",
+        "Caballito de madera",
+        "Caballito balancín",
+        "Cheval à bascule",
+        "Schaukelpferd",
+        "Cavallo a dondolo",
+        "Hobbelpaard"
+      ],
+      "count": 20
+    },
+    {
+      "id": "robin",
+      "title": [
+        "Robin on holly",
+        "Petirrojo en el acebo",
+        "Petirrojo en el acebo",
+        "Rouge-gorge sur le houx",
+        "Rotkehlchen auf Stechpalme",
+        "Pettirosso sull’agrifoglio",
+        "Roodborstje op hulst"
+      ],
+      "count": 20
+    },
+    {
+      "id": "hearth",
+      "title": [
+        "Christmas fireplace",
+        "Chimenea navideña",
+        "Chimenea de Navidad",
+        "Cheminée de Noël",
+        "Weihnachtskamin",
+        "Camino di Natale",
+        "Kersthaard"
+      ],
+      "count": 17
+    },
+    {
+      "id": "aurora",
+      "title": [
+        "Northern lights",
+        "Aurora boreal",
+        "Aurora boreal",
+        "Aurore boréale",
+        "Nordlichter",
+        "Aurora boreale",
+        "Noorderlicht"
+      ],
+      "count": 16
+    }
+  ]
+]

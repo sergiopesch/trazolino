@@ -2,6 +2,16 @@
 
 Preserve the teaching intention and family controls while authoring natural wording for each locale. These guides record project editorial choices drawn from the current Cat lesson; they are assistant-authored working guidance, not native-speaker approval.
 
+## Christmas course review
+
+Run `npm run review:christmas` with Node 24. Open `index.html` inside the new `output/christmas-review/catalogue-*/` folder. To choose another parent directory, add `-- --output /absolute/directory`. Each run checks the Christmas scripts and recordings, then creates a separate offline folder with local media. Keep its files together. The script never contacts a recording provider or sends a packet to a reviewer.
+
+The index links 270 sheets covering 30 lessons in nine voice and language options. Each sheet pairs the local caption, complete spoken direction and requested hint with their British English source. Play the greeting, direction, hint and music separately. Check the words, natural pauses, regional pronunciation and relation to the marks on screen. See the [new voice credits and regional limitations](../../public/christmas/voices/NOTICE.md). Static sketches mark the new strokes in red. Check the actual tldraw demonstration, quiet practice, music balance and controls in the app using the [acceptance checklist](acceptance-checklist.md).
+
+For each lesson, `<lesson>.json` records the stage IDs, captions, transcripts, timings, voice IDs, recording paths, SHA-256 hashes, drawing geometry and control labels. A null quiet interval means open-ended exploration. Save feedback in a copy of `<lesson>.review.json`, keeping editorial, native-language, device, accessibility and family observations separate. Include the stage or message ID, exact words, recording hash when relevant, suggested change and reason. Omit identifying child data.
+
+Run `npm run review:christmas -- --verify /path/to/lesson.review.json` to compare the worksheet with the current source, local wording, recordings, music, drawings and controls. A match establishes content identity only. Native-speaker review and device listening stay pending until reviewers record their findings. The original catalogue workflow below keeps its own evidence.
+
 ## Workflow
 
 1. Read the relevant locale guide below, the [lesson template](../../DRAWING_LESSON_TEMPLATE.md), and the [message context](message-context.json) for controls being edited. Identify the audience before choosing a form of address.

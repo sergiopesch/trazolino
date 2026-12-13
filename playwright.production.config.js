@@ -7,9 +7,10 @@ if (!process.env.LLS_PRODUCTION_URL || !process.env.LLS_PRODUCTION_OUTPUT)
 export default defineConfig({
   ...local,
   forbidOnly: true,
-  // Production recovery targets compiled chunks; local import-failure tests
-  // remain in the development suite.
-  testMatch: ["multilingual-ui.spec.js", "about.spec.js", "accessibility.spec.js", "catalogues.spec.js", "family-controls.spec.js", "drawing-renderer.spec.js", "production-recovery.spec.js", "startup-loading.spec.js", "signature.spec.js"],
+  // The published site only has the Christmas entry. Its tests use this
+  // release's baseURL and never the side-by-side local regression servers.
+  metadata: { christmasURL: process.env.LLS_PRODUCTION_URL },
+  testMatch: ["christmas*.spec.js", "about.spec.js"],
   testIgnore: [],
   outputDir: `${process.env.LLS_PRODUCTION_OUTPUT}/artifacts`,
   reporter: [["list"], ["json", { outputFile: `${process.env.LLS_PRODUCTION_OUTPUT}/browser.json` }]],

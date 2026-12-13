@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { securityHeaders } from "../config/security.js";
 import { sha256 } from "./release-metadata.mjs";
-import narration from "../src/narration-index.json" with { type: "json" };
+import voices from "../src/christmas/voices.json" with { type: "json" };
 
 export function productionTarget(value, commit) {
   const url = new URL(value);
@@ -71,11 +71,17 @@ export async function checkProductionHttp(target, fetcher = fetch, { propagation
   await script.body?.cancel();
   for (const path of ["/.env.local", "/src/main.jsx", "/scripts/prepare-build.mjs", "/research/localization-pilot/cat.json", "/validated.json", "/missing-verification.mp3"])
     await (await get(path, 404)).body?.cancel();
-  const clip = narration.sample;
-  assert.match(clip, /^\/narration\/clip-[a-f0-9]{64}\.mp3$/);
-  const audio = await get(clip, 206, { Range: "bytes=0-99" });
-  assert.match(audio.headers.get("content-type") ?? "", /audio\/mpeg/);
-  assert.match(audio.headers.get("content-range") ?? "", /^bytes 0-99\/[1-9]\d*$/);
-  assert.equal((await audio.arrayBuffer()).byteLength, 100, "Audio range body length");
+  // Probe the opening that families hear after choosing the Christmas tree.
+  const clips = ["en-GB", "es-419"].map(locale => {
+    const [hash] = voices[locale].clips["tree/start"];
+    assert.match(hash, /^[a-f0-9]{64}$/);
+    return `/christmas/voices/${locale}/${hash}.mp3`;
+  });
+  for (const clip of [...clips, "/christmas/music/01.mp3"]) {
+    const audio = await get(clip, 206, { Range: "bytes=0-99" });
+    assert.match(audio.headers.get("content-type") ?? "", /audio\/mpeg/, clip);
+    assert.match(audio.headers.get("content-range") ?? "", /^bytes 0-99\/[1-9]\d*$/, clip);
+    assert.equal((await audio.arrayBuffer()).byteLength, 100, clip + " range body length");
+  }
   return { release, checks };
 }
